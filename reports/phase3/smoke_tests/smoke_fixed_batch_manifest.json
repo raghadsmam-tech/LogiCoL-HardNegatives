@@ -1,0 +1,17 @@
+{
+  "status": "PASSED",
+  "seed": 42,
+  "arms": [
+    "REFERENCE",
+    "A",
+    "B",
+    "C"
+  ],
+  "batch_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/smoke_tests/smoke_fixed_batches.pt",
+  "batch_sha256": "fb42b1f1f55c18203c04491e144a56e789c6324bde922d222d6a2614041536ba",
+  "approved_selection_manifest_sha256": "9c7c1bf81b4e298045ef60844b1036193444b87ff7ff193f505dceed703d1c54",
+  "exact_base_batch_parity": true,
+  "hard_negative_mask_alignment": true,
+  "same_hard_tokens_in_B_C": false,
+  "runtime_seconds": 34.49
+}

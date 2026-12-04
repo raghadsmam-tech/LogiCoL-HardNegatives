@@ -1,0 +1,89 @@
+{
+  "status": "APPROVED_FOR_SMOKE_TEST",
+  "dataloader_verification": "PASSED",
+  "created_at": "2026-11-28T04:50:05.995510+00:00",
+  "total_training_queries": 6162,
+  "targeted_queries": 1554,
+  "non_targeted_queries": 4608,
+  "negatives_per_targeted_query": 5,
+  "integrity_report_sha256": "858ba390b60fd436f5363b792aaa4559334a635dc01415099bd656a39d6433bf",
+  "arms": {
+    "B": {
+      "mode": "semantic",
+      "selection_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/selections/semantic_train_rows_AUDITED.json",
+      "selection_sha256": "7c563c0242db24dc4c61474c33f787a4f0fa0b60d7d3b7e3efaa373daa4ef780",
+      "source_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/train_semantic_negatives_AUDITED.jsonl",
+      "source_sha256": "9984e4502a1d51ae41cee3d2f5101b1fd0cb504c60657e91f745c2ad2419a5a7",
+      "total_rows": 6162,
+      "hard_negatives": 7770
+    },
+    "C": {
+      "mode": "logic-aware",
+      "selection_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/selections/logic_aware_train_rows_AUDITED.json",
+      "selection_sha256": "f751dbbb19df91e513ac0bd27f741ced49f98fdc76460ee32337efb215b172af",
+      "source_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/train_logic_negatives_AUDITED.jsonl",
+      "source_sha256": "b4cf001898192c4b36fc141366a6ded677e6485d04cb4ada0bf988705777d5b5",
+      "total_rows": 6162,
+      "hard_negatives": 7770
+    }
+  },
+  "verified_at": "2026-11-28T04:52:40.216050+00:00",
+  "dataloader_results": {
+    "B": {
+      "status": "PASSED",
+      "mode": "semantic",
+      "training_queries": 6162,
+      "targeted_queries": 1554,
+      "hard_negatives": 7770,
+      "unique_negative_documents": 4932,
+      "missing_cached_documents": 0,
+      "exact_attachment": true,
+      "validation_isolation": true,
+      "ownership_mask_verified": true,
+      "tested_batch_index": 0,
+      "eligible_negatives_per_query": [
+        0,
+        5,
+        0,
+        0
+      ],
+      "hard_input_shape": [
+        5,
+        512
+      ],
+      "ownership_mask_shape": [
+        4,
+        5
+      ]
+    },
+    "C": {
+      "status": "PASSED",
+      "mode": "logic-aware",
+      "training_queries": 6162,
+      "targeted_queries": 1554,
+      "hard_negatives": 7770,
+      "unique_negative_documents": 5296,
+      "missing_cached_documents": 0,
+      "exact_attachment": true,
+      "validation_isolation": true,
+      "ownership_mask_verified": true,
+      "tested_batch_index": 0,
+      "eligible_negatives_per_query": [
+        0,
+        5,
+        0,
+        0
+      ],
+      "hard_input_shape": [
+        5,
+        512
+      ],
+      "ownership_mask_shape": [
+        4,
+        5
+      ]
+    }
+  },
+  "datamodule_sha256": "45a0f0de504afdd2441fffc5bccff8a2ec589bb20d64d12ca1b4f7810d2f9662",
+  "verification_runtime_seconds": 17.35
+}

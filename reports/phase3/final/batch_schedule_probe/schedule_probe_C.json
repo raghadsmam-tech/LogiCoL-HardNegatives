@@ -1,0 +1,186 @@
+{
+  "status": "SCHEDULE_PROBE_PASSED",
+  "arm": "C",
+  "mode": "logic-aware",
+  "seed": 42,
+  "group_count": 1571,
+  "steps_per_epoch": 393,
+  "required_epochs": 6,
+  "group_layout_sha256": "a26c27835d91815149115d048856bdaba26dc1e48c1fda040e05c5e3a1e39267",
+  "epoch_permutations_verified": true,
+  "out_of_order_replay_verified": true,
+  "rebuilt_dataset_replay_verified": true,
+  "records": [
+    {
+      "step": 1,
+      "epoch": 0,
+      "batch_index": 0,
+      "group_indices": [
+        253,
+        227,
+        514,
+        991
+      ],
+      "queries": 16,
+      "base_sequences": 32,
+      "hard_sequences": 15,
+      "base_batch_sha256": "4a8f3830a3130c66382106f9e5784be99f4c427278a4e0774affd51eb912d391",
+      "hard_batch_sha256": "f42b8d49ffc36e85c8b3a14807b0b4e06e0579ee8b3822e321eebd9ccfa79fb1",
+      "hard_ownership_sha256": "b8c3b340260995a93c40fd3597e4bf8de537e22275e6861bf0290dbba7d70446"
+    },
+    {
+      "step": 2,
+      "epoch": 0,
+      "batch_index": 1,
+      "group_indices": [
+        863,
+        1248,
+        1022,
+        813
+      ],
+      "queries": 18,
+      "base_sequences": 36,
+      "hard_sequences": 25,
+      "base_batch_sha256": "56e03d1b823e47e7df3a6114d7e8feda99d2512f989fd6bd9fe7a236f7e791bf",
+      "hard_batch_sha256": "6d69d1ebdf103270c77ebf595a0e040a7d475003e8cbdc64e983943fab89dd60",
+      "hard_ownership_sha256": "f41d2c29991da307f110b853d7541312b5b82312de521c6fc890c9328677fca1"
+    },
+    {
+      "step": 3,
+      "epoch": 0,
+      "batch_index": 2,
+      "group_indices": [
+        701,
+        866,
+        1455,
+        450
+      ],
+      "queries": 18,
+      "base_sequences": 36,
+      "hard_sequences": 30,
+      "base_batch_sha256": "6e9dc597194f412d7cfe83cbd5805aabcdb31f14a317ffc8e6d91d617796bd56",
+      "hard_batch_sha256": "f1b7fe7a458ac480827572bd423bd746897f993943306083c987145ada147a98",
+      "hard_ownership_sha256": "61593610ee95f1851f7ffc68dbf538eeeb8ce7d4df8c5f29cb53d2a8cc1d3327"
+    },
+    {
+      "step": 250,
+      "epoch": 0,
+      "batch_index": 249,
+      "group_indices": [
+        1360,
+        272,
+        3,
+        1121
+      ],
+      "queries": 16,
+      "base_sequences": 32,
+      "hard_sequences": 5,
+      "base_batch_sha256": "1d668478e9df7df853d75b884a87ac9fe76cdb48e8a0f847eca47c30a7ab38cb",
+      "hard_batch_sha256": "1a2561c4306e601104c9248a2ff5851a971020520b4b424f26f23c8ed0bcf078",
+      "hard_ownership_sha256": "a2ebe5a559b4fbd5d0f55303ee52250e00983f6601edf781acca154f65b83332"
+    },
+    {
+      "step": 251,
+      "epoch": 0,
+      "batch_index": 250,
+      "group_indices": [
+        781,
+        1417,
+        493,
+        472
+      ],
+      "queries": 16,
+      "base_sequences": 32,
+      "hard_sequences": 10,
+      "base_batch_sha256": "dab2b209cfa81814ac0dd68c19707ef3ee4e27f4575967027c78a97f2ce94275",
+      "hard_batch_sha256": "6d7676978adf7f773393022b8c46ee8271b5ababae17fecdbf7f0ce098d3a53f",
+      "hard_ownership_sha256": "6ea9f6b6b8bf2b90e5dbda735a77242a4ce96710986e34f90e50ac10b2a4333f"
+    },
+    {
+      "step": 393,
+      "epoch": 0,
+      "batch_index": 392,
+      "group_indices": [
+        1319,
+        396,
+        64
+      ],
+      "queries": 12,
+      "base_sequences": 24,
+      "hard_sequences": 10,
+      "base_batch_sha256": "da278ec24fd55164db73bbdda3bf18856655b914b67b335ef4d8a7d17628ca0b",
+      "hard_batch_sha256": "8bad39a439197ee9b14c405fcd4d8c4f1eea738a8f4075002fbe99d0f49b5444",
+      "hard_ownership_sha256": "3ecfed36c1b5e75bd6173e7f1d113bc5e9f50cd7756b08da76a98c10b650142f"
+    },
+    {
+      "step": 394,
+      "epoch": 1,
+      "batch_index": 0,
+      "group_indices": [
+        1211,
+        1273,
+        1280,
+        993
+      ],
+      "queries": 16,
+      "base_sequences": 32,
+      "hard_sequences": 15,
+      "base_batch_sha256": "56738de1516280f01570c453072979b8cc585025c704daf242dfd680990edf0f",
+      "hard_batch_sha256": "23c0b218dd95c92502f8b5727b4a3e945859cc19b4e30aa642e313181b4354d4",
+      "hard_ownership_sha256": "0d712ec1840800c0e9876d9b5686cd00ca63a3d4d0522a63a73435f47ed96a98"
+    },
+    {
+      "step": 395,
+      "epoch": 1,
+      "batch_index": 1,
+      "group_indices": [
+        547,
+        1004,
+        763,
+        711
+      ],
+      "queries": 17,
+      "base_sequences": 34,
+      "hard_sequences": 15,
+      "base_batch_sha256": "6f36fe533e7f429e70f79d87dfbae45e23ab729646ed08f7505629be0b194154",
+      "hard_batch_sha256": "39c8808eef38b0cb3b968bcd04f62d67b8145252e0fd5880edafca6149117a61",
+      "hard_ownership_sha256": "7b26a78c77f39f5ee7501a6780148be3ce8edb827a119da928c2a22bd3b1d9fa"
+    },
+    {
+      "step": 1000,
+      "epoch": 2,
+      "batch_index": 213,
+      "group_indices": [
+        234,
+        253,
+        490,
+        1067
+      ],
+      "queries": 17,
+      "base_sequences": 34,
+      "hard_sequences": 35,
+      "base_batch_sha256": "79dc6a885eb7a1c049d5639bd9345465443299f53920591e9b2f4b6a9a523520",
+      "hard_batch_sha256": "516fa8b9f2102d937a1bd6907bf7fbcccd092195b7fbb3d6ed4c1156c1aaf163",
+      "hard_ownership_sha256": "912ad51731f02b61810b2c86b925e4f778af103ec41389c86e12d1962d6d59a6"
+    },
+    {
+      "step": 2000,
+      "epoch": 5,
+      "batch_index": 34,
+      "group_indices": [
+        1389,
+        1244,
+        983,
+        1136
+      ],
+      "queries": 16,
+      "base_sequences": 32,
+      "hard_sequences": 15,
+      "base_batch_sha256": "508d11f4b110c6305a1fadc53dd17ea874ce6cb8cf43a852b611cc923892b1c3",
+      "hard_batch_sha256": "c188a8ab0cd48a9b2021283afa7a0ca399b534290fd7efcbdc81d27ec22ac6d4",
+      "hard_ownership_sha256": "dde3a99661bf41f7f5d8a5cdc329223284e75f3250d8e046c3eff08aa9468d06"
+    }
+  ],
+  "training_steps": 0,
+  "test_evaluation_performed": false
+}

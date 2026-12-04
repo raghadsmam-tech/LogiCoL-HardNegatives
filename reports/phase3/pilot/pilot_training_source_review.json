@@ -1,0 +1,225 @@
+{
+  "status": "PASSED",
+  "original_cli_settings": {
+    "--train": true,
+    "--validate": true,
+    "--validate_every": "1",
+    "--limit_val_batches": "1.0",
+    "--experiment_name": "quest_LogiCoL",
+    "--project_name": "advanced_nlp",
+    "--model_name": "intfloat/e5-base-v2",
+    "--train_queries": "data/quest_train_withVarients.jsonl",
+    "--val_queries": "data/quest_val_withVarients.jsonl",
+    "--test_queries": "data/quest_test_withVarients.jsonl",
+    "--documents": "data/quest_text_w_id_withVarients.jsonl",
+    "--batch_strategy": "group",
+    "--train_batch_size": "4",
+    "--val_batch_size": "4",
+    "--gpus": "1",
+    "--num_workers": "0",
+    "--precision": "fp16",
+    "--learning_rate": "1e-5",
+    "--max_seq_length": "512",
+    "--warmup_steps": "25",
+    "--num_epoch": "10",
+    "--lr_scheduler": "constant",
+    "--alpha": "0.5",
+    "--exclusion_loss_weight": "0.1",
+    "--exclusion_loss_margin": "0.1",
+    "--subset_loss_weight": "0.2",
+    "--subset_loss_margin": "0.2",
+    "--accumulate_grad_batches": "1",
+    "--gradient_checkpointing": true,
+    "--random_seed": "42",
+    "--cache_dir": "/content/LogiCoL/output/cache/e5_512",
+    "--output_dir": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/runs/logicol_resume800_20261013_212043_098861_UTC/trained_models"
+  },
+  "resume_metadata": {
+    "resume_checkpoint": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/runs/logicol_e5_seed42_20261013_004138_UTC/trained_models/quest_LogiCoL_e5-base-v2_lr1e-05_bs4_len512_fp16/last.ckpt",
+    "local_resume_checkpoint": "/content/LogiCoL/resume_step800.ckpt",
+    "resume_from_step": 800,
+    "purpose": "Resume baseline with last-only periodic checkpoints"
+  },
+  "source_registry": {
+    "main": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/code/main.py",
+      "phase3_sha256": "a9d73821ec0f6a110025b0e95c82d7a157024b40d5c385a05f3e13758d1bc26a",
+      "reference_sha256": "a9d73821ec0f6a110025b0e95c82d7a157024b40d5c385a05f3e13758d1bc26a",
+      "identical": true
+    },
+    "arguments": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/code/arguments.py",
+      "phase3_sha256": "c7476b54cf225ef3c411371f8f9ded85465599c98967f76d534cea607aeb0e2e",
+      "reference_sha256": "c7476b54cf225ef3c411371f8f9ded85465599c98967f76d534cea607aeb0e2e",
+      "identical": true
+    },
+    "encoder": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/code/model/encoder.py",
+      "phase3_sha256": "5f2c271b98420e0555d592c79ebc93557f3aed95477d3b40a4c84aa06ec06b80",
+      "reference_sha256": "b57a4b7b08f0285f54e24d4426a9edadc282bf0ea5d592f77d58476b2e852a61",
+      "identical": false
+    },
+    "evaluator": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/code/evaluation/evaluate.py",
+      "phase3_sha256": "f8db2f5a35a59d602384355f387e4550511b779856b01ec9b58e4ceddd5acdd1",
+      "reference_sha256": "f8db2f5a35a59d602384355f387e4550511b779856b01ec9b58e4ceddd5acdd1",
+      "identical": true
+    },
+    "eval_utils": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/code/utils/eval_utils.py",
+      "phase3_sha256": "e36fd4cd9abcec898bc7b1d70d9b87756cbef4d9e9f546cc2d8eb3f4dab72b3f",
+      "reference_sha256": "e36fd4cd9abcec898bc7b1d70d9b87756cbef4d9e9f546cc2d8eb3f4dab72b3f",
+      "identical": true
+    }
+  },
+  "training_calls": [
+    {
+      "function": "ModelCheckpoint",
+      "line": 76,
+      "source": "ModelCheckpoint(\n        dirpath=experiment_dir,\n        monitor=None,\n        save_top_k=1,\n        save_last=True,\n        save_weights_only=False,\n        every_n_train_steps=100,\n        every_n_epochs=0,\n        save_on_train_epoch_end=False,\n        filename=\"{epoch}-{step}\",\n    )"
+    },
+    {
+      "function": "Trainer",
+      "line": 95,
+      "source": "pl.Trainer(\n        default_root_dir=experiment_dir,\n        max_epochs=args.num_epoch,\n        logger=logger,\n        enable_checkpointing=True,\n        strategy=strategy if args.gpus > 1 else \"auto\",\n        precision=precision,\n        check_val_every_n_epoch=args.validate_every if args.validate else 1,\n        callbacks=[lr_monitor, checkpoint_callback, ColabTrainingSetup()],\n        accelerator='gpu',\n        devices=args.gpus,\n        accumulate_grad_batches=args.accumulate_grad_batches,\n        limit_val_batches=args.limit_val_batches if args.validate else 0,\n        num_sanity_val_steps=2 if args.validate else 0,\n        log_every_n_steps=10,\n    )"
+    },
+    {
+      "function": "fit",
+      "line": 116,
+      "source": "trainer.fit(model, datamodule=dm, ckpt_path=resume_path)"
+    },
+    {
+      "function": "save_checkpoint",
+      "line": 117,
+      "source": "trainer.save_checkpoint(os.path.join(experiment_dir, \"final.ckpt\"))"
+    },
+    {
+      "function": "test",
+      "line": 120,
+      "source": "trainer.test(model, datamodule=dm)"
+    }
+  ],
+  "optimizer_functions": [
+    {
+      "function": "configure_optimizers",
+      "line": 88,
+      "source": "def configure_optimizers(self):\n\n        # TODO(sihaoc): maybe add learning rate scaling\n        optimizer = torch.optim.AdamW(self.parameters(), lr=self.params.learning_rate)\n\n        if self.params.lr_scheduler == \"constant\":\n            scheduler = get_constant_schedule_with_warmup(\n                optimizer,\n                num_warmup_steps=self.params.warmup_steps,\n            )\n        elif self.params.lr_scheduler == \"linear\":\n            scheduler = get_linear_schedule_with_warmup(\n                optimizer,\n                num_warmup_steps=self.params.warmup_steps,\n                num_training_steps=self.trainer.estimated_stepping_batches,\n            )\n        else:\n            raise ValueError(f\"Invalid scheduler type: {self.params.scheduler_type}\")\n\n        return {\n            \"optimizer\": optimizer,\n            \"lr_scheduler\": {\n                \"scheduler\": scheduler,\n                \"interval\": \"step\",\n                \"frequency\": 1\n            }\n        }"
+    }
+  ],
+  "argument_definitions": [
+    {
+      "flags": [
+        "--experiment_name"
+      ],
+      "source": "parser.add_argument(\"--experiment_name\", type=str, default=\"train\",\n                        help=\"name of the experiment to save the outputs + model checkpoint\")"
+    },
+    {
+      "flags": [
+        "--output_dir"
+      ],
+      "source": "parser.add_argument(\"--output_dir\", type=str, default=\"output/\",\n                        help=\"Output directory to save model, arguments, and results\")"
+    },
+    {
+      "flags": [
+        "--train"
+      ],
+      "source": "parser.add_argument(\"--train\", action='store_true', default=False,\n                        help=\"Run training\")"
+    },
+    {
+      "flags": [
+        "--validate"
+      ],
+      "source": "parser.add_argument(\"--validate\", action='store_true', default=False,\n                        help=\"validate during training (after epochs)\")"
+    },
+    {
+      "flags": [
+        "--evaluate"
+      ],
+      "source": "parser.add_argument(\"--evaluate\", action='store_true', default=False,\n                        help=\"Evaluate on the test set\")"
+    },
+    {
+      "flags": [
+        "--validate_every"
+      ],
+      "source": "parser.add_argument(\"--validate_every\", type=int, default=1,\n                        help=\"Validate every N epochs\")"
+    },
+    {
+      "flags": [
+        "--limit_val_batches"
+      ],
+      "source": "parser.add_argument(\"--limit_val_batches\", type=float, default=1.0,\n                        help=\"Percentage of validation set used during training\")"
+    },
+    {
+      "flags": [
+        "--lr_scheduler"
+      ],
+      "source": "parser.add_argument(\"--lr_scheduler\", type=str, choices=[\"constant\", \"linear\"], default=\"constant\",\n                        help=\"learning rate scheduler to use\")"
+    },
+    {
+      "flags": [
+        "--learning_rate"
+      ],
+      "source": "parser.add_argument(\"--learning_rate\", type=float, default=2e-5,\n                        help=\"Specifies learning rate\")"
+    },
+    {
+      "flags": [
+        "--loss_type"
+      ],
+      "source": "parser.add_argument(\"--loss_type\", type=str, default=\"supcon\", choices=list(LOSS_CLASSES.keys()),\n                        help=\"Type of loss / training objective for training the model. Affects how dataloader works.\")"
+    },
+    {
+      "flags": [
+        "--load_checkpoint"
+      ],
+      "source": "parser.add_argument(\"--load_checkpoint\", default=False, action='store_true',\n                        help=\"If True, will load the latest checkpoint\")"
+    },
+    {
+      "flags": [
+        "--precision"
+      ],
+      "source": "parser.add_argument(\"--precision\", default=\"16\", type=str,\n                        help=\"Precision of model weights\")"
+    },
+    {
+      "flags": [
+        "--num_epoch"
+      ],
+      "source": "parser.add_argument(\"--num_epoch\", type=int, default=20,\n                        help=\"Number of epochs\")"
+    },
+    {
+      "flags": [
+        "--warmup_steps"
+      ],
+      "source": "parser.add_argument(\"--warmup_steps\", type=int, default=10,\n                        help=\"Number of warmup steps\")"
+    },
+    {
+      "flags": [
+        "--gradient_checkpointing"
+      ],
+      "source": "parser.add_argument(\"--gradient_checkpointing\", default=False, action=\"store_true\",\n                        help=\"If True, activates Gradient Checkpointing\")"
+    },
+    {
+      "flags": [
+        "--temperature"
+      ],
+      "source": "parser.add_argument(\"--temperature\", type=float, default=0.01,\n                        help=\"Temperature to use for SupCon loss\")"
+    },
+    {
+      "flags": [
+        "--save_top_k_ckpts"
+      ],
+      "source": "parser.add_argument(\"--save_top_k_ckpts\", default=1, type=int,\n                        help=\"Number of checkpoints to save\")"
+    },
+    {
+      "flags": [
+        "--accumulate_grad_batches"
+      ],
+      "source": "parser.add_argument(\"--accumulate_grad_batches\", default=1, type=int,\n                        help=\"Number of batches to accumulate gradients over\")"
+    }
+  ],
+  "has_max_steps_cli": false,
+  "has_max_steps_trainer": false,
+  "source_files_modified": false,
+  "configuration_frozen": false,
+  "training_started": false,
+  "runtime_seconds": 3.45
+}

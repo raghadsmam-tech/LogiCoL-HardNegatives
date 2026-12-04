@@ -1,0 +1,1 @@
+{"arm": "A", "checkpoint_sha256": "efd5b734eec86de31f5038bee06d6414b59e0b60b25d0555bd5c278317c5cfaa", "documents": 67, "max_abs_difference": 0.0, "new_chunks": 2, "reused_chunks": 1, "status": "PASSED", "test_queries_used": 0}

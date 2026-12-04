@@ -1,0 +1,226 @@
+{
+  "task_id": "P3-11",
+  "status": "SOURCE_INSPECTION_PREPARED",
+  "final_steps_per_arm": 2000,
+  "budget_decision_sha256": "05b69ddfcef4899a105a041296258ffb86de8b647da91dfeb45f24d1a6f1c9c1",
+  "source_registry": {
+    "pilot_runner": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/train_pilot.py",
+      "sha256": "bad1287945859de0b91f72d63c11a9365344ea3662bf1266c14905812cbb96cd",
+      "lines": 732
+    },
+    "data_module": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/code/datamodule/complex_query_dataset.py",
+      "sha256": "45a0f0de504afdd2441fffc5bccff8a2ec589bb20d64d12ca1b4f7810d2f9662",
+      "lines": 724
+    },
+    "data_utils": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/code/utils/data_utils.py",
+      "sha256": "6a82f3d8145581db30f32f13ede3bd85fa8532e7ae54ae9c352c7d1764d24bf9",
+      "lines": 482
+    },
+    "encoder": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/code/model/encoder.py",
+      "sha256": "5f2c271b98420e0555d592c79ebc93557f3aed95477d3b40a4c84aa06ec06b80",
+      "lines": 389
+    },
+    "arguments": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/code/arguments.py",
+      "sha256": "c7476b54cf225ef3c411371f8f9ded85465599c98967f76d534cea607aeb0e2e",
+      "lines": 152
+    },
+    "original_training": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/code/main.py",
+      "sha256": "a9d73821ec0f6a110025b0e95c82d7a157024b40d5c385a05f3e13758d1bc26a",
+      "lines": 125
+    }
+  },
+  "recovery_sensitive_locations": [
+    {
+      "component": "pilot_runner",
+      "line": 177,
+      "code": "pl.seed_everything(args.random_seed, workers=True)"
+    },
+    {
+      "component": "pilot_runner",
+      "line": 417,
+      "code": "def on_train_start(self, trainer, pl_module):"
+    },
+    {
+      "component": "pilot_runner",
+      "line": 471,
+      "code": "def on_train_batch_start("
+    },
+    {
+      "component": "pilot_runner",
+      "line": 539,
+      "code": "def on_train_batch_end("
+    },
+    {
+      "component": "pilot_runner",
+      "line": 617,
+      "code": "scaler=torch.cuda.amp.GradScaler("
+    },
+    {
+      "component": "pilot_runner",
+      "line": 627,
+      "code": "max_epochs=settings[\"max_epochs\"],"
+    },
+    {
+      "component": "pilot_runner",
+      "line": 628,
+      "code": "max_steps=settings[\"max_steps\"],"
+    },
+    {
+      "component": "pilot_runner",
+      "line": 648,
+      "code": "ckpt_path=None"
+    },
+    {
+      "component": "pilot_runner",
+      "line": 657,
+      "code": "assert trainer.global_step == settings[\"max_steps\"]"
+    },
+    {
+      "component": "pilot_runner",
+      "line": 658,
+      "code": "assert len(monitor.records) == settings[\"max_steps\"]"
+    },
+    {
+      "component": "pilot_runner",
+      "line": 668,
+      "code": "trainer.save_checkpoint("
+    },
+    {
+      "component": "data_module",
+      "line": 34,
+      "code": "def __getitem__(self, doc_id):"
+    },
+    {
+      "component": "data_module",
+      "line": 84,
+      "code": "def __len__(self):"
+    },
+    {
+      "component": "data_module",
+      "line": 87,
+      "code": "def __getitem__(self, idx):"
+    },
+    {
+      "component": "data_module",
+      "line": 98,
+      "code": "pos_doc_indices = random.sample(cand_docs, num_docs)"
+    },
+    {
+      "component": "data_module",
+      "line": 314,
+      "code": "random.shuffle(self.query_group_keys)"
+    },
+    {
+      "component": "data_module",
+      "line": 336,
+      "code": "random.shuffle(random_groups)"
+    },
+    {
+      "component": "data_module",
+      "line": 353,
+      "code": "random.shuffle(self.query_group_keys)"
+    },
+    {
+      "component": "data_module",
+      "line": 355,
+      "code": "def __len__(self):"
+    },
+    {
+      "component": "data_module",
+      "line": 358,
+      "code": "def __getitem__(self, idx):"
+    },
+    {
+      "component": "data_module",
+      "line": 374,
+      "code": "pos_doc_indices = random.sample(cand_docs, num_docs)"
+    },
+    {
+      "component": "data_module",
+      "line": 637,
+      "code": "def convert_train_to_features(self, batch_examples):"
+    },
+    {
+      "component": "data_module",
+      "line": 673,
+      "code": "def train_dataloader(self):"
+    },
+    {
+      "component": "data_module",
+      "line": 674,
+      "code": "return DataLoader(self.train_dataset,"
+    },
+    {
+      "component": "data_module",
+      "line": 677,
+      "code": "shuffle=True,"
+    },
+    {
+      "component": "data_module",
+      "line": 681,
+      "code": "return DataLoader(self.validation_dataset,"
+    },
+    {
+      "component": "data_module",
+      "line": 684,
+      "code": "shuffle=False,"
+    },
+    {
+      "component": "data_module",
+      "line": 688,
+      "code": "return DataLoader(self.test_dataset,"
+    },
+    {
+      "component": "data_module",
+      "line": 691,
+      "code": "shuffle=False,"
+    },
+    {
+      "component": "encoder",
+      "line": 88,
+      "code": "def configure_optimizers(self):"
+    },
+    {
+      "component": "encoder",
+      "line": 150,
+      "code": "def training_step(self, train_batch, batch_idx):"
+    },
+    {
+      "component": "original_training",
+      "line": 17,
+      "code": "def on_train_start(self, trainer, pl_module):"
+    },
+    {
+      "component": "original_training",
+      "line": 31,
+      "code": "pl.seed_everything(args.random_seed, workers=True)"
+    },
+    {
+      "component": "original_training",
+      "line": 97,
+      "code": "max_epochs=args.num_epoch,"
+    },
+    {
+      "component": "original_training",
+      "line": 116,
+      "code": "trainer.fit(model, datamodule=dm, ckpt_path=resume_path)"
+    },
+    {
+      "component": "original_training",
+      "line": 117,
+      "code": "trainer.save_checkpoint(os.path.join(experiment_dir, \"final.ckpt\"))"
+    }
+  ],
+  "inspection_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/training_recovery_source_inspection.txt",
+  "inspection_sha256": "4681eb2c08774f57dd5814a9a7b0fde519d0f80bb18745f514a722e08d9af684",
+  "source_files_modified": false,
+  "recovery_verified": false,
+  "training_started": false,
+  "test_evaluation_performed": false
+}

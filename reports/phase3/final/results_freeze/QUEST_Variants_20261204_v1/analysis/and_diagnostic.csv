@@ -1,0 +1,13 @@
+split,arm,template,n_queries,n_top10_slots,status,count,fraction_of_slots
+test,A,AND,1497,14970,confirmed_exactly_one,1633,0.10908483633934536
+test,A,AND,1497,14970,conflict,0,0.0
+test,A,AND,1497,14970,insufficient,11409,0.762124248496994
+test,A,AND,1497,14970,ruled_out,1928,0.12879091516366065
+test,B,AND,1497,14970,confirmed_exactly_one,619,0.04134936539746159
+test,B,AND,1497,14970,conflict,0,0.0
+test,B,AND,1497,14970,insufficient,13779,0.920440881763527
+test,B,AND,1497,14970,ruled_out,572,0.03820975283901135
+test,C,AND,1497,14970,confirmed_exactly_one,1057,0.07060788243152973
+test,C,AND,1497,14970,conflict,0,0.0
+test,C,AND,1497,14970,insufficient,12713,0.8492317969271878
+test,C,AND,1497,14970,ruled_out,1200,0.08016032064128256

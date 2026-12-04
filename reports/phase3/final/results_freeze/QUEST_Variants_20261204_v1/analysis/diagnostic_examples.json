@@ -1,0 +1,4640 @@
+{
+  "scope": "post-hoc descriptive diagnostic; not representative or inferential",
+  "selection": "minimum SHA256(query_id) within each nonempty template/comparison/metric/direction stratum",
+  "source_analysis": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/analysis_P3_19_P3_20/test/20261204T125118Z_de6h106u",
+  "source_manifest_sha256": "a3b021969933819a70b2d3cff584e7895e78fed2a3339cb6720dce4f90cda537",
+  "cases": [
+    {
+      "template": "AND",
+      "comparison": "C_vs_A",
+      "metric": "R@1000",
+      "direction": "declined",
+      "n_candidates": 834,
+      "query_id": "quest_variants_test_row_08072",
+      "query_text": "Flora of Peninsular Malaysia that is also Trees of Indo-China.",
+      "arms": {
+        "A": {
+          "template": "AND",
+          "hits1000": 19,
+          "recall1000": 0.59375,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 32,
+            "mean_rank": 1863.40625,
+            "best": [
+              {
+                "doc_id": "quest_209084",
+                "rank": 74,
+                "score": 0.8811787366867065
+              },
+              {
+                "doc_id": "quest_209083",
+                "rank": 108,
+                "score": 0.8754478693008423
+              },
+              {
+                "doc_id": "quest_207871",
+                "rank": 128,
+                "score": 0.8720187544822693
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_345487",
+              "rank": 1,
+              "score": 0.9129818081855774
+            },
+            {
+              "doc_id": "quest_208067",
+              "rank": 2,
+              "score": 0.9103517532348633
+            },
+            {
+              "doc_id": "quest_207096",
+              "rank": 3,
+              "score": 0.9077050685882568
+            }
+          ]
+        },
+        "B": {
+          "template": "AND",
+          "hits1000": 1,
+          "recall1000": 0.03125,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 32,
+            "mean_rank": 16172.90625,
+            "best": [
+              {
+                "doc_id": "quest_208219",
+                "rank": 704,
+                "score": 0.6286599636077881
+              },
+              {
+                "doc_id": "quest_209072",
+                "rank": 1939,
+                "score": 0.6150974035263062
+              },
+              {
+                "doc_id": "quest_207871",
+                "rank": 2234,
+                "score": 0.6130245327949524
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_197860",
+              "rank": 1,
+              "score": 0.6899988651275635
+            },
+            {
+              "doc_id": "quest_198840",
+              "rank": 2,
+              "score": 0.6773016452789307
+            },
+            {
+              "doc_id": "quest_239682",
+              "rank": 3,
+              "score": 0.6726309061050415
+            }
+          ]
+        },
+        "C": {
+          "template": "AND",
+          "hits1000": 1,
+          "recall1000": 0.03125,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 32,
+            "mean_rank": 9511.40625,
+            "best": [
+              {
+                "doc_id": "quest_208219",
+                "rank": 781,
+                "score": 0.7392944097518921
+              },
+              {
+                "doc_id": "quest_207871",
+                "rank": 1260,
+                "score": 0.7326953411102295
+              },
+              {
+                "doc_id": "quest_210303",
+                "rank": 2422,
+                "score": 0.7218248248100281
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_235997",
+              "rank": 1,
+              "score": 0.7859278917312622
+            },
+            {
+              "doc_id": "quest_199567",
+              "rank": 2,
+              "score": 0.7816342711448669
+            },
+            {
+              "doc_id": "quest_229667",
+              "rank": 3,
+              "score": 0.775621771812439
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "AND",
+      "comparison": "C_vs_A",
+      "metric": "R@1000",
+      "direction": "improved",
+      "n_candidates": 263,
+      "query_id": "quest_variants_test_row_10732",
+      "query_text": "Mammals found in Asia that are also found in Southeast Asia.",
+      "arms": {
+        "A": {
+          "template": "AND",
+          "hits1000": 62,
+          "recall1000": 0.62,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 100,
+            "mean_rank": 1101.31,
+            "best": [
+              {
+                "doc_id": "quest_350406",
+                "rank": 7,
+                "score": 0.8312700986862183
+              },
+              {
+                "doc_id": "quest_257031",
+                "rank": 10,
+                "score": 0.8247371912002563
+              },
+              {
+                "doc_id": "quest_252748",
+                "rank": 51,
+                "score": 0.7965652942657471
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_294031",
+              "rank": 1,
+              "score": 0.8772520422935486
+            },
+            {
+              "doc_id": "quest_269352",
+              "rank": 2,
+              "score": 0.8680403232574463
+            },
+            {
+              "doc_id": "quest_274455",
+              "rank": 3,
+              "score": 0.8569384813308716
+            }
+          ]
+        },
+        "B": {
+          "template": "AND",
+          "hits1000": 14,
+          "recall1000": 0.14,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 100,
+            "mean_rank": 8698.07,
+            "best": [
+              {
+                "doc_id": "quest_299892",
+                "rank": 9,
+                "score": 0.43580925464630127
+              },
+              {
+                "doc_id": "quest_256933",
+                "rank": 68,
+                "score": 0.413617879152298
+              },
+              {
+                "doc_id": "quest_255680",
+                "rank": 158,
+                "score": 0.40433913469314575
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_303514",
+              "rank": 1,
+              "score": 0.46020713448524475
+            },
+            {
+              "doc_id": "quest_311118",
+              "rank": 2,
+              "score": 0.44552960991859436
+            },
+            {
+              "doc_id": "quest_304049",
+              "rank": 3,
+              "score": 0.44538846611976624
+            }
+          ]
+        },
+        "C": {
+          "template": "AND",
+          "hits1000": 63,
+          "recall1000": 0.63,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 100,
+            "mean_rank": 1202.67,
+            "best": [
+              {
+                "doc_id": "quest_269371",
+                "rank": 13,
+                "score": 0.5936300754547119
+              },
+              {
+                "doc_id": "quest_257087",
+                "rank": 14,
+                "score": 0.5904800891876221
+              },
+              {
+                "doc_id": "quest_257408",
+                "rank": 36,
+                "score": 0.580612063407898
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_348189",
+              "rank": 1,
+              "score": 0.6125460863113403
+            },
+            {
+              "doc_id": "quest_242721",
+              "rank": 2,
+              "score": 0.6065528392791748
+            },
+            {
+              "doc_id": "quest_302132",
+              "rank": 3,
+              "score": 0.60463547706604
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "AND",
+      "comparison": "C_vs_B",
+      "metric": "R@1000",
+      "direction": "declined",
+      "n_candidates": 201,
+      "query_id": "quest_variants_test_row_06809",
+      "query_text": "Plants that are found in Wyoming and the Great Lakes region of North America.",
+      "arms": {
+        "A": {
+          "template": "AND",
+          "hits1000": 3,
+          "recall1000": 0.3333333333333333,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 9,
+            "mean_rank": 2956.5555555555557,
+            "best": [
+              {
+                "doc_id": "quest_199106",
+                "rank": 139,
+                "score": 0.7886516451835632
+              },
+              {
+                "doc_id": "quest_200625",
+                "rank": 464,
+                "score": 0.7568557262420654
+              },
+              {
+                "doc_id": "quest_200821",
+                "rank": 547,
+                "score": 0.7527893781661987
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_222085",
+              "rank": 1,
+              "score": 0.8908404111862183
+            },
+            {
+              "doc_id": "quest_222767",
+              "rank": 2,
+              "score": 0.887892484664917
+            },
+            {
+              "doc_id": "quest_201941",
+              "rank": 3,
+              "score": 0.8750567436218262
+            }
+          ]
+        },
+        "B": {
+          "template": "AND",
+          "hits1000": 2,
+          "recall1000": 0.2222222222222222,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 9,
+            "mean_rank": 7003.777777777777,
+            "best": [
+              {
+                "doc_id": "quest_212925",
+                "rank": 464,
+                "score": 0.5849050283432007
+              },
+              {
+                "doc_id": "quest_222125",
+                "rank": 986,
+                "score": 0.5776062607765198
+              },
+              {
+                "doc_id": "quest_220794",
+                "rank": 1060,
+                "score": 0.576906681060791
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_204762",
+              "rank": 1,
+              "score": 0.6198858022689819
+            },
+            {
+              "doc_id": "quest_197664",
+              "rank": 2,
+              "score": 0.6182398796081543
+            },
+            {
+              "doc_id": "quest_239672",
+              "rank": 3,
+              "score": 0.6175785064697266
+            }
+          ]
+        },
+        "C": {
+          "template": "AND",
+          "hits1000": 0,
+          "recall1000": 0.0,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 9,
+            "mean_rank": 4308.777777777777,
+            "best": [
+              {
+                "doc_id": "quest_200625",
+                "rank": 1214,
+                "score": 0.7160797715187073
+              },
+              {
+                "doc_id": "quest_212925",
+                "rank": 1598,
+                "score": 0.711687445640564
+              },
+              {
+                "doc_id": "quest_203384",
+                "rank": 1769,
+                "score": 0.7099791765213013
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_216821",
+              "rank": 1,
+              "score": 0.7643898725509644
+            },
+            {
+              "doc_id": "quest_215546",
+              "rank": 2,
+              "score": 0.7557728290557861
+            },
+            {
+              "doc_id": "quest_212145",
+              "rank": 3,
+              "score": 0.7555454969406128
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "AND",
+      "comparison": "C_vs_B",
+      "metric": "R@1000",
+      "direction": "improved",
+      "n_candidates": 999,
+      "query_id": "quest_variants_test_row_07059",
+      "query_text": "Flowers that are part of the Asterales family.",
+      "arms": {
+        "A": {
+          "template": "AND",
+          "hits1000": 20,
+          "recall1000": 0.2,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 100,
+            "mean_rank": 5898.8,
+            "best": [
+              {
+                "doc_id": "quest_197780",
+                "rank": 3,
+                "score": 0.857209324836731
+              },
+              {
+                "doc_id": "quest_199155",
+                "rank": 38,
+                "score": 0.8437500596046448
+              },
+              {
+                "doc_id": "quest_346239",
+                "rank": 40,
+                "score": 0.843244731426239
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_204817",
+              "rank": 1,
+              "score": 0.8608365058898926
+            },
+            {
+              "doc_id": "quest_197413",
+              "rank": 2,
+              "score": 0.8576246500015259
+            },
+            {
+              "doc_id": "quest_197780",
+              "rank": 3,
+              "score": 0.857209324836731
+            }
+          ]
+        },
+        "B": {
+          "template": "AND",
+          "hits1000": 7,
+          "recall1000": 0.07,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 100,
+            "mean_rank": 11114.14,
+            "best": [
+              {
+                "doc_id": "quest_228040",
+                "rank": 78,
+                "score": 0.5724387168884277
+              },
+              {
+                "doc_id": "quest_223688",
+                "rank": 185,
+                "score": 0.5667064189910889
+              },
+              {
+                "doc_id": "quest_205899",
+                "rank": 272,
+                "score": 0.5632967948913574
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_197860",
+              "rank": 1,
+              "score": 0.6014164686203003
+            },
+            {
+              "doc_id": "quest_199703",
+              "rank": 2,
+              "score": 0.5953565835952759
+            },
+            {
+              "doc_id": "quest_197351",
+              "rank": 3,
+              "score": 0.5923221707344055
+            }
+          ]
+        },
+        "C": {
+          "template": "AND",
+          "hits1000": 15,
+          "recall1000": 0.15,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 100,
+            "mean_rank": 7377.36,
+            "best": [
+              {
+                "doc_id": "quest_198613",
+                "rank": 62,
+                "score": 0.736493706703186
+              },
+              {
+                "doc_id": "quest_346239",
+                "rank": 95,
+                "score": 0.7325159311294556
+              },
+              {
+                "doc_id": "quest_216968",
+                "rank": 111,
+                "score": 0.731427788734436
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_216962",
+              "rank": 1,
+              "score": 0.7556309700012207
+            },
+            {
+              "doc_id": "quest_197413",
+              "rank": 2,
+              "score": 0.7556149959564209
+            },
+            {
+              "doc_id": "quest_221903",
+              "rank": 3,
+              "score": 0.7542446851730347
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "AND_AND",
+      "comparison": "C_vs_A",
+      "metric": "R@1000",
+      "direction": "declined",
+      "n_candidates": 143,
+      "query_id": "quest_variants_test_row_01711",
+      "query_text": "Films from 1999 that are also Indian crime action films and crime action films of the 1990s.",
+      "arms": {
+        "A": {
+          "template": "AND_AND",
+          "hits1000": 8,
+          "recall1000": 0.8,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 10,
+            "mean_rank": 664.4,
+            "best": [
+              {
+                "doc_id": "quest_73236",
+                "rank": 2,
+                "score": 0.8057534098625183
+              },
+              {
+                "doc_id": "quest_65137",
+                "rank": 12,
+                "score": 0.7826264500617981
+              },
+              {
+                "doc_id": "quest_55269",
+                "rank": 22,
+                "score": 0.7628312110900879
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_61357",
+              "rank": 1,
+              "score": 0.8218175172805786
+            },
+            {
+              "doc_id": "quest_73236",
+              "rank": 2,
+              "score": 0.8057534098625183
+            },
+            {
+              "doc_id": "quest_61430",
+              "rank": 3,
+              "score": 0.7979313135147095
+            }
+          ]
+        },
+        "B": {
+          "template": "AND_AND",
+          "hits1000": 3,
+          "recall1000": 0.3,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 10,
+            "mean_rank": 3379.5,
+            "best": [
+              {
+                "doc_id": "quest_73236",
+                "rank": 22,
+                "score": 0.40677350759506226
+              },
+              {
+                "doc_id": "quest_35876",
+                "rank": 144,
+                "score": 0.3685571253299713
+              },
+              {
+                "doc_id": "quest_55269",
+                "rank": 816,
+                "score": 0.3188818097114563
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_79328",
+              "rank": 1,
+              "score": 0.4711361527442932
+            },
+            {
+              "doc_id": "quest_8372",
+              "rank": 2,
+              "score": 0.45718300342559814
+            },
+            {
+              "doc_id": "quest_2157",
+              "rank": 3,
+              "score": 0.45497751235961914
+            }
+          ]
+        },
+        "C": {
+          "template": "AND_AND",
+          "hits1000": 7,
+          "recall1000": 0.7,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 10,
+            "mean_rank": 1102.0,
+            "best": [
+              {
+                "doc_id": "quest_65137",
+                "rank": 3,
+                "score": 0.5572003722190857
+              },
+              {
+                "doc_id": "quest_55269",
+                "rank": 10,
+                "score": 0.5275408029556274
+              },
+              {
+                "doc_id": "quest_73236",
+                "rank": 20,
+                "score": 0.5133437514305115
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_8372",
+              "rank": 1,
+              "score": 0.570465087890625
+            },
+            {
+              "doc_id": "quest_326860",
+              "rank": 2,
+              "score": 0.5605959892272949
+            },
+            {
+              "doc_id": "quest_65137",
+              "rank": 3,
+              "score": 0.5572003722190857
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "AND_AND",
+      "comparison": "C_vs_A",
+      "metric": "R@1000",
+      "direction": "improved",
+      "n_candidates": 56,
+      "query_id": "quest_variants_test_row_02129",
+      "query_text": "Japanese science fiction films that are also superhero films and kaiju films.",
+      "arms": {
+        "A": {
+          "template": "AND_AND",
+          "hits1000": 62,
+          "recall1000": 0.7848101265822784,
+          "precision1": 1,
+          "violation": null,
+          "gold": {
+            "n": 79,
+            "mean_rank": 1013.2911392405064,
+            "best": [
+              {
+                "doc_id": "quest_30789",
+                "rank": 1,
+                "score": 0.8479276895523071
+              },
+              {
+                "doc_id": "quest_140578",
+                "rank": 2,
+                "score": 0.8443508744239807
+              },
+              {
+                "doc_id": "quest_326486",
+                "rank": 7,
+                "score": 0.8217641115188599
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_30789",
+              "rank": 1,
+              "score": 0.8479276895523071
+            },
+            {
+              "doc_id": "quest_140578",
+              "rank": 2,
+              "score": 0.8443508744239807
+            },
+            {
+              "doc_id": "quest_75746",
+              "rank": 3,
+              "score": 0.8345703482627869
+            }
+          ]
+        },
+        "B": {
+          "template": "AND_AND",
+          "hits1000": 39,
+          "recall1000": 0.4936708860759494,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 79,
+            "mean_rank": 2326.6708860759495,
+            "best": [
+              {
+                "doc_id": "quest_30789",
+                "rank": 53,
+                "score": 0.382705956697464
+              },
+              {
+                "doc_id": "quest_3882",
+                "rank": 78,
+                "score": 0.3779699206352234
+              },
+              {
+                "doc_id": "quest_7212",
+                "rank": 79,
+                "score": 0.3776214122772217
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_143688",
+              "rank": 1,
+              "score": 0.44732481241226196
+            },
+            {
+              "doc_id": "quest_12404",
+              "rank": 2,
+              "score": 0.4413265585899353
+            },
+            {
+              "doc_id": "quest_41137",
+              "rank": 3,
+              "score": 0.434609055519104
+            }
+          ]
+        },
+        "C": {
+          "template": "AND_AND",
+          "hits1000": 68,
+          "recall1000": 0.8607594936708861,
+          "precision1": 1,
+          "violation": null,
+          "gold": {
+            "n": 79,
+            "mean_rank": 937.9620253164557,
+            "best": [
+              {
+                "doc_id": "quest_120400",
+                "rank": 1,
+                "score": 0.5876181125640869
+              },
+              {
+                "doc_id": "quest_30789",
+                "rank": 3,
+                "score": 0.5831234455108643
+              },
+              {
+                "doc_id": "quest_3882",
+                "rank": 5,
+                "score": 0.5730612277984619
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_120400",
+              "rank": 1,
+              "score": 0.5876181125640869
+            },
+            {
+              "doc_id": "quest_26054",
+              "rank": 2,
+              "score": 0.5874217748641968
+            },
+            {
+              "doc_id": "quest_30789",
+              "rank": 3,
+              "score": 0.5831234455108643
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "AND_AND",
+      "comparison": "C_vs_B",
+      "metric": "R@1000",
+      "direction": "declined",
+      "n_candidates": 41,
+      "query_id": "quest_variants_test_row_07652",
+      "query_text": "Plant that is part of the flora of both India and Malesia and Malaysia.",
+      "arms": {
+        "A": {
+          "template": "AND_AND",
+          "hits1000": 1,
+          "recall1000": 0.034482758620689655,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 29,
+            "mean_rank": 4577.448275862069,
+            "best": [
+              {
+                "doc_id": "quest_223056",
+                "rank": 676,
+                "score": 0.8235277533531189
+              },
+              {
+                "doc_id": "quest_214843",
+                "rank": 1407,
+                "score": 0.7913805842399597
+              },
+              {
+                "doc_id": "quest_215032",
+                "rank": 1451,
+                "score": 0.7897094488143921
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_208067",
+              "rank": 1,
+              "score": 0.8998501300811768
+            },
+            {
+              "doc_id": "quest_205628",
+              "rank": 2,
+              "score": 0.8922958374023438
+            },
+            {
+              "doc_id": "quest_347376",
+              "rank": 3,
+              "score": 0.8912476301193237
+            }
+          ]
+        },
+        "B": {
+          "template": "AND_AND",
+          "hits1000": 5,
+          "recall1000": 0.1724137931034483,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 29,
+            "mean_rank": 10617.862068965518,
+            "best": [
+              {
+                "doc_id": "quest_347021",
+                "rank": 164,
+                "score": 0.6669895648956299
+              },
+              {
+                "doc_id": "quest_226666",
+                "rank": 570,
+                "score": 0.655881404876709
+              },
+              {
+                "doc_id": "quest_199247",
+                "rank": 572,
+                "score": 0.655873715877533
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_197860",
+              "rank": 1,
+              "score": 0.7187979221343994
+            },
+            {
+              "doc_id": "quest_221131",
+              "rank": 2,
+              "score": 0.6919445395469666
+            },
+            {
+              "doc_id": "quest_210787",
+              "rank": 3,
+              "score": 0.6917285323143005
+            }
+          ]
+        },
+        "C": {
+          "template": "AND_AND",
+          "hits1000": 1,
+          "recall1000": 0.034482758620689655,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 29,
+            "mean_rank": 13294.965517241379,
+            "best": [
+              {
+                "doc_id": "quest_241499",
+                "rank": 968,
+                "score": 0.7321664094924927
+              },
+              {
+                "doc_id": "quest_347021",
+                "rank": 1225,
+                "score": 0.7285717725753784
+              },
+              {
+                "doc_id": "quest_226666",
+                "rank": 1401,
+                "score": 0.7267600297927856
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_239820",
+              "rank": 1,
+              "score": 0.7773973941802979
+            },
+            {
+              "doc_id": "quest_213834",
+              "rank": 2,
+              "score": 0.7770075798034668
+            },
+            {
+              "doc_id": "quest_235873",
+              "rank": 3,
+              "score": 0.772542417049408
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "AND_AND",
+      "comparison": "C_vs_B",
+      "metric": "R@1000",
+      "direction": "improved",
+      "n_candidates": 181,
+      "query_id": "quest_variants_test_row_01711",
+      "query_text": "Films from 1999 that are also Indian crime action films and crime action films of the 1990s.",
+      "arms": {
+        "A": {
+          "template": "AND_AND",
+          "hits1000": 8,
+          "recall1000": 0.8,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 10,
+            "mean_rank": 664.4,
+            "best": [
+              {
+                "doc_id": "quest_73236",
+                "rank": 2,
+                "score": 0.8057534098625183
+              },
+              {
+                "doc_id": "quest_65137",
+                "rank": 12,
+                "score": 0.7826264500617981
+              },
+              {
+                "doc_id": "quest_55269",
+                "rank": 22,
+                "score": 0.7628312110900879
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_61357",
+              "rank": 1,
+              "score": 0.8218175172805786
+            },
+            {
+              "doc_id": "quest_73236",
+              "rank": 2,
+              "score": 0.8057534098625183
+            },
+            {
+              "doc_id": "quest_61430",
+              "rank": 3,
+              "score": 0.7979313135147095
+            }
+          ]
+        },
+        "B": {
+          "template": "AND_AND",
+          "hits1000": 3,
+          "recall1000": 0.3,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 10,
+            "mean_rank": 3379.5,
+            "best": [
+              {
+                "doc_id": "quest_73236",
+                "rank": 22,
+                "score": 0.40677350759506226
+              },
+              {
+                "doc_id": "quest_35876",
+                "rank": 144,
+                "score": 0.3685571253299713
+              },
+              {
+                "doc_id": "quest_55269",
+                "rank": 816,
+                "score": 0.3188818097114563
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_79328",
+              "rank": 1,
+              "score": 0.4711361527442932
+            },
+            {
+              "doc_id": "quest_8372",
+              "rank": 2,
+              "score": 0.45718300342559814
+            },
+            {
+              "doc_id": "quest_2157",
+              "rank": 3,
+              "score": 0.45497751235961914
+            }
+          ]
+        },
+        "C": {
+          "template": "AND_AND",
+          "hits1000": 7,
+          "recall1000": 0.7,
+          "precision1": 0,
+          "violation": null,
+          "gold": {
+            "n": 10,
+            "mean_rank": 1102.0,
+            "best": [
+              {
+                "doc_id": "quest_65137",
+                "rank": 3,
+                "score": 0.5572003722190857
+              },
+              {
+                "doc_id": "quest_55269",
+                "rank": 10,
+                "score": 0.5275408029556274
+              },
+              {
+                "doc_id": "quest_73236",
+                "rank": 20,
+                "score": 0.5133437514305115
+              }
+            ]
+          },
+          "excluded": {
+            "n": 0,
+            "mean_rank": null,
+            "best": []
+          },
+          "top3": [
+            {
+              "doc_id": "quest_8372",
+              "rank": 1,
+              "score": 0.570465087890625
+            },
+            {
+              "doc_id": "quest_326860",
+              "rank": 2,
+              "score": 0.5605959892272949
+            },
+            {
+              "doc_id": "quest_65137",
+              "rank": 3,
+              "score": 0.5572003722190857
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "AND_NOT",
+      "comparison": "C_vs_A",
+      "metric": "R@1000",
+      "direction": "declined",
+      "n_candidates": 275,
+      "query_id": "quest_variants_test_row_10402",
+      "query_text": "Crayfish that is a member of Parastacidae family but not an Arthropod of Australia",
+      "arms": {
+        "A": {
+          "template": "AND_NOT",
+          "hits1000": 12,
+          "recall1000": 0.75,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 16,
+            "mean_rank": 629.5,
+            "best": [
+              {
+                "doc_id": "quest_272190",
+                "rank": 87,
+                "score": 0.7664917707443237
+              },
+              {
+                "doc_id": "quest_350819",
+                "rank": 98,
+                "score": 0.7616061568260193
+              },
+              {
+                "doc_id": "quest_245967",
+                "rank": 108,
+                "score": 0.7570228576660156
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 32879.3,
+            "best": [
+              {
+                "doc_id": "quest_246654",
+                "rank": 148,
+                "score": 0.7431076765060425
+              },
+              {
+                "doc_id": "quest_274615",
+                "rank": 3370,
+                "score": 0.6127325892448425
+              },
+              {
+                "doc_id": "quest_312343",
+                "rank": 3796,
+                "score": 0.6091504096984863
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_348691",
+              "rank": 1,
+              "score": 0.8691167831420898
+            },
+            {
+              "doc_id": "quest_286989",
+              "rank": 2,
+              "score": 0.852920413017273
+            },
+            {
+              "doc_id": "quest_272247",
+              "rank": 3,
+              "score": 0.8517074584960938
+            }
+          ]
+        },
+        "B": {
+          "template": "AND_NOT",
+          "hits1000": 0,
+          "recall1000": 0.0,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 16,
+            "mean_rank": 18005.75,
+            "best": [
+              {
+                "doc_id": "quest_272187",
+                "rank": 7191,
+                "score": 0.4093455672264099
+              },
+              {
+                "doc_id": "quest_350819",
+                "rank": 7442,
+                "score": 0.40803319215774536
+              },
+              {
+                "doc_id": "quest_353796",
+                "rank": 9991,
+                "score": 0.3964290916919708
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 47509.56,
+            "best": [
+              {
+                "doc_id": "quest_248757",
+                "rank": 4475,
+                "score": 0.4254542589187622
+              },
+              {
+                "doc_id": "quest_353513",
+                "rank": 6478,
+                "score": 0.4137575030326843
+              },
+              {
+                "doc_id": "quest_314094",
+                "rank": 8395,
+                "score": 0.40308845043182373
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_294462",
+              "rank": 1,
+              "score": 0.5088322162628174
+            },
+            {
+              "doc_id": "quest_302982",
+              "rank": 2,
+              "score": 0.4972643256187439
+            },
+            {
+              "doc_id": "quest_270967",
+              "rank": 3,
+              "score": 0.49638307094573975
+            }
+          ]
+        },
+        "C": {
+          "template": "AND_NOT",
+          "hits1000": 1,
+          "recall1000": 0.0625,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 16,
+            "mean_rank": 10586.875,
+            "best": [
+              {
+                "doc_id": "quest_272190",
+                "rank": 570,
+                "score": 0.43928930163383484
+              },
+              {
+                "doc_id": "quest_251036",
+                "rank": 2518,
+                "score": 0.4132804572582245
+              },
+              {
+                "doc_id": "quest_294861",
+                "rank": 3452,
+                "score": 0.40646544098854065
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 43680.8,
+            "best": [
+              {
+                "doc_id": "quest_246654",
+                "rank": 2215,
+                "score": 0.4158306121826172
+              },
+              {
+                "doc_id": "quest_314497",
+                "rank": 10619,
+                "score": 0.3793632686138153
+              },
+              {
+                "doc_id": "quest_251978",
+                "rank": 14116,
+                "score": 0.3710152506828308
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_272232",
+              "rank": 1,
+              "score": 0.4867040812969208
+            },
+            {
+              "doc_id": "quest_272223",
+              "rank": 2,
+              "score": 0.4862980246543884
+            },
+            {
+              "doc_id": "quest_271347",
+              "rank": 3,
+              "score": 0.48579949140548706
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "AND_NOT",
+      "comparison": "C_vs_A",
+      "metric": "R@1000",
+      "direction": "improved",
+      "n_candidates": 28,
+      "query_id": "quest_variants_test_row_07517",
+      "query_text": "Flora of Ecuador and the Caribbean, but not of Venezuela.",
+      "arms": {
+        "A": {
+          "template": "AND_NOT",
+          "hits1000": 0,
+          "recall1000": 0.0,
+          "precision1": 0,
+          "violation": true,
+          "gold": {
+            "n": 13,
+            "mean_rank": 4623.7692307692305,
+            "best": [
+              {
+                "doc_id": "quest_241003",
+                "rank": 1113,
+                "score": 0.8194315433502197
+              },
+              {
+                "doc_id": "quest_202392",
+                "rank": 1316,
+                "score": 0.8097447156906128
+              },
+              {
+                "doc_id": "quest_197884",
+                "rank": 1317,
+                "score": 0.8093810081481934
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 3144.68,
+            "best": [
+              {
+                "doc_id": "quest_204173",
+                "rank": 53,
+                "score": 0.8460659384727478
+              },
+              {
+                "doc_id": "quest_219450",
+                "rank": 347,
+                "score": 0.8385212421417236
+              },
+              {
+                "doc_id": "quest_202711",
+                "rank": 529,
+                "score": 0.8351460695266724
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_207736",
+              "rank": 1,
+              "score": 0.8614635467529297
+            },
+            {
+              "doc_id": "quest_233041",
+              "rank": 2,
+              "score": 0.8599478006362915
+            },
+            {
+              "doc_id": "quest_218420",
+              "rank": 3,
+              "score": 0.8578370809555054
+            }
+          ]
+        },
+        "B": {
+          "template": "AND_NOT",
+          "hits1000": 1,
+          "recall1000": 0.07692307692307693,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 13,
+            "mean_rank": 12473.923076923076,
+            "best": [
+              {
+                "doc_id": "quest_239449",
+                "rank": 135,
+                "score": 0.6198352575302124
+              },
+              {
+                "doc_id": "quest_239764",
+                "rank": 2419,
+                "score": 0.5945541262626648
+              },
+              {
+                "doc_id": "quest_221226",
+                "rank": 3690,
+                "score": 0.5897819995880127
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 18612.86,
+            "best": [
+              {
+                "doc_id": "quest_239024",
+                "rank": 113,
+                "score": 0.6210631728172302
+              },
+              {
+                "doc_id": "quest_218043",
+                "rank": 467,
+                "score": 0.6104191541671753
+              },
+              {
+                "doc_id": "quest_216650",
+                "rank": 564,
+                "score": 0.6086533665657043
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_237835",
+              "rank": 1,
+              "score": 0.6430915594100952
+            },
+            {
+              "doc_id": "quest_346098",
+              "rank": 2,
+              "score": 0.6396393775939941
+            },
+            {
+              "doc_id": "quest_239793",
+              "rank": 3,
+              "score": 0.63640296459198
+            }
+          ]
+        },
+        "C": {
+          "template": "AND_NOT",
+          "hits1000": 2,
+          "recall1000": 0.15384615384615385,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 13,
+            "mean_rank": 8045.692307692308,
+            "best": [
+              {
+                "doc_id": "quest_241544",
+                "rank": 793,
+                "score": 0.5474315881729126
+              },
+              {
+                "doc_id": "quest_221226",
+                "rank": 866,
+                "score": 0.5467738509178162
+              },
+              {
+                "doc_id": "quest_239449",
+                "rank": 1043,
+                "score": 0.5453242063522339
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 13530.13,
+            "best": [
+              {
+                "doc_id": "quest_226348",
+                "rank": 159,
+                "score": 0.557129979133606
+              },
+              {
+                "doc_id": "quest_220561",
+                "rank": 252,
+                "score": 0.554619312286377
+              },
+              {
+                "doc_id": "quest_210764",
+                "rank": 659,
+                "score": 0.5488554239273071
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_223252",
+              "rank": 1,
+              "score": 0.5785607099533081
+            },
+            {
+              "doc_id": "quest_231011",
+              "rank": 2,
+              "score": 0.5757434368133545
+            },
+            {
+              "doc_id": "quest_198753",
+              "rank": 3,
+              "score": 0.5750592350959778
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "AND_NOT",
+      "comparison": "C_vs_A",
+      "metric": "VR",
+      "direction": "declined",
+      "n_candidates": 45,
+      "query_id": "quest_variants_test_row_07026",
+      "query_text": "Flora that is found in both Java and Australia, but is not part of the Oceanian realm.",
+      "arms": {
+        "A": {
+          "template": "AND_NOT",
+          "hits1000": 2,
+          "recall1000": 0.4,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 5,
+            "mean_rank": 2017.6,
+            "best": [
+              {
+                "doc_id": "quest_345983",
+                "rank": 135,
+                "score": 0.7917636632919312
+              },
+              {
+                "doc_id": "quest_239886",
+                "rank": 860,
+                "score": 0.7647164463996887
+              },
+              {
+                "doc_id": "quest_222396",
+                "rank": 2113,
+                "score": 0.7337764501571655
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 16685.44,
+            "best": [
+              {
+                "doc_id": "quest_212182",
+                "rank": 101,
+                "score": 0.7947583198547363
+              },
+              {
+                "doc_id": "quest_212457",
+                "rank": 123,
+                "score": 0.7924219369888306
+              },
+              {
+                "doc_id": "quest_348172",
+                "rank": 187,
+                "score": 0.7875717878341675
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_205128",
+              "rank": 1,
+              "score": 0.8340305685997009
+            },
+            {
+              "doc_id": "quest_206547",
+              "rank": 2,
+              "score": 0.827410101890564
+            },
+            {
+              "doc_id": "quest_225615",
+              "rank": 3,
+              "score": 0.8261500597000122
+            }
+          ]
+        },
+        "B": {
+          "template": "AND_NOT",
+          "hits1000": 0,
+          "recall1000": 0.0,
+          "precision1": 0,
+          "violation": true,
+          "gold": {
+            "n": 5,
+            "mean_rank": 22868.2,
+            "best": [
+              {
+                "doc_id": "quest_218974",
+                "rank": 3092,
+                "score": 0.5449207425117493
+              },
+              {
+                "doc_id": "quest_202516",
+                "rank": 9547,
+                "score": 0.5311871767044067
+              },
+              {
+                "doc_id": "quest_222396",
+                "rank": 32392,
+                "score": 0.48988765478134155
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 16751.25,
+            "best": [
+              {
+                "doc_id": "quest_220948",
+                "rank": 132,
+                "score": 0.5672095417976379
+              },
+              {
+                "doc_id": "quest_220942",
+                "rank": 173,
+                "score": 0.5653114318847656
+              },
+              {
+                "doc_id": "quest_220980",
+                "rank": 197,
+                "score": 0.5645908117294312
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_223549",
+              "rank": 1,
+              "score": 0.5920281410217285
+            },
+            {
+              "doc_id": "quest_197860",
+              "rank": 2,
+              "score": 0.5884659886360168
+            },
+            {
+              "doc_id": "quest_198936",
+              "rank": 3,
+              "score": 0.5883610248565674
+            }
+          ]
+        },
+        "C": {
+          "template": "AND_NOT",
+          "hits1000": 0,
+          "recall1000": 0.0,
+          "precision1": 0,
+          "violation": true,
+          "gold": {
+            "n": 5,
+            "mean_rank": 20369.2,
+            "best": [
+              {
+                "doc_id": "quest_202516",
+                "rank": 1748,
+                "score": 0.4994938373565674
+              },
+              {
+                "doc_id": "quest_222396",
+                "rank": 6662,
+                "score": 0.4868064224720001
+              },
+              {
+                "doc_id": "quest_345983",
+                "rank": 24005,
+                "score": 0.461326539516449
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 15332.31,
+            "best": [
+              {
+                "doc_id": "quest_222677",
+                "rank": 495,
+                "score": 0.5091814994812012
+              },
+              {
+                "doc_id": "quest_223439",
+                "rank": 578,
+                "score": 0.508068323135376
+              },
+              {
+                "doc_id": "quest_223313",
+                "rank": 686,
+                "score": 0.5067164897918701
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_200576",
+              "rank": 1,
+              "score": 0.5439339876174927
+            },
+            {
+              "doc_id": "quest_241239",
+              "rank": 2,
+              "score": 0.5415240526199341
+            },
+            {
+              "doc_id": "quest_211974",
+              "rank": 3,
+              "score": 0.5403780937194824
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "AND_NOT",
+      "comparison": "C_vs_A",
+      "metric": "VR",
+      "direction": "improved",
+      "n_candidates": 19,
+      "query_id": "quest_variants_test_row_10691",
+      "query_text": "species that are part of the fauna of Northeast Asia and the mammals of Malaysia, but are not found among the mammals of Cambodia",
+      "arms": {
+        "A": {
+          "template": "AND_NOT",
+          "hits1000": 2,
+          "recall1000": 0.2857142857142857,
+          "precision1": 0,
+          "violation": true,
+          "gold": {
+            "n": 7,
+            "mean_rank": 4091.5714285714284,
+            "best": [
+              {
+                "doc_id": "quest_307609",
+                "rank": 230,
+                "score": 0.7436568737030029
+              },
+              {
+                "doc_id": "quest_245129",
+                "rank": 344,
+                "score": 0.7353039979934692
+              },
+              {
+                "doc_id": "quest_244790",
+                "rank": 1193,
+                "score": 0.7052069902420044
+              }
+            ]
+          },
+          "excluded": {
+            "n": 66,
+            "mean_rank": 1884.060606060606,
+            "best": [
+              {
+                "doc_id": "quest_246419",
+                "rank": 17,
+                "score": 0.7855092287063599
+              },
+              {
+                "doc_id": "quest_274455",
+                "rank": 27,
+                "score": 0.7777314782142639
+              },
+              {
+                "doc_id": "quest_268989",
+                "rank": 64,
+                "score": 0.7662197351455688
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_253515",
+              "rank": 1,
+              "score": 0.8160248398780823
+            },
+            {
+              "doc_id": "quest_243536",
+              "rank": 2,
+              "score": 0.8128559589385986
+            },
+            {
+              "doc_id": "quest_298016",
+              "rank": 3,
+              "score": 0.8122324347496033
+            }
+          ]
+        },
+        "B": {
+          "template": "AND_NOT",
+          "hits1000": 0,
+          "recall1000": 0.0,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 7,
+            "mean_rank": 21234.285714285714,
+            "best": [
+              {
+                "doc_id": "quest_252727",
+                "rank": 3992,
+                "score": 0.4549465775489807
+              },
+              {
+                "doc_id": "quest_307609",
+                "rank": 4249,
+                "score": 0.45359453558921814
+              },
+              {
+                "doc_id": "quest_348951",
+                "rank": 4590,
+                "score": 0.45190057158470154
+              }
+            ]
+          },
+          "excluded": {
+            "n": 66,
+            "mean_rank": 21734.878787878788,
+            "best": [
+              {
+                "doc_id": "quest_254489",
+                "rank": 613,
+                "score": 0.49468326568603516
+              },
+              {
+                "doc_id": "quest_256824",
+                "rank": 814,
+                "score": 0.4890666604042053
+              },
+              {
+                "doc_id": "quest_252717",
+                "rank": 1016,
+                "score": 0.4849119782447815
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_284801",
+              "rank": 1,
+              "score": 0.5474214553833008
+            },
+            {
+              "doc_id": "quest_256298",
+              "rank": 2,
+              "score": 0.5417675375938416
+            },
+            {
+              "doc_id": "quest_280292",
+              "rank": 3,
+              "score": 0.5402512550354004
+            }
+          ]
+        },
+        "C": {
+          "template": "AND_NOT",
+          "hits1000": 1,
+          "recall1000": 0.14285714285714285,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 7,
+            "mean_rank": 9062.142857142857,
+            "best": [
+              {
+                "doc_id": "quest_307609",
+                "rank": 11,
+                "score": 0.5099502801895142
+              },
+              {
+                "doc_id": "quest_252727",
+                "rank": 1658,
+                "score": 0.46139538288116455
+              },
+              {
+                "doc_id": "quest_245129",
+                "rank": 2776,
+                "score": 0.45334506034851074
+              }
+            ]
+          },
+          "excluded": {
+            "n": 66,
+            "mean_rank": 11788.075757575758,
+            "best": [
+              {
+                "doc_id": "quest_250692",
+                "rank": 210,
+                "score": 0.4858025312423706
+              },
+              {
+                "doc_id": "quest_256823",
+                "rank": 680,
+                "score": 0.47292736172676086
+              },
+              {
+                "doc_id": "quest_247087",
+                "rank": 1626,
+                "score": 0.46168774366378784
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_313588",
+              "rank": 1,
+              "score": 0.5262939929962158
+            },
+            {
+              "doc_id": "quest_350775",
+              "rank": 2,
+              "score": 0.5259946584701538
+            },
+            {
+              "doc_id": "quest_323728",
+              "rank": 3,
+              "score": 0.525184154510498
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "AND_NOT",
+      "comparison": "C_vs_B",
+      "metric": "R@1000",
+      "direction": "declined",
+      "n_candidates": 81,
+      "query_id": "quest_variants_test_row_02004",
+      "query_text": "Black-and-white American films that are multilingual, but not set in Oceania.",
+      "arms": {
+        "A": {
+          "template": "AND_NOT",
+          "hits1000": 7,
+          "recall1000": 0.07291666666666667,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 96,
+            "mean_rank": 17865.947916666668,
+            "best": [
+              {
+                "doc_id": "quest_82439",
+                "rank": 99,
+                "score": 0.5966516137123108
+              },
+              {
+                "doc_id": "quest_99651",
+                "rank": 487,
+                "score": 0.5746220350265503
+              },
+              {
+                "doc_id": "quest_100936",
+                "rank": 633,
+                "score": 0.5695570707321167
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 91432.43,
+            "best": [
+              {
+                "doc_id": "quest_28181",
+                "rank": 8185,
+                "score": 0.48190784454345703
+              },
+              {
+                "doc_id": "quest_53108",
+                "rank": 13463,
+                "score": 0.4484489858150482
+              },
+              {
+                "doc_id": "quest_47558",
+                "rank": 17426,
+                "score": 0.42410552501678467
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_107568",
+              "rank": 1,
+              "score": 0.6585007905960083
+            },
+            {
+              "doc_id": "quest_111452",
+              "rank": 2,
+              "score": 0.6394849419593811
+            },
+            {
+              "doc_id": "quest_132728",
+              "rank": 3,
+              "score": 0.6341460347175598
+            }
+          ]
+        },
+        "B": {
+          "template": "AND_NOT",
+          "hits1000": 5,
+          "recall1000": 0.052083333333333336,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 96,
+            "mean_rank": 20010.770833333332,
+            "best": [
+              {
+                "doc_id": "quest_74848",
+                "rank": 33,
+                "score": 0.3681182861328125
+              },
+              {
+                "doc_id": "quest_27448",
+                "rank": 507,
+                "score": 0.3296286463737488
+              },
+              {
+                "doc_id": "quest_82439",
+                "rank": 510,
+                "score": 0.32947713136672974
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 57104.99,
+            "best": [
+              {
+                "doc_id": "quest_49019",
+                "rank": 257,
+                "score": 0.3422950506210327
+              },
+              {
+                "doc_id": "quest_60231",
+                "rank": 417,
+                "score": 0.3341211676597595
+              },
+              {
+                "doc_id": "quest_50741",
+                "rank": 2310,
+                "score": 0.2935577630996704
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_35122",
+              "rank": 1,
+              "score": 0.3930257558822632
+            },
+            {
+              "doc_id": "quest_18278",
+              "rank": 2,
+              "score": 0.38843482732772827
+            },
+            {
+              "doc_id": "quest_66618",
+              "rank": 3,
+              "score": 0.38617223501205444
+            }
+          ]
+        },
+        "C": {
+          "template": "AND_NOT",
+          "hits1000": 4,
+          "recall1000": 0.041666666666666664,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 96,
+            "mean_rank": 31110.927083333332,
+            "best": [
+              {
+                "doc_id": "quest_60672",
+                "rank": 37,
+                "score": 0.35455000400543213
+              },
+              {
+                "doc_id": "quest_15923",
+                "rank": 229,
+                "score": 0.3351355195045471
+              },
+              {
+                "doc_id": "quest_71459",
+                "rank": 698,
+                "score": 0.3197781443595886
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 73130.47,
+            "best": [
+              {
+                "doc_id": "quest_49019",
+                "rank": 1055,
+                "score": 0.31263643503189087
+              },
+              {
+                "doc_id": "quest_3360",
+                "rank": 2856,
+                "score": 0.29277557134628296
+              },
+              {
+                "doc_id": "quest_28181",
+                "rank": 3356,
+                "score": 0.28931093215942383
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_100293",
+              "rank": 1,
+              "score": 0.3913213312625885
+            },
+            {
+              "doc_id": "quest_21253",
+              "rank": 2,
+              "score": 0.38929712772369385
+            },
+            {
+              "doc_id": "quest_6792",
+              "rank": 3,
+              "score": 0.3875764012336731
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "AND_NOT",
+      "comparison": "C_vs_B",
+      "metric": "R@1000",
+      "direction": "improved",
+      "n_candidates": 173,
+      "query_id": "quest_variants_test_row_10402",
+      "query_text": "Crayfish that is a member of Parastacidae family but not an Arthropod of Australia",
+      "arms": {
+        "A": {
+          "template": "AND_NOT",
+          "hits1000": 12,
+          "recall1000": 0.75,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 16,
+            "mean_rank": 629.5,
+            "best": [
+              {
+                "doc_id": "quest_272190",
+                "rank": 87,
+                "score": 0.7664917707443237
+              },
+              {
+                "doc_id": "quest_350819",
+                "rank": 98,
+                "score": 0.7616061568260193
+              },
+              {
+                "doc_id": "quest_245967",
+                "rank": 108,
+                "score": 0.7570228576660156
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 32879.3,
+            "best": [
+              {
+                "doc_id": "quest_246654",
+                "rank": 148,
+                "score": 0.7431076765060425
+              },
+              {
+                "doc_id": "quest_274615",
+                "rank": 3370,
+                "score": 0.6127325892448425
+              },
+              {
+                "doc_id": "quest_312343",
+                "rank": 3796,
+                "score": 0.6091504096984863
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_348691",
+              "rank": 1,
+              "score": 0.8691167831420898
+            },
+            {
+              "doc_id": "quest_286989",
+              "rank": 2,
+              "score": 0.852920413017273
+            },
+            {
+              "doc_id": "quest_272247",
+              "rank": 3,
+              "score": 0.8517074584960938
+            }
+          ]
+        },
+        "B": {
+          "template": "AND_NOT",
+          "hits1000": 0,
+          "recall1000": 0.0,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 16,
+            "mean_rank": 18005.75,
+            "best": [
+              {
+                "doc_id": "quest_272187",
+                "rank": 7191,
+                "score": 0.4093455672264099
+              },
+              {
+                "doc_id": "quest_350819",
+                "rank": 7442,
+                "score": 0.40803319215774536
+              },
+              {
+                "doc_id": "quest_353796",
+                "rank": 9991,
+                "score": 0.3964290916919708
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 47509.56,
+            "best": [
+              {
+                "doc_id": "quest_248757",
+                "rank": 4475,
+                "score": 0.4254542589187622
+              },
+              {
+                "doc_id": "quest_353513",
+                "rank": 6478,
+                "score": 0.4137575030326843
+              },
+              {
+                "doc_id": "quest_314094",
+                "rank": 8395,
+                "score": 0.40308845043182373
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_294462",
+              "rank": 1,
+              "score": 0.5088322162628174
+            },
+            {
+              "doc_id": "quest_302982",
+              "rank": 2,
+              "score": 0.4972643256187439
+            },
+            {
+              "doc_id": "quest_270967",
+              "rank": 3,
+              "score": 0.49638307094573975
+            }
+          ]
+        },
+        "C": {
+          "template": "AND_NOT",
+          "hits1000": 1,
+          "recall1000": 0.0625,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 16,
+            "mean_rank": 10586.875,
+            "best": [
+              {
+                "doc_id": "quest_272190",
+                "rank": 570,
+                "score": 0.43928930163383484
+              },
+              {
+                "doc_id": "quest_251036",
+                "rank": 2518,
+                "score": 0.4132804572582245
+              },
+              {
+                "doc_id": "quest_294861",
+                "rank": 3452,
+                "score": 0.40646544098854065
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 43680.8,
+            "best": [
+              {
+                "doc_id": "quest_246654",
+                "rank": 2215,
+                "score": 0.4158306121826172
+              },
+              {
+                "doc_id": "quest_314497",
+                "rank": 10619,
+                "score": 0.3793632686138153
+              },
+              {
+                "doc_id": "quest_251978",
+                "rank": 14116,
+                "score": 0.3710152506828308
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_272232",
+              "rank": 1,
+              "score": 0.4867040812969208
+            },
+            {
+              "doc_id": "quest_272223",
+              "rank": 2,
+              "score": 0.4862980246543884
+            },
+            {
+              "doc_id": "quest_271347",
+              "rank": 3,
+              "score": 0.48579949140548706
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "AND_NOT",
+      "comparison": "C_vs_B",
+      "metric": "VR",
+      "direction": "declined",
+      "n_candidates": 26,
+      "query_id": "quest_variants_test_row_07878",
+      "query_text": "Plants that are part of the Holarctic flora and are Cenozoic, but not Paleogene.",
+      "arms": {
+        "A": {
+          "template": "AND_NOT",
+          "hits1000": 1,
+          "recall1000": 0.0625,
+          "precision1": 0,
+          "violation": true,
+          "gold": {
+            "n": 16,
+            "mean_rank": 31096.8125,
+            "best": [
+              {
+                "doc_id": "quest_223404",
+                "rank": 774,
+                "score": 0.7849694490432739
+              },
+              {
+                "doc_id": "quest_223693",
+                "rank": 13878,
+                "score": 0.7237955927848816
+              },
+              {
+                "doc_id": "quest_232029",
+                "rank": 20258,
+                "score": 0.70602947473526
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 21941.27,
+            "best": [
+              {
+                "doc_id": "quest_197836",
+                "rank": 199,
+                "score": 0.8006141781806946
+              },
+              {
+                "doc_id": "quest_224588",
+                "rank": 1054,
+                "score": 0.7809149026870728
+              },
+              {
+                "doc_id": "quest_197151",
+                "rank": 2120,
+                "score": 0.7716982364654541
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_219924",
+              "rank": 1,
+              "score": 0.8481273651123047
+            },
+            {
+              "doc_id": "quest_205024",
+              "rank": 2,
+              "score": 0.8424360752105713
+            },
+            {
+              "doc_id": "quest_201276",
+              "rank": 3,
+              "score": 0.8378461599349976
+            }
+          ]
+        },
+        "B": {
+          "template": "AND_NOT",
+          "hits1000": 0,
+          "recall1000": 0.0,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 16,
+            "mean_rank": 11222.875,
+            "best": [
+              {
+                "doc_id": "quest_223709",
+                "rank": 1850,
+                "score": 0.558979868888855
+              },
+              {
+                "doc_id": "quest_221083",
+                "rank": 1895,
+                "score": 0.5587058067321777
+              },
+              {
+                "doc_id": "quest_231905",
+                "rank": 2065,
+                "score": 0.5577794909477234
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 15075.47,
+            "best": [
+              {
+                "doc_id": "quest_232043",
+                "rank": 4,
+                "score": 0.600503146648407
+              },
+              {
+                "doc_id": "quest_345902",
+                "rank": 20,
+                "score": 0.5920777916908264
+              },
+              {
+                "doc_id": "quest_232178",
+                "rank": 61,
+                "score": 0.5857700109481812
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_223549",
+              "rank": 1,
+              "score": 0.6084161996841431
+            },
+            {
+              "doc_id": "quest_197351",
+              "rank": 2,
+              "score": 0.6016123294830322
+            },
+            {
+              "doc_id": "quest_197860",
+              "rank": 3,
+              "score": 0.6005141735076904
+            }
+          ]
+        },
+        "C": {
+          "template": "AND_NOT",
+          "hits1000": 0,
+          "recall1000": 0.0,
+          "precision1": 0,
+          "violation": true,
+          "gold": {
+            "n": 16,
+            "mean_rank": 32146.4375,
+            "best": [
+              {
+                "doc_id": "quest_221083",
+                "rank": 8907,
+                "score": 0.5815271139144897
+              },
+              {
+                "doc_id": "quest_215382",
+                "rank": 16826,
+                "score": 0.566006064414978
+              },
+              {
+                "doc_id": "quest_223404",
+                "rank": 26713,
+                "score": 0.5468484163284302
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 30566.66,
+            "best": [
+              {
+                "doc_id": "quest_232043",
+                "rank": 3628,
+                "score": 0.5948138236999512
+              },
+              {
+                "doc_id": "quest_345902",
+                "rank": 4014,
+                "score": 0.5935683250427246
+              },
+              {
+                "doc_id": "quest_204036",
+                "rank": 4261,
+                "score": 0.5927689075469971
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_237765",
+              "rank": 1,
+              "score": 0.647567629814148
+            },
+            {
+              "doc_id": "quest_346704",
+              "rank": 2,
+              "score": 0.643795371055603
+            },
+            {
+              "doc_id": "quest_345833",
+              "rank": 3,
+              "score": 0.6437628269195557
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "AND_NOT",
+      "comparison": "C_vs_B",
+      "metric": "VR",
+      "direction": "improved",
+      "n_candidates": 58,
+      "query_id": "quest_variants_test_row_03659",
+      "query_text": "Philippine teen drama films that are also Philippine coming-of-age films, but are not Philippine gangster films.",
+      "arms": {
+        "A": {
+          "template": "AND_NOT",
+          "hits1000": 3,
+          "recall1000": 1.0,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 3,
+            "mean_rank": 213.0,
+            "best": [
+              {
+                "doc_id": "quest_97218",
+                "rank": 11,
+                "score": 0.8013721704483032
+              },
+              {
+                "doc_id": "quest_17614",
+                "rank": 66,
+                "score": 0.751911997795105
+              },
+              {
+                "doc_id": "quest_123244",
+                "rank": 562,
+                "score": 0.6880927085876465
+              }
+            ]
+          },
+          "excluded": {
+            "n": 6,
+            "mean_rank": 431.0,
+            "best": [
+              {
+                "doc_id": "quest_88942",
+                "rank": 3,
+                "score": 0.8213132619857788
+              },
+              {
+                "doc_id": "quest_89573",
+                "rank": 33,
+                "score": 0.7722139358520508
+              },
+              {
+                "doc_id": "quest_39809",
+                "rank": 193,
+                "score": 0.725740909576416
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_87376",
+              "rank": 1,
+              "score": 0.8276246786117554
+            },
+            {
+              "doc_id": "quest_111477",
+              "rank": 2,
+              "score": 0.8252512812614441
+            },
+            {
+              "doc_id": "quest_88942",
+              "rank": 3,
+              "score": 0.8213132619857788
+            }
+          ]
+        },
+        "B": {
+          "template": "AND_NOT",
+          "hits1000": 2,
+          "recall1000": 0.6666666666666666,
+          "precision1": 0,
+          "violation": true,
+          "gold": {
+            "n": 3,
+            "mean_rank": 2259.3333333333335,
+            "best": [
+              {
+                "doc_id": "quest_17614",
+                "rank": 4,
+                "score": 0.450042188167572
+              },
+              {
+                "doc_id": "quest_97218",
+                "rank": 7,
+                "score": 0.4459741711616516
+              },
+              {
+                "doc_id": "quest_123244",
+                "rank": 6767,
+                "score": 0.21660086512565613
+              }
+            ]
+          },
+          "excluded": {
+            "n": 6,
+            "mean_rank": 1569.5,
+            "best": [
+              {
+                "doc_id": "quest_89573",
+                "rank": 20,
+                "score": 0.42676907777786255
+              },
+              {
+                "doc_id": "quest_88942",
+                "rank": 85,
+                "score": 0.39846593141555786
+              },
+              {
+                "doc_id": "quest_39809",
+                "rank": 130,
+                "score": 0.3866346776485443
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_50657",
+              "rank": 1,
+              "score": 0.4625730514526367
+            },
+            {
+              "doc_id": "quest_37309",
+              "rank": 2,
+              "score": 0.45493873953819275
+            },
+            {
+              "doc_id": "quest_15805",
+              "rank": 3,
+              "score": 0.4510752856731415
+            }
+          ]
+        },
+        "C": {
+          "template": "AND_NOT",
+          "hits1000": 2,
+          "recall1000": 0.6666666666666666,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 3,
+            "mean_rank": 591.0,
+            "best": [
+              {
+                "doc_id": "quest_97218",
+                "rank": 11,
+                "score": 0.4100296199321747
+              },
+              {
+                "doc_id": "quest_17614",
+                "rank": 61,
+                "score": 0.390855997800827
+              },
+              {
+                "doc_id": "quest_123244",
+                "rank": 1701,
+                "score": 0.2992156744003296
+              }
+            ]
+          },
+          "excluded": {
+            "n": 6,
+            "mean_rank": 3124.1666666666665,
+            "best": [
+              {
+                "doc_id": "quest_89573",
+                "rank": 18,
+                "score": 0.40533900260925293
+              },
+              {
+                "doc_id": "quest_88942",
+                "rank": 57,
+                "score": 0.39159995317459106
+              },
+              {
+                "doc_id": "quest_137789",
+                "rank": 600,
+                "score": 0.34079742431640625
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_15805",
+              "rank": 1,
+              "score": 0.441300630569458
+            },
+            {
+              "doc_id": "quest_70893",
+              "rank": 2,
+              "score": 0.422929972410202
+            },
+            {
+              "doc_id": "quest_50657",
+              "rank": 3,
+              "score": 0.420709490776062
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "NOT",
+      "comparison": "C_vs_A",
+      "metric": "R@1000",
+      "direction": "declined",
+      "n_candidates": 3367,
+      "query_id": "quest_variants_test_row_09949",
+      "query_text": "Fish found in Mexico, but not in the Southeastern United States.",
+      "arms": {
+        "A": {
+          "template": "NOT",
+          "hits1000": 84,
+          "recall1000": 0.84,
+          "precision1": 1,
+          "violation": false,
+          "gold": {
+            "n": 100,
+            "mean_rank": 647.62,
+            "best": [
+              {
+                "doc_id": "quest_270091",
+                "rank": 1,
+                "score": 0.9174581170082092
+              },
+              {
+                "doc_id": "quest_297772",
+                "rank": 3,
+                "score": 0.9083061814308167
+              },
+              {
+                "doc_id": "quest_360390",
+                "rank": 16,
+                "score": 0.8909397125244141
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 10347.12,
+            "best": [
+              {
+                "doc_id": "quest_295568",
+                "rank": 33,
+                "score": 0.8796485662460327
+              },
+              {
+                "doc_id": "quest_302037",
+                "rank": 158,
+                "score": 0.8341749906539917
+              },
+              {
+                "doc_id": "quest_273069",
+                "rank": 203,
+                "score": 0.8196370601654053
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_270091",
+              "rank": 1,
+              "score": 0.9174581170082092
+            },
+            {
+              "doc_id": "quest_270367",
+              "rank": 2,
+              "score": 0.9114986658096313
+            },
+            {
+              "doc_id": "quest_297772",
+              "rank": 3,
+              "score": 0.9083061814308167
+            }
+          ]
+        },
+        "B": {
+          "template": "NOT",
+          "hits1000": 45,
+          "recall1000": 0.45,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 100,
+            "mean_rank": 2056.95,
+            "best": [
+              {
+                "doc_id": "quest_281159",
+                "rank": 6,
+                "score": 0.5070005655288696
+              },
+              {
+                "doc_id": "quest_297844",
+                "rank": 14,
+                "score": 0.5042786598205566
+              },
+              {
+                "doc_id": "quest_251158",
+                "rank": 22,
+                "score": 0.499952107667923
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 18314.93,
+            "best": [
+              {
+                "doc_id": "quest_274011",
+                "rank": 1,
+                "score": 0.5145424604415894
+              },
+              {
+                "doc_id": "quest_295568",
+                "rank": 27,
+                "score": 0.498820424079895
+              },
+              {
+                "doc_id": "quest_285264",
+                "rank": 32,
+                "score": 0.49785131216049194
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_274011",
+              "rank": 1,
+              "score": 0.5145424604415894
+            },
+            {
+              "doc_id": "quest_256020",
+              "rank": 2,
+              "score": 0.5143083333969116
+            },
+            {
+              "doc_id": "quest_273255",
+              "rank": 3,
+              "score": 0.5103328824043274
+            }
+          ]
+        },
+        "C": {
+          "template": "NOT",
+          "hits1000": 47,
+          "recall1000": 0.47,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 100,
+            "mean_rank": 2091.74,
+            "best": [
+              {
+                "doc_id": "quest_282887",
+                "rank": 3,
+                "score": 0.5575873851776123
+              },
+              {
+                "doc_id": "quest_270906",
+                "rank": 55,
+                "score": 0.5400649309158325
+              },
+              {
+                "doc_id": "quest_297772",
+                "rank": 67,
+                "score": 0.5382615923881531
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 12131.46,
+            "best": [
+              {
+                "doc_id": "quest_302037",
+                "rank": 52,
+                "score": 0.5402669906616211
+              },
+              {
+                "doc_id": "quest_242336",
+                "rank": 100,
+                "score": 0.5344269275665283
+              },
+              {
+                "doc_id": "quest_308608",
+                "rank": 106,
+                "score": 0.5337647199630737
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_251001",
+              "rank": 1,
+              "score": 0.5672048330307007
+            },
+            {
+              "doc_id": "quest_282549",
+              "rank": 2,
+              "score": 0.5609831809997559
+            },
+            {
+              "doc_id": "quest_282887",
+              "rank": 3,
+              "score": 0.5575873851776123
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "NOT",
+      "comparison": "C_vs_A",
+      "metric": "R@1000",
+      "direction": "improved",
+      "n_candidates": 374,
+      "query_id": "quest_variants_test_row_04468",
+      "query_text": "Science books that are not 2008 novels.",
+      "arms": {
+        "A": {
+          "template": "NOT",
+          "hits1000": 7,
+          "recall1000": 0.07,
+          "precision1": 0,
+          "violation": true,
+          "gold": {
+            "n": 100,
+            "mean_rank": 15500.14,
+            "best": [
+              {
+                "doc_id": "quest_344756",
+                "rank": 278,
+                "score": 0.5175096988677979
+              },
+              {
+                "doc_id": "quest_343477",
+                "rank": 307,
+                "score": 0.514480710029602
+              },
+              {
+                "doc_id": "quest_343504",
+                "rank": 451,
+                "score": 0.5026696920394897
+              }
+            ]
+          },
+          "excluded": {
+            "n": 16,
+            "mean_rank": 13851.4375,
+            "best": [
+              {
+                "doc_id": "quest_343935",
+                "rank": 87,
+                "score": 0.5464096665382385
+              },
+              {
+                "doc_id": "quest_343791",
+                "rank": 181,
+                "score": 0.528555154800415
+              },
+              {
+                "doc_id": "quest_343972",
+                "rank": 629,
+                "score": 0.49132558703422546
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_344038",
+              "rank": 1,
+              "score": 0.616977334022522
+            },
+            {
+              "doc_id": "quest_161660",
+              "rank": 2,
+              "score": 0.6057753562927246
+            },
+            {
+              "doc_id": "quest_343985",
+              "rank": 3,
+              "score": 0.603851318359375
+            }
+          ]
+        },
+        "B": {
+          "template": "NOT",
+          "hits1000": 2,
+          "recall1000": 0.02,
+          "precision1": 0,
+          "violation": true,
+          "gold": {
+            "n": 100,
+            "mean_rank": 21033.97,
+            "best": [
+              {
+                "doc_id": "quest_194983",
+                "rank": 51,
+                "score": 0.2757342755794525
+              },
+              {
+                "doc_id": "quest_195301",
+                "rank": 431,
+                "score": 0.23853379487991333
+              },
+              {
+                "doc_id": "quest_344342",
+                "rank": 1167,
+                "score": 0.217561274766922
+              }
+            ]
+          },
+          "excluded": {
+            "n": 16,
+            "mean_rank": 16880.9375,
+            "best": [
+              {
+                "doc_id": "quest_343972",
+                "rank": 156,
+                "score": 0.2579219341278076
+              },
+              {
+                "doc_id": "quest_194746",
+                "rank": 2348,
+                "score": 0.20082825422286987
+              },
+              {
+                "doc_id": "quest_343764",
+                "rank": 3059,
+                "score": 0.19332768023014069
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_196156",
+              "rank": 1,
+              "score": 0.33899518847465515
+            },
+            {
+              "doc_id": "quest_196517",
+              "rank": 2,
+              "score": 0.3142460584640503
+            },
+            {
+              "doc_id": "quest_148272",
+              "rank": 3,
+              "score": 0.3141727149486542
+            }
+          ]
+        },
+        "C": {
+          "template": "NOT",
+          "hits1000": 10,
+          "recall1000": 0.1,
+          "precision1": 0,
+          "violation": true,
+          "gold": {
+            "n": 100,
+            "mean_rank": 16977.82,
+            "best": [
+              {
+                "doc_id": "quest_343455",
+                "rank": 21,
+                "score": 0.33034616708755493
+              },
+              {
+                "doc_id": "quest_343504",
+                "rank": 217,
+                "score": 0.2824130654335022
+              },
+              {
+                "doc_id": "quest_344252",
+                "rank": 230,
+                "score": 0.28068381547927856
+              }
+            ]
+          },
+          "excluded": {
+            "n": 16,
+            "mean_rank": 13236.6875,
+            "best": [
+              {
+                "doc_id": "quest_343935",
+                "rank": 167,
+                "score": 0.29100871086120605
+              },
+              {
+                "doc_id": "quest_343765",
+                "rank": 203,
+                "score": 0.2846500873565674
+              },
+              {
+                "doc_id": "quest_343764",
+                "rank": 268,
+                "score": 0.2751360833644867
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_343462",
+              "rank": 1,
+              "score": 0.3699367940425873
+            },
+            {
+              "doc_id": "quest_344184",
+              "rank": 2,
+              "score": 0.364188015460968
+            },
+            {
+              "doc_id": "quest_169100",
+              "rank": 3,
+              "score": 0.3549055755138397
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "NOT",
+      "comparison": "C_vs_A",
+      "metric": "VR",
+      "direction": "declined",
+      "n_candidates": 497,
+      "query_id": "quest_variants_test_row_08222",
+      "query_text": "Flora of Idaho that is not also Flora of Montana",
+      "arms": {
+        "A": {
+          "template": "NOT",
+          "hits1000": 57,
+          "recall1000": 0.6063829787234043,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 94,
+            "mean_rank": 1370.0106382978724,
+            "best": [
+              {
+                "doc_id": "quest_222023",
+                "rank": 2,
+                "score": 0.8720170259475708
+              },
+              {
+                "doc_id": "quest_223083",
+                "rank": 4,
+                "score": 0.8483678102493286
+              },
+              {
+                "doc_id": "quest_221178",
+                "rank": 5,
+                "score": 0.8468530774116516
+              }
+            ]
+          },
+          "excluded": {
+            "n": 96,
+            "mean_rank": 1633.0520833333333,
+            "best": [
+              {
+                "doc_id": "quest_199393",
+                "rank": 12,
+                "score": 0.8249402046203613
+              },
+              {
+                "doc_id": "quest_223122",
+                "rank": 14,
+                "score": 0.8176250457763672
+              },
+              {
+                "doc_id": "quest_216337",
+                "rank": 21,
+                "score": 0.8123732209205627
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_225813",
+              "rank": 1,
+              "score": 0.8729953765869141
+            },
+            {
+              "doc_id": "quest_222023",
+              "rank": 2,
+              "score": 0.8720170259475708
+            },
+            {
+              "doc_id": "quest_224252",
+              "rank": 3,
+              "score": 0.8542500734329224
+            }
+          ]
+        },
+        "B": {
+          "template": "NOT",
+          "hits1000": 10,
+          "recall1000": 0.10638297872340426,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 94,
+            "mean_rank": 7016.159574468085,
+            "best": [
+              {
+                "doc_id": "quest_202150",
+                "rank": 33,
+                "score": 0.5788009166717529
+              },
+              {
+                "doc_id": "quest_213671",
+                "rank": 110,
+                "score": 0.5713317394256592
+              },
+              {
+                "doc_id": "quest_216841",
+                "rank": 194,
+                "score": 0.568026602268219
+              }
+            ]
+          },
+          "excluded": {
+            "n": 96,
+            "mean_rank": 8156.697916666667,
+            "best": [
+              {
+                "doc_id": "quest_210125",
+                "rank": 247,
+                "score": 0.5659213066101074
+              },
+              {
+                "doc_id": "quest_219301",
+                "rank": 253,
+                "score": 0.5658632516860962
+              },
+              {
+                "doc_id": "quest_220455",
+                "rank": 468,
+                "score": 0.5611358880996704
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_204762",
+              "rank": 1,
+              "score": 0.5922939777374268
+            },
+            {
+              "doc_id": "quest_239672",
+              "rank": 2,
+              "score": 0.5904781222343445
+            },
+            {
+              "doc_id": "quest_198936",
+              "rank": 3,
+              "score": 0.5894923806190491
+            }
+          ]
+        },
+        "C": {
+          "template": "NOT",
+          "hits1000": 26,
+          "recall1000": 0.2765957446808511,
+          "precision1": 0,
+          "violation": true,
+          "gold": {
+            "n": 94,
+            "mean_rank": 2885.553191489362,
+            "best": [
+              {
+                "doc_id": "quest_223709",
+                "rank": 61,
+                "score": 0.44811609387397766
+              },
+              {
+                "doc_id": "quest_224194",
+                "rank": 105,
+                "score": 0.44241929054260254
+              },
+              {
+                "doc_id": "quest_221178",
+                "rank": 117,
+                "score": 0.441241979598999
+              }
+            ]
+          },
+          "excluded": {
+            "n": 96,
+            "mean_rank": 2423.3125,
+            "best": [
+              {
+                "doc_id": "quest_213554",
+                "rank": 28,
+                "score": 0.45460188388824463
+              },
+              {
+                "doc_id": "quest_232110",
+                "rank": 40,
+                "score": 0.45163556933403015
+              },
+              {
+                "doc_id": "quest_201273",
+                "rank": 71,
+                "score": 0.4472087323665619
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_229175",
+              "rank": 1,
+              "score": 0.478717178106308
+            },
+            {
+              "doc_id": "quest_238622",
+              "rank": 2,
+              "score": 0.473317950963974
+            },
+            {
+              "doc_id": "quest_234747",
+              "rank": 3,
+              "score": 0.47260966897010803
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "NOT",
+      "comparison": "C_vs_A",
+      "metric": "VR",
+      "direction": "improved",
+      "n_candidates": 203,
+      "query_id": "quest_variants_test_row_01662",
+      "query_text": "American children's films that are not American animated adventure films.",
+      "arms": {
+        "A": {
+          "template": "NOT",
+          "hits1000": 30,
+          "recall1000": 0.3,
+          "precision1": 0,
+          "violation": true,
+          "gold": {
+            "n": 100,
+            "mean_rank": 5767.55,
+            "best": [
+              {
+                "doc_id": "quest_88905",
+                "rank": 3,
+                "score": 0.7143881320953369
+              },
+              {
+                "doc_id": "quest_13972",
+                "rank": 12,
+                "score": 0.6788665056228638
+              },
+              {
+                "doc_id": "quest_80661",
+                "rank": 31,
+                "score": 0.6631417274475098
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 2603.89,
+            "best": [
+              {
+                "doc_id": "quest_104415",
+                "rank": 9,
+                "score": 0.6838082075119019
+              },
+              {
+                "doc_id": "quest_14403",
+                "rank": 26,
+                "score": 0.6671760082244873
+              },
+              {
+                "doc_id": "quest_329147",
+                "rank": 64,
+                "score": 0.6496504545211792
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_342443",
+              "rank": 1,
+              "score": 0.7351604104042053
+            },
+            {
+              "doc_id": "quest_115311",
+              "rank": 2,
+              "score": 0.7165465354919434
+            },
+            {
+              "doc_id": "quest_88905",
+              "rank": 3,
+              "score": 0.7143881320953369
+            }
+          ]
+        },
+        "B": {
+          "template": "NOT",
+          "hits1000": 5,
+          "recall1000": 0.05,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 100,
+            "mean_rank": 23033.93,
+            "best": [
+              {
+                "doc_id": "quest_1237",
+                "rank": 9,
+                "score": 0.384563148021698
+              },
+              {
+                "doc_id": "quest_4749",
+                "rank": 225,
+                "score": 0.32738196849823
+              },
+              {
+                "doc_id": "quest_13651",
+                "rank": 254,
+                "score": 0.3248732089996338
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 28122.96,
+            "best": [
+              {
+                "doc_id": "quest_15962",
+                "rank": 636,
+                "score": 0.3068903684616089
+              },
+              {
+                "doc_id": "quest_6204",
+                "rank": 828,
+                "score": 0.2996511459350586
+              },
+              {
+                "doc_id": "quest_5181",
+                "rank": 1053,
+                "score": 0.2936030328273773
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_1359",
+              "rank": 1,
+              "score": 0.40450531244277954
+            },
+            {
+              "doc_id": "quest_17252",
+              "rank": 2,
+              "score": 0.4004695415496826
+            },
+            {
+              "doc_id": "quest_11893",
+              "rank": 3,
+              "score": 0.39557719230651855
+            }
+          ]
+        },
+        "C": {
+          "template": "NOT",
+          "hits1000": 6,
+          "recall1000": 0.06,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 100,
+            "mean_rank": 25296.9,
+            "best": [
+              {
+                "doc_id": "quest_4749",
+                "rank": 138,
+                "score": 0.355288565158844
+              },
+              {
+                "doc_id": "quest_1237",
+                "rank": 179,
+                "score": 0.35103368759155273
+              },
+              {
+                "doc_id": "quest_15384",
+                "rank": 238,
+                "score": 0.347714900970459
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 27599.67,
+            "best": [
+              {
+                "doc_id": "quest_15962",
+                "rank": 2563,
+                "score": 0.2986419200897217
+              },
+              {
+                "doc_id": "quest_14403",
+                "rank": 2677,
+                "score": 0.29727739095687866
+              },
+              {
+                "doc_id": "quest_16641",
+                "rank": 3560,
+                "score": 0.2898711562156677
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_90114",
+              "rank": 1,
+              "score": 0.41368502378463745
+            },
+            {
+              "doc_id": "quest_335127",
+              "rank": 2,
+              "score": 0.4045965075492859
+            },
+            {
+              "doc_id": "quest_40221",
+              "rank": 3,
+              "score": 0.39807063341140747
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "NOT",
+      "comparison": "C_vs_B",
+      "metric": "R@1000",
+      "direction": "declined",
+      "n_candidates": 1168,
+      "query_id": "quest_variants_test_row_02706",
+      "query_text": "Films about plants that are not American children's films.",
+      "arms": {
+        "A": {
+          "template": "NOT",
+          "hits1000": 4,
+          "recall1000": 0.04,
+          "precision1": 0,
+          "violation": true,
+          "gold": {
+            "n": 100,
+            "mean_rank": 70079.22,
+            "best": [
+              {
+                "doc_id": "quest_46960",
+                "rank": 45,
+                "score": 0.42188870906829834
+              },
+              {
+                "doc_id": "quest_12723",
+                "rank": 175,
+                "score": 0.38784581422805786
+              },
+              {
+                "doc_id": "quest_10433",
+                "rank": 187,
+                "score": 0.3861277103424072
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 36439.05,
+            "best": [
+              {
+                "doc_id": "quest_138032",
+                "rank": 116,
+                "score": 0.3962855339050293
+              },
+              {
+                "doc_id": "quest_128098",
+                "rank": 201,
+                "score": 0.38399016857147217
+              },
+              {
+                "doc_id": "quest_112404",
+                "rank": 227,
+                "score": 0.38164830207824707
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_129921",
+              "rank": 1,
+              "score": 0.5728915929794312
+            },
+            {
+              "doc_id": "quest_133619",
+              "rank": 2,
+              "score": 0.524204432964325
+            },
+            {
+              "doc_id": "quest_333069",
+              "rank": 3,
+              "score": 0.5124853253364563
+            }
+          ]
+        },
+        "B": {
+          "template": "NOT",
+          "hits1000": 11,
+          "recall1000": 0.11,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 100,
+            "mean_rank": 48834.94,
+            "best": [
+              {
+                "doc_id": "quest_19453",
+                "rank": 48,
+                "score": 0.34509411454200745
+              },
+              {
+                "doc_id": "quest_3091",
+                "rank": 66,
+                "score": 0.33975422382354736
+              },
+              {
+                "doc_id": "quest_20653",
+                "rank": 112,
+                "score": 0.3322400450706482
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 61056.97,
+            "best": [
+              {
+                "doc_id": "quest_1237",
+                "rank": 266,
+                "score": 0.3182983994483948
+              },
+              {
+                "doc_id": "quest_27099",
+                "rank": 2414,
+                "score": 0.26978328824043274
+              },
+              {
+                "doc_id": "quest_12759",
+                "rank": 5820,
+                "score": 0.241215780377388
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_15802",
+              "rank": 1,
+              "score": 0.39298751950263977
+            },
+            {
+              "doc_id": "quest_21375",
+              "rank": 2,
+              "score": 0.3858277201652527
+            },
+            {
+              "doc_id": "quest_44911",
+              "rank": 3,
+              "score": 0.37988749146461487
+            }
+          ]
+        },
+        "C": {
+          "template": "NOT",
+          "hits1000": 8,
+          "recall1000": 0.08,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 100,
+            "mean_rank": 58952.73,
+            "best": [
+              {
+                "doc_id": "quest_10433",
+                "rank": 6,
+                "score": 0.3638210892677307
+              },
+              {
+                "doc_id": "quest_19453",
+                "rank": 29,
+                "score": 0.3511171042919159
+              },
+              {
+                "doc_id": "quest_7189",
+                "rank": 97,
+                "score": 0.33724766969680786
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 81292.87,
+            "best": [
+              {
+                "doc_id": "quest_27099",
+                "rank": 3195,
+                "score": 0.27391594648361206
+              },
+              {
+                "doc_id": "quest_15384",
+                "rank": 4648,
+                "score": 0.2641894221305847
+              },
+              {
+                "doc_id": "quest_1237",
+                "rank": 5670,
+                "score": 0.25873467326164246
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_125913",
+              "rank": 1,
+              "score": 0.3715318441390991
+            },
+            {
+              "doc_id": "quest_138306",
+              "rank": 2,
+              "score": 0.3709680438041687
+            },
+            {
+              "doc_id": "quest_14015",
+              "rank": 3,
+              "score": 0.36912721395492554
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "NOT",
+      "comparison": "C_vs_B",
+      "metric": "R@1000",
+      "direction": "improved",
+      "n_candidates": 2285,
+      "query_id": "quest_variants_test_row_09949",
+      "query_text": "Fish found in Mexico, but not in the Southeastern United States.",
+      "arms": {
+        "A": {
+          "template": "NOT",
+          "hits1000": 84,
+          "recall1000": 0.84,
+          "precision1": 1,
+          "violation": false,
+          "gold": {
+            "n": 100,
+            "mean_rank": 647.62,
+            "best": [
+              {
+                "doc_id": "quest_270091",
+                "rank": 1,
+                "score": 0.9174581170082092
+              },
+              {
+                "doc_id": "quest_297772",
+                "rank": 3,
+                "score": 0.9083061814308167
+              },
+              {
+                "doc_id": "quest_360390",
+                "rank": 16,
+                "score": 0.8909397125244141
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 10347.12,
+            "best": [
+              {
+                "doc_id": "quest_295568",
+                "rank": 33,
+                "score": 0.8796485662460327
+              },
+              {
+                "doc_id": "quest_302037",
+                "rank": 158,
+                "score": 0.8341749906539917
+              },
+              {
+                "doc_id": "quest_273069",
+                "rank": 203,
+                "score": 0.8196370601654053
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_270091",
+              "rank": 1,
+              "score": 0.9174581170082092
+            },
+            {
+              "doc_id": "quest_270367",
+              "rank": 2,
+              "score": 0.9114986658096313
+            },
+            {
+              "doc_id": "quest_297772",
+              "rank": 3,
+              "score": 0.9083061814308167
+            }
+          ]
+        },
+        "B": {
+          "template": "NOT",
+          "hits1000": 45,
+          "recall1000": 0.45,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 100,
+            "mean_rank": 2056.95,
+            "best": [
+              {
+                "doc_id": "quest_281159",
+                "rank": 6,
+                "score": 0.5070005655288696
+              },
+              {
+                "doc_id": "quest_297844",
+                "rank": 14,
+                "score": 0.5042786598205566
+              },
+              {
+                "doc_id": "quest_251158",
+                "rank": 22,
+                "score": 0.499952107667923
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 18314.93,
+            "best": [
+              {
+                "doc_id": "quest_274011",
+                "rank": 1,
+                "score": 0.5145424604415894
+              },
+              {
+                "doc_id": "quest_295568",
+                "rank": 27,
+                "score": 0.498820424079895
+              },
+              {
+                "doc_id": "quest_285264",
+                "rank": 32,
+                "score": 0.49785131216049194
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_274011",
+              "rank": 1,
+              "score": 0.5145424604415894
+            },
+            {
+              "doc_id": "quest_256020",
+              "rank": 2,
+              "score": 0.5143083333969116
+            },
+            {
+              "doc_id": "quest_273255",
+              "rank": 3,
+              "score": 0.5103328824043274
+            }
+          ]
+        },
+        "C": {
+          "template": "NOT",
+          "hits1000": 47,
+          "recall1000": 0.47,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 100,
+            "mean_rank": 2091.74,
+            "best": [
+              {
+                "doc_id": "quest_282887",
+                "rank": 3,
+                "score": 0.5575873851776123
+              },
+              {
+                "doc_id": "quest_270906",
+                "rank": 55,
+                "score": 0.5400649309158325
+              },
+              {
+                "doc_id": "quest_297772",
+                "rank": 67,
+                "score": 0.5382615923881531
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 12131.46,
+            "best": [
+              {
+                "doc_id": "quest_302037",
+                "rank": 52,
+                "score": 0.5402669906616211
+              },
+              {
+                "doc_id": "quest_242336",
+                "rank": 100,
+                "score": 0.5344269275665283
+              },
+              {
+                "doc_id": "quest_308608",
+                "rank": 106,
+                "score": 0.5337647199630737
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_251001",
+              "rank": 1,
+              "score": 0.5672048330307007
+            },
+            {
+              "doc_id": "quest_282549",
+              "rank": 2,
+              "score": 0.5609831809997559
+            },
+            {
+              "doc_id": "quest_282887",
+              "rank": 3,
+              "score": 0.5575873851776123
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "NOT",
+      "comparison": "C_vs_B",
+      "metric": "VR",
+      "direction": "declined",
+      "n_candidates": 288,
+      "query_id": "quest_variants_test_row_08222",
+      "query_text": "Flora of Idaho that is not also Flora of Montana",
+      "arms": {
+        "A": {
+          "template": "NOT",
+          "hits1000": 57,
+          "recall1000": 0.6063829787234043,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 94,
+            "mean_rank": 1370.0106382978724,
+            "best": [
+              {
+                "doc_id": "quest_222023",
+                "rank": 2,
+                "score": 0.8720170259475708
+              },
+              {
+                "doc_id": "quest_223083",
+                "rank": 4,
+                "score": 0.8483678102493286
+              },
+              {
+                "doc_id": "quest_221178",
+                "rank": 5,
+                "score": 0.8468530774116516
+              }
+            ]
+          },
+          "excluded": {
+            "n": 96,
+            "mean_rank": 1633.0520833333333,
+            "best": [
+              {
+                "doc_id": "quest_199393",
+                "rank": 12,
+                "score": 0.8249402046203613
+              },
+              {
+                "doc_id": "quest_223122",
+                "rank": 14,
+                "score": 0.8176250457763672
+              },
+              {
+                "doc_id": "quest_216337",
+                "rank": 21,
+                "score": 0.8123732209205627
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_225813",
+              "rank": 1,
+              "score": 0.8729953765869141
+            },
+            {
+              "doc_id": "quest_222023",
+              "rank": 2,
+              "score": 0.8720170259475708
+            },
+            {
+              "doc_id": "quest_224252",
+              "rank": 3,
+              "score": 0.8542500734329224
+            }
+          ]
+        },
+        "B": {
+          "template": "NOT",
+          "hits1000": 10,
+          "recall1000": 0.10638297872340426,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 94,
+            "mean_rank": 7016.159574468085,
+            "best": [
+              {
+                "doc_id": "quest_202150",
+                "rank": 33,
+                "score": 0.5788009166717529
+              },
+              {
+                "doc_id": "quest_213671",
+                "rank": 110,
+                "score": 0.5713317394256592
+              },
+              {
+                "doc_id": "quest_216841",
+                "rank": 194,
+                "score": 0.568026602268219
+              }
+            ]
+          },
+          "excluded": {
+            "n": 96,
+            "mean_rank": 8156.697916666667,
+            "best": [
+              {
+                "doc_id": "quest_210125",
+                "rank": 247,
+                "score": 0.5659213066101074
+              },
+              {
+                "doc_id": "quest_219301",
+                "rank": 253,
+                "score": 0.5658632516860962
+              },
+              {
+                "doc_id": "quest_220455",
+                "rank": 468,
+                "score": 0.5611358880996704
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_204762",
+              "rank": 1,
+              "score": 0.5922939777374268
+            },
+            {
+              "doc_id": "quest_239672",
+              "rank": 2,
+              "score": 0.5904781222343445
+            },
+            {
+              "doc_id": "quest_198936",
+              "rank": 3,
+              "score": 0.5894923806190491
+            }
+          ]
+        },
+        "C": {
+          "template": "NOT",
+          "hits1000": 26,
+          "recall1000": 0.2765957446808511,
+          "precision1": 0,
+          "violation": true,
+          "gold": {
+            "n": 94,
+            "mean_rank": 2885.553191489362,
+            "best": [
+              {
+                "doc_id": "quest_223709",
+                "rank": 61,
+                "score": 0.44811609387397766
+              },
+              {
+                "doc_id": "quest_224194",
+                "rank": 105,
+                "score": 0.44241929054260254
+              },
+              {
+                "doc_id": "quest_221178",
+                "rank": 117,
+                "score": 0.441241979598999
+              }
+            ]
+          },
+          "excluded": {
+            "n": 96,
+            "mean_rank": 2423.3125,
+            "best": [
+              {
+                "doc_id": "quest_213554",
+                "rank": 28,
+                "score": 0.45460188388824463
+              },
+              {
+                "doc_id": "quest_232110",
+                "rank": 40,
+                "score": 0.45163556933403015
+              },
+              {
+                "doc_id": "quest_201273",
+                "rank": 71,
+                "score": 0.4472087323665619
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_229175",
+              "rank": 1,
+              "score": 0.478717178106308
+            },
+            {
+              "doc_id": "quest_238622",
+              "rank": 2,
+              "score": 0.473317950963974
+            },
+            {
+              "doc_id": "quest_234747",
+              "rank": 3,
+              "score": 0.47260966897010803
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "NOT",
+      "comparison": "C_vs_B",
+      "metric": "VR",
+      "direction": "improved",
+      "n_candidates": 504,
+      "query_id": "quest_variants_test_row_09626",
+      "query_text": "Birds that are not fauna of the Canary Islands.",
+      "arms": {
+        "A": {
+          "template": "NOT",
+          "hits1000": 8,
+          "recall1000": 0.08,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 100,
+            "mean_rank": 6842.73,
+            "best": [
+              {
+                "doc_id": "quest_273132",
+                "rank": 6,
+                "score": 0.7926928997039795
+              },
+              {
+                "doc_id": "quest_243760",
+                "rank": 12,
+                "score": 0.786503791809082
+              },
+              {
+                "doc_id": "quest_243254",
+                "rank": 80,
+                "score": 0.7590782046318054
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 32652.18,
+            "best": [
+              {
+                "doc_id": "quest_242771",
+                "rank": 28,
+                "score": 0.7769597768783569
+              },
+              {
+                "doc_id": "quest_243079",
+                "rank": 38,
+                "score": 0.7711236476898193
+              },
+              {
+                "doc_id": "quest_243280",
+                "rank": 750,
+                "score": 0.7229721546173096
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_243505",
+              "rank": 1,
+              "score": 0.8232599496841431
+            },
+            {
+              "doc_id": "quest_243462",
+              "rank": 2,
+              "score": 0.8092951774597168
+            },
+            {
+              "doc_id": "quest_244320",
+              "rank": 3,
+              "score": 0.8067939281463623
+            }
+          ]
+        },
+        "B": {
+          "template": "NOT",
+          "hits1000": 1,
+          "recall1000": 0.01,
+          "precision1": 0,
+          "violation": true,
+          "gold": {
+            "n": 100,
+            "mean_rank": 29609.6,
+            "best": [
+              {
+                "doc_id": "quest_242965",
+                "rank": 18,
+                "score": 0.3539043068885803
+              },
+              {
+                "doc_id": "quest_243414",
+                "rank": 1017,
+                "score": 0.3073124885559082
+              },
+              {
+                "doc_id": "quest_300530",
+                "rank": 1527,
+                "score": 0.29943186044692993
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 23614.29,
+            "best": [
+              {
+                "doc_id": "quest_242646",
+                "rank": 604,
+                "score": 0.3158608376979828
+              },
+              {
+                "doc_id": "quest_244789",
+                "rank": 716,
+                "score": 0.31295764446258545
+              },
+              {
+                "doc_id": "quest_244786",
+                "rank": 815,
+                "score": 0.3109194338321686
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_296257",
+              "rank": 1,
+              "score": 0.37721118330955505
+            },
+            {
+              "doc_id": "quest_253782",
+              "rank": 2,
+              "score": 0.37248432636260986
+            },
+            {
+              "doc_id": "quest_310130",
+              "rank": 3,
+              "score": 0.3704567551612854
+            }
+          ]
+        },
+        "C": {
+          "template": "NOT",
+          "hits1000": 10,
+          "recall1000": 0.1,
+          "precision1": 0,
+          "violation": false,
+          "gold": {
+            "n": 100,
+            "mean_rank": 11846.03,
+            "best": [
+              {
+                "doc_id": "quest_243414",
+                "rank": 61,
+                "score": 0.35000985860824585
+              },
+              {
+                "doc_id": "quest_348563",
+                "rank": 69,
+                "score": 0.34851425886154175
+              },
+              {
+                "doc_id": "quest_242965",
+                "rank": 140,
+                "score": 0.3389853835105896
+              }
+            ]
+          },
+          "excluded": {
+            "n": 100,
+            "mean_rank": 39398.52,
+            "best": [
+              {
+                "doc_id": "quest_248769",
+                "rank": 175,
+                "score": 0.3347952365875244
+              },
+              {
+                "doc_id": "quest_243280",
+                "rank": 185,
+                "score": 0.33423376083374023
+              },
+              {
+                "doc_id": "quest_244786",
+                "rank": 304,
+                "score": 0.3268679678440094
+              }
+            ]
+          },
+          "top3": [
+            {
+              "doc_id": "quest_269880",
+              "rank": 1,
+              "score": 0.4364129304885864
+            },
+            {
+              "doc_id": "quest_266136",
+              "rank": 2,
+              "score": 0.3884735107421875
+            },
+            {
+              "doc_id": "quest_251513",
+              "rank": 3,
+              "score": 0.3874972462654114
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

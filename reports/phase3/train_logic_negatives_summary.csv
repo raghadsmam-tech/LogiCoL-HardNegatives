@@ -1,0 +1,6 @@
+query_type,queries,logic_aware_negatives,semantic_fallback_negatives,queries_all_logic,queries_partial_logic,queries_no_logic,negatives_shared_with_b,logic_aware_pct
+AND,430,2073,77,413,3,14,333,96.42
+AND_AND,114,565,5,113,0,1,82,99.12
+AND_NOT,96,269,211,35,39,22,229,56.04
+NOT,914,3415,1155,549,297,68,1301,74.73
+ALL,1554,6322,1448,1110,339,105,1945,81.36

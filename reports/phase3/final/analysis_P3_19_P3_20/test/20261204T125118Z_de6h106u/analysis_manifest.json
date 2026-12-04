@@ -1,0 +1,71 @@
+{
+  "mode": "test",
+  "code": "298e07b87fbc2337c2ce52e9bf9377c04d85a8e6666a6a527db20ca17e7f4752",
+  "source_root": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/unified_evaluation/298e07b87fbc2337c2ce52e9bf9377c04d85a8e6666a6a527db20ca17e7f4752",
+  "source_reports": {
+    "A": {
+      "annotation_sha256": "6ff2f4af3dc3ad7727fd8daa5aa940d74fdd9fe430d07a1b02ee2dc0cf23df5a",
+      "arm": "A",
+      "cache": "3a9823a176a418769d74be810c5f49077a910e969b394aa75ea6b9984bfb7f8b",
+      "checkpoint": "efd5b734eec86de31f5038bee06d6414b59e0b60b25d0555bd5c278317c5cfaa",
+      "code": "298e07b87fbc2337c2ce52e9bf9377c04d85a8e6666a6a527db20ca17e7f4752",
+      "corpus": "f8afaaaa8ebdcdd120137de1c499e7c8197e23819de8ebbc661576ae4046d4e0",
+      "documents": 361646,
+      "metrics": "933f9cf7ce270bde5d48b0d908d94218cb00fa98b0b943858850260c5f4e9329",
+      "mode": "test",
+      "queries": "6ff2f4af3dc3ad7727fd8daa5aa940d74fdd9fe430d07a1b02ee2dc0cf23df5a",
+      "query_count": 11854,
+      "ranks": "27075f5e45ee21dd60ec760c28917e7e5579aaa4de6b99c4128d8daf2f17ec34",
+      "test_queries_used": 11854
+    },
+    "B": {
+      "annotation_sha256": "6ff2f4af3dc3ad7727fd8daa5aa940d74fdd9fe430d07a1b02ee2dc0cf23df5a",
+      "arm": "B",
+      "cache": "1b409921b519a1d1257a7f7c9a5ae2bb42fc51e9f633b75a33c6a4d09d1af9a9",
+      "checkpoint": "a4cd56dbad497c9009a735cc48157ffe84734e5f83248416c999433fbd08eeca",
+      "code": "298e07b87fbc2337c2ce52e9bf9377c04d85a8e6666a6a527db20ca17e7f4752",
+      "corpus": "f8afaaaa8ebdcdd120137de1c499e7c8197e23819de8ebbc661576ae4046d4e0",
+      "documents": 361646,
+      "metrics": "4fa1d18ece2b7ae7c737b031d836c46de05c2ef1dec88573995cd992b13346e1",
+      "mode": "test",
+      "queries": "6ff2f4af3dc3ad7727fd8daa5aa940d74fdd9fe430d07a1b02ee2dc0cf23df5a",
+      "query_count": 11854,
+      "ranks": "2194dff856fe552add27990eb3c7e2dab798a431700a91fbd433915965fca844",
+      "test_queries_used": 11854
+    },
+    "C": {
+      "annotation_sha256": "6ff2f4af3dc3ad7727fd8daa5aa940d74fdd9fe430d07a1b02ee2dc0cf23df5a",
+      "arm": "C",
+      "cache": "338a113a1e733aec44091050a5c9d35e501009d6c1031940333dcbc4253bdd0f",
+      "checkpoint": "a75abe2661d7d72366ccbd65bf97117fc9c7b27971856c69841a07911edf7f1c",
+      "code": "298e07b87fbc2337c2ce52e9bf9377c04d85a8e6666a6a527db20ca17e7f4752",
+      "corpus": "f8afaaaa8ebdcdd120137de1c499e7c8197e23819de8ebbc661576ae4046d4e0",
+      "documents": 361646,
+      "metrics": "e5dc05f0c9d0857d114b43ee196cd0a79a254cd428a77cc7920326528b2a00bd",
+      "mode": "test",
+      "queries": "6ff2f4af3dc3ad7727fd8daa5aa940d74fdd9fe430d07a1b02ee2dc0cf23df5a",
+      "query_count": 11854,
+      "ranks": "fbd96f35eed65b05fece23b8d8ab042a2b31d8ef8558ca48b67a8f83da0f7afa",
+      "test_queries_used": 11854
+    }
+  },
+  "source_verification_hashes": {
+    "A": "552015a505443bfa547e25689abc6bf813e10fc7f8eb030d8d673f318c1732b9",
+    "B": "ff426a3ed4e5c73eaa5cbf46f72527223b290575f11eebfe8ce929f7bdfa1f41",
+    "C": "c9bdde808d7b82013e94f8c28f02614d3121bbd517937b76aedb010a74c89dcc"
+  },
+  "handoff_sha256": "a81b6a2b3aa6d176316b29862b74f84176596946dc01c6714a3617e3a544c7e8",
+  "test_release_sha256": "4f4f07e8fab7ccb05b9b35c7aed77ce668df9ad34b81291907ed9008eeac887a",
+  "files": {
+    "retrieval_results.csv": "ef17e9d901a569022a173a4c8dac4520158a30b0e996daec9e6181eee2dbcd78",
+    "operator_results.csv": "47f9d11355cccf88d2f73b09d563b4bc177861db3ded35d9ccaff49be7e0fe6e",
+    "logic_results.csv": "f6d5e59f32e1b001f2ad4a287514eea5ee2582881b7ed011b4e52557ec94566a",
+    "and_diagnostic.csv": "6678d3f364d031f51bde6af3854585dea088c4fb5fcc1a5e86f0a7672fbd941e"
+  },
+  "row_counts": {
+    "retrieval_results.csv": 5,
+    "operator_results.csv": 35,
+    "logic_results.csv": 3,
+    "and_diagnostic.csv": 12
+  }
+}

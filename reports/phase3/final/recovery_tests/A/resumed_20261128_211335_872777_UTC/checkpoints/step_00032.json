@@ -1,0 +1,6 @@
+{
+  "completed_steps": 32,
+  "checkpoint_file": "step_00032.pt",
+  "checkpoint_sha256": "8efb7d85bdce22bdc93a9c96e4be9b8494008dab63e7a5c0d50bd7b2c177299e",
+  "run_metadata_sha256": "89af7d39733554772263391595ea544457c58c368e11958525e4caf55bc60ba6"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "FINAL_CONFIGURATION_FROZEN",
+  "runner_sha256": "f60f481803e67d0d47721031317d8f2d3a0c1d3d9b190c2a1f4c11ed46439609",
+  "budget_decision_sha256": "05b69ddfcef4899a105a041296258ffb86de8b647da91dfeb45f24d1a6f1c9c1",
+  "schedule_report_sha256": "6774a712c60e6eef7de1776f23428376a51bafb6dc54a2c50caaefb09a2bdc66",
+  "optimizer_steps_per_arm": 2000,
+  "recovery_verified": true,
+  "evaluator_compatibility_verified": true,
+  "recovery_report_sha256": "f3bacd199a957bf795b9db99172613d07a08e4a49e428aaacf8b65ef82b7dbcd",
+  "compatibility_report_sha256": "0509784103e2a507d2b5955d204cc4b5484d2f9ce6c44f25de09b68e80bc70b4",
+  "frozen_configuration_sha256": "e1bd25506744009f00adf294d39cad023901569653927681378c57b318b49708",
+  "run_matrix_sha256": "23097cc1dc1d7cc4af545e49fb30f874ee78f9def65bb6dc1c4ce730aeddc564",
+  "authorized_run_ids": [
+    "final_A_seed42_steps2000_v1",
+    "final_B_seed42_steps2000_v1",
+    "final_C_seed42_steps2000_v1"
+  ],
+  "final_training_authorized": true,
+  "test_evaluation_authorized": false
+}

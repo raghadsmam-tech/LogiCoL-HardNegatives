@@ -1,0 +1,4 @@
+query_type,confirmed_exactly_one,ruled_out_exactly_one,insufficient_evidence,conflicting_evidence,top10_pairs,evaluated_queries,decisive_pairs,confirmed_partial_match_pct,decisive_evidence_coverage_pct
+AND,11,14,74,1,100,10,25,11.0,25.0
+AND_AND,8,18,73,1,100,10,26,8.0,26.0
+ALL,19,32,147,2,200,20,51,9.5,25.5

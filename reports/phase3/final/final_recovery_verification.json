@@ -1,0 +1,38 @@
+{
+  "status": "ALL_ARM_RECOVERY_TESTS_PASSED",
+  "runner_sha256": "f60f481803e67d0d47721031317d8f2d3a0c1d3d9b190c2a1f4c11ed46439609",
+  "arms": [
+    "A",
+    "B",
+    "C"
+  ],
+  "reference_steps_per_arm": 32,
+  "interruption_step": 16,
+  "total_diagnostic_updates": 192,
+  "all_step_checks_passed": true,
+  "all_final_state_checks_passed": true,
+  "cross_arm_base_batch_parity": true,
+  "hard_negative_count_parity": true,
+  "hard_negative_ownership_parity": true,
+  "final_training_steps_executed": 0,
+  "estimated_training_step_loop_hours": 6.2470152823784675,
+  "checkpoint_and_restart_overhead_included": false,
+  "evaluator_checkpoint_loading_verified": false,
+  "test_evaluation_performed": false,
+  "recovery_reports": {
+    "A": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/recovery_verification_A.json",
+      "sha256": "ffb5a14d37ef8d046ba06dd33ec207b9d5f766190149fba63563b1719eb75b70"
+    },
+    "B": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/recovery_verification_B.json",
+      "sha256": "2a8fd79eee66f9a14cec2de1644c9556a3ab6ef06f6742f2f28c68a2edbfb477"
+    },
+    "C": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/recovery_verification_C.json",
+      "sha256": "f1b4887d3e06978f912741d18047ccbb9f0b9225df47ef0aa8202428e36daf04"
+    }
+  },
+  "summary_sha256": "bd8436195548b57c72df49b14dfa8c9ffed3724bf798672fed19901f670e3640",
+  "runtime_seconds": 1173.3918386779997
+}

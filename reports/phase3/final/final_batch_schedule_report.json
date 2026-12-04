@@ -1,0 +1,52 @@
+{
+  "task_id": "P3-11",
+  "status": "DETERMINISTIC_SCHEDULE_PROBE_PASSED",
+  "seed": 42,
+  "planned_steps_per_arm": 2000,
+  "group_count": 1571,
+  "steps_per_epoch": 393,
+  "required_epochs": 6,
+  "group_layout_sha256": "a26c27835d91815149115d048856bdaba26dc1e48c1fda040e05c5e3a1e39267",
+  "probed_steps": [
+    1,
+    2,
+    3,
+    250,
+    251,
+    393,
+    394,
+    395,
+    1000,
+    2000
+  ],
+  "probe_count_per_arm": 10,
+  "selected_base_batch_parity": true,
+  "selected_hard_ownership_parity": true,
+  "out_of_order_replay_verified": true,
+  "rebuilt_dataset_replay_verified": true,
+  "schedule_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/final_batch_schedule.py",
+  "schedule_sha256": "cd3fd6bca6b1bcd3613606e02ed297949f288ae23f38b714b5e193e7e3d7ae6b",
+  "probe_script_sha256": "dab95613bc4003f211ad0ffdee6e196881b4cdf010335e456c6ac6a93f2db56b",
+  "parity_csv_sha256": "18735be9ec683116b498b066c956935fc549429adc9e5013e83138d344ffd376",
+  "arm_reports": {
+    "A": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/batch_schedule_probe/schedule_probe_A.json",
+      "sha256": "f35538e4be805e1332d9d588ccdae933efcdc23f877bc722971d563dff16c8a1"
+    },
+    "B": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/batch_schedule_probe/schedule_probe_B.json",
+      "sha256": "379541e48e7bf44f5c4855fd2ec15c2e3427469128c2c4d7d589eee11c5f644f"
+    },
+    "C": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/batch_schedule_probe/schedule_probe_C.json",
+      "sha256": "21870a3f18e1533e2de6416e0f5c0e8c30e63c94eb46c9ad70e5adc5b972d832"
+    }
+  },
+  "approved_source_modified": false,
+  "sampling_schedule_differs_from_pilot": true,
+  "all_2000_batches_verified": false,
+  "full_training_recovery_verified": false,
+  "training_started": false,
+  "test_evaluation_performed": false,
+  "runtime_seconds": 172.0495807469997
+}

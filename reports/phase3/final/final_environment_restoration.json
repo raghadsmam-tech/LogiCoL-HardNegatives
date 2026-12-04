@@ -1,0 +1,28 @@
+{
+  "status": "GPU_ENVIRONMENT_RESTORED",
+  "environment": "/content/logicol-gpu-env",
+  "original_freeze_sha256": "0817e745895d7388f330dc8438a592aeda540432daa232d6e2041c0b0a889363",
+  "restored_freeze_sha256": "0817e745895d7388f330dc8438a592aeda540432daa232d6e2041c0b0a889363",
+  "verification": {
+    "versions": {
+      "python": "3.11.17",
+      "torch": "2.3.0+cu121",
+      "numpy": "1.24.4",
+      "pyarrow": "16.1.0",
+      "transformers": "4.40.1",
+      "datasets": "2.20.0",
+      "lightning": "2.4.0",
+      "einops": "0.8.0"
+    },
+    "cuda_version": "12.1",
+    "gpu": "Tesla T4",
+    "cuda_computation_verified": true,
+    "encoder_import_verified": true,
+    "datamodule_import_verified": true
+  },
+  "missing_packages": [],
+  "extra_packages": [],
+  "training_started": false,
+  "test_evaluation_performed": false,
+  "runtime_seconds": 112.73296754600005
+}

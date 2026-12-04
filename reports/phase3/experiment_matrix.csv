@@ -1,0 +1,4 @@
+experiment_id,setup,negative_selection,comparison_role,research_questions,training_split,development_split,primary_evaluation,secondary_evaluation
+A,Original LogiCoL,Original LogiCoL setup,Reference for B vs A and C vs A,RQ1; RQ2; RQ3,QUEST+Variants train,QUEST+Variants validation,QUEST+Variants test,QUEST test
+B,LogiCoL + semantic hard negatives,High semantic similarity after shared filtering,B vs A measures the addition of semantic negatives,RQ1; RQ2; RQ3,QUEST+Variants train,QUEST+Variants validation,QUEST+Variants test,QUEST test
+C,LogiCoL + logic-aware hard negatives,Prefer candidates with train-label evidence of a constraint violation,C vs A measures the overall change. C vs B isolates the selection rule under matched conditions.,RQ1; RQ2; RQ3,QUEST+Variants train,QUEST+Variants validation,QUEST+Variants test,QUEST test

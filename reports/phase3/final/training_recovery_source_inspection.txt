@@ -1,0 +1,2639 @@
+
+===========================================================================
+PILOT_RUNNER
+/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/train_pilot.py
+===========================================================================
+0001 | 
+0002 | import os
+0003 | import sys
+0004 | import json
+0005 | import time
+0006 | import math
+0007 | import hashlib
+0008 | import argparse
+0009 | import tempfile
+0010 | 
+0011 | from pathlib import Path
+0012 | from datetime import datetime, timezone
+0013 | 
+0014 | # --------------------------------------------------
+0015 | # 1. Read the shared configuration
+0016 | # --------------------------------------------------
+0017 | 
+0018 | parser = argparse.ArgumentParser()
+0019 | 
+0020 | parser.add_argument(
+0021 |     "--config", required=True
+0022 | )
+0023 | 
+0024 | parser.add_argument(
+0025 |     "--arm", choices=["A", "B", "C"], required=True
+0026 | )
+0027 | 
+0028 | parser.add_argument(
+0029 |     "--preflight", action="store_true"
+0030 | )
+0031 | 
+0032 | options = parser.parse_args()
+0033 | 
+0034 | config_path = Path(options.config).resolve()
+0035 | pilot_dir = config_path.parent
+0036 | 
+0037 | config = json.loads(config_path.read_text())
+0038 | arm = options.arm
+0039 | arm_config = config["arms"][arm]
+0040 | settings = config["training"]
+0041 | 
+0042 | source = Path(config["source_directory"])
+0043 | 
+0044 | def sha256_file(path):
+0045 | 
+0046 |     digest = hashlib.sha256()
+0047 | 
+0048 |     with Path(path).open("rb") as file:
+0049 | 
+0050 |         for chunk in iter(
+0051 |             lambda: file.read(1024 * 1024), b""
+0052 |         ):
+0053 |             digest.update(chunk)
+0054 | 
+0055 |     return digest.hexdigest()
+0056 | 
+0057 | 
+0058 | assert config["status"] == "TRAINING_SETTINGS_VERIFIED"
+0059 | assert config["test_evaluation"] is False
+0060 | 
+0061 | # Verify the shared validation configuration.
+0062 | 
+0063 | validation_path = (
+0064 |     pilot_dir / "validation" /
+0065 |     "pilot_validation_manifest.json"
+0066 | )
+0067 | 
+0068 | validation = json.loads(validation_path.read_text())
+0069 | 
+0070 | assert validation["status"] == "DATASET_PREPARED"
+0071 | assert validation["split"] == "validation"
+0072 | 
+0073 | assert (
+0074 |     validation["pilot_config_sha256"]
+0075 |     == sha256_file(config_path)
+0076 | )
+0077 | 
+0078 | evaluator_report = json.loads(
+0079 |     (pilot_dir / "pilot_evaluator_report.json").read_text()
+0080 | )
+0081 | 
+0082 | assert evaluator_report["status"] == "EVALUATOR_PREPARED"
+0083 | 
+0084 | assert (
+0085 |     evaluator_report["validation_manifest_sha256"]
+0086 |     == sha256_file(validation_path)
+0087 | )
+0088 | 
+0089 | assert (
+0090 |     evaluator_report["pilot_config_sha256"]
+0091 |     == sha256_file(config_path)
+0092 | )
+0093 | 
+0094 | for key, hash_key in [
+0095 |     ("queries_file", "queries_sha256"),
+0096 |     ("corpus_file", "corpus_sha256")
+0097 | ]:
+0098 | 
+0099 |     assert (
+0100 |         sha256_file(validation[key])
+0101 |         == validation[hash_key]
+0102 |     )
+0103 | 
+0104 | assert (
+0105 |     sha256_file(evaluator_report["evaluator_file"])
+0106 |     == evaluator_report["evaluator_sha256"]
+0107 | )
+0108 | 
+0109 | # Verify the approved training source.
+0110 | 
+0111 | for relative, expected in config["source_hashes"].items():
+0112 | 
+0113 |     assert sha256_file(source / relative) == expected
+0114 | 
+0115 | print("Shared artifacts and source: VERIFIED", flush=True)
+0116 | 
+0117 | 
+0118 | # --------------------------------------------------
+0119 | # 2. Configure the experimental arm
+0120 | # --------------------------------------------------
+0121 | 
+0122 | os.environ["LOGICOL_HARD_NEGATIVE_MODE"] = (
+0123 |     arm_config["mode"]
+0124 | )
+0125 | 
+0126 | os.environ["TOKENIZERS_PARALLELISM"] = "false"
+0127 | 
+0128 | os.environ.pop("LOGICOL_HARD_NEGATIVE_ROWS", None)
+0129 | os.environ.pop("LOGICOL_RESUME", None)
+0130 | 
+0131 | if arm in {"B", "C"}:
+0132 | 
+0133 |     selection_path = Path(arm_config["selection_file"])
+0134 | 
+0135 |     assert (
+0136 |         sha256_file(selection_path)
+0137 |         == arm_config["selection_sha256"]
+0138 |     )
+0139 | 
+0140 |     os.environ["LOGICOL_HARD_NEGATIVE_ROWS"] = str(
+0141 |         selection_path
+0142 |     )
+0143 | 
+0144 | os.chdir(source)
+0145 | sys.path.insert(0, str(source))
+0146 | 
+0147 | import torch
+0148 | import pytorch_lightning as pl
+0149 | 
+0150 | from arguments import create_argparser
+0151 | from model.encoder import LitEncoder
+0152 | 
+0153 | from datamodule.complex_query_dataset import (
+0154 |     ComplexQueryDataModule
+0155 | )
+0156 | 
+0157 | from main import ColabTrainingSetup
+0158 | from pytorch_lightning.loggers import CSVLogger
+0159 | from pytorch_lightning.plugins.precision import MixedPrecision
+0160 | 
+0161 | assert torch.__version__ == "2.3.0+cu121"
+0162 | assert pl.__version__ == "2.4.0"
+0163 | 
+0164 | print("Arm:", arm)
+0165 | print("Mode:", arm_config["mode"])
+0166 | print("Environment versions: VERIFIED")
+0167 | 
+0168 | sys.argv = ["train_pilot.py"] + config["common_cli"]
+0169 | 
+0170 | args = create_argparser()
+0171 | 
+0172 | assert args.train
+0173 | assert not args.validate
+0174 | assert not args.evaluate
+0175 | assert not args.load_checkpoint
+0176 | 
+0177 | pl.seed_everything(args.random_seed, workers=True)
+0178 | 
+0179 | 
+0180 | # --------------------------------------------------
+0181 | # 3. Restore the actual training DataModule
+0182 | # --------------------------------------------------
+0183 | 
+0184 | project_dir = source.parent.parent
+0185 | data_dir = project_dir / "data"
+0186 | 
+0187 | dm = ComplexQueryDataModule(
+0188 |     train_queries_path=str(
+0189 |         data_dir / Path(args.train_queries).name
+0190 |     ),
+0191 |     val_queries_path=str(
+0192 |         data_dir / Path(args.val_queries).name
+0193 |     ),
+0194 |     test_queries_path=str(
+0195 |         data_dir / Path(args.test_queries).name
+0196 |     ),
+0197 |     doc_path=str(
+0198 |         data_dir / Path(args.documents).name
+0199 |     ),
+0200 |     model_name_or_path=args.model_name,
+0201 |     cache_dir=args.cache_dir,
+0202 |     batch_strategy=args.batch_strategy,
+0203 |     train_batch_size=args.train_batch_size,
+0204 |     eval_batch_size=args.val_batch_size,
+0205 |     max_seq_length=args.max_seq_length,
+0206 |     num_workers=args.num_workers,
+0207 |     alpha=args.alpha,
+0208 |     seed=args.random_seed,
+0209 |     query_key=args.query_key,
+0210 |     doc_key=args.doc_key,
+0211 |     num_pos=args.num_pos,
+0212 |     loose_exclusion_loss=args.loose_exclusion_loss,
+0213 | )
+0214 | 
+0215 | for name in [
+0216 |     "train_cache_file",
+0217 |     "val_cache_file",
+0218 |     "test_cache_file",
+0219 |     "doc_cache_file"
+0220 | ]:
+0221 | 
+0222 |     path = Path(getattr(dm, name))
+0223 | 
+0224 |     assert (path / "dataset_info.json").is_file(), (
+0225 |         f"Missing prepared cache: {path}"
+0226 |     )
+0227 | 
+0228 |     print(f"{name}: FOUND")
+0229 | 
+0230 | print("DataModule constructor: VERIFIED")
+0231 | 
+0232 | if options.preflight:
+0233 | 
+0234 |     with tempfile.TemporaryDirectory(
+0235 |         prefix=f"logicol_preflight_{arm}_"
+0236 |     ) as probe_dir:
+0237 | 
+0238 |         # Cache paths are already resolved.
+0239 |         # Keep diagnostic writes outside shared caches.
+0240 |         dm.cache_dir = probe_dir
+0241 | 
+0242 |         dm.setup("fit")
+0243 | 
+0244 |         assert (
+0245 |             getattr(dm, "hard_negative_mode", "none")
+0246 |             == arm_config["mode"]
+0247 |         )
+0248 | 
+0249 |         print("DataModule setup: PASSED")
+0250 |         print("Hard-negative mode: VERIFIED")
+0251 | 
+0252 |         queries = dm.train_dataset.queries
+0253 | 
+0254 |         assert len(queries) == 6162
+0255 | 
+0256 |         assert "hard_negative_ids" not in (
+0257 |             dm.validation_dataset.queries.column_names
+0258 |         )
+0259 | 
+0260 |         if arm in {"B", "C"}:
+0261 | 
+0262 |             selection = json.loads(
+0263 |                 selection_path.read_text()
+0264 |             )
+0265 | 
+0266 |             expected = {
+0267 |                 row["query_id"]: row["hard_negative_ids"]
+0268 |                 for row in selection["rows"]
+0269 |             }
+0270 | 
+0271 |             assert len(expected) == 6162
+0272 | 
+0273 |             seen = set()
+0274 |             targeted = 0
+0275 |             total = 0
+0276 | 
+0277 |             for row in queries.select_columns(
+0278 |                 ["query_id", "hard_negative_ids"]
+0279 |             ):
+0280 | 
+0281 |                 qid = row["query_id"]
+0282 |                 ids = row["hard_negative_ids"]
+0283 | 
+0284 |                 assert qid not in seen
+0285 |                 assert ids == expected[qid]
+0286 | 
+0287 |                 seen.add(qid)
+0288 |                 targeted += bool(ids)
+0289 |                 total += len(ids)
+0290 | 
+0291 |             assert len(seen) == 6162
+0292 |             assert targeted == 1554
+0293 |             assert total == 7770
+0294 | 
+0295 |             print("Targeted queries:", targeted)
+0296 |             print("Attached hard negatives:", total)
+0297 |             print("Exact selection attachment: VERIFIED")
+0298 | 
+0299 |         # Inspect an actual training batch.
+0300 |         batch = next(iter(dm.train_dataloader()))
+0301 | 
+0302 |         print(
+0303 |             "Base input shape:",
+0304 |             tuple(batch.input_ids.shape)
+0305 |         )
+0306 | 
+0307 |         if arm == "A":
+0308 | 
+0309 |             assert getattr(
+0310 |                 batch, "hard_input_ids", None
+0311 |             ) is None
+0312 | 
+0313 |         else:
+0314 | 
+0315 |             n_queries = len(batch.query_indices)
+0316 |             n_hard = batch.hard_input_ids.shape[0]
+0317 | 
+0318 |             assert batch.hard_keep.dtype == torch.bool
+0319 | 
+0320 |             assert batch.hard_keep.shape == (
+0321 |                 n_queries, n_hard
+0322 |             )
+0323 | 
+0324 |             assert batch.hard_input_ids.shape == (
+0325 |                 n_hard, 512
+0326 |             )
+0327 | 
+0328 |             assert (
+0329 |                 batch.hard_input_ids.shape
+0330 |                 == batch.hard_attention_mask.shape
+0331 |             )
+0332 | 
+0333 |             if n_hard:
+0334 | 
+0335 |                 assert (
+0336 |                     batch.hard_keep.sum(dim=0) == 1
+0337 |                 ).all().item()
+0338 | 
+0339 |             print(
+0340 |                 "Hard-negative shape:",
+0341 |                 tuple(batch.hard_input_ids.shape)
+0342 |             )
+0343 | 
+0344 |         print("Training batch structure: VERIFIED")
+0345 |         print("Validation isolation: VERIFIED")
+0346 | 
+0347 |     print("PILOT PREFLIGHT: PASSED")
+0348 |     print("Training steps: 0")
+0349 | 
+0350 |     sys.exit(0)
+0351 | 
+0352 | 
+0353 | # --------------------------------------------------
+0354 | # 4. Create an isolated run directory
+0355 | # --------------------------------------------------
+0356 | 
+0357 | assert torch.cuda.is_available()
+0358 | 
+0359 | stamp = datetime.now(timezone.utc).strftime(
+0360 |     "%Y%m%d_%H%M%S_%f_UTC"
+0361 | )
+0362 | 
+0363 | run_dir = pilot_dir / "runs" / arm / stamp
+0364 | run_dir.mkdir(parents=True, exist_ok=False)
+0365 | 
+0366 | args.output_dir = str(run_dir)
+0367 | 
+0368 | # Keep diagnostic writes out of the prepared cache.
+0369 | 
+0370 | scratch = tempfile.TemporaryDirectory(
+0371 |     prefix=f"logicol_pilot_{arm}_"
+0372 | )
+0373 | 
+0374 | dm.cache_dir = scratch.name
+0375 | 
+0376 | print("GPU:", torch.cuda.get_device_name(0))
+0377 | print("Run directory:", run_dir, flush=True)
+0378 | 
+0379 | # --------------------------------------------------
+0380 | # 5. Initialize fresh pretrained weights
+0381 | # --------------------------------------------------
+0382 | 
+0383 | model = LitEncoder(args)
+0384 | 
+0385 | digest = hashlib.sha256()
+0386 | 
+0387 | for name, tensor in sorted(model.state_dict().items()):
+0388 | 
+0389 |     digest.update(name.encode("utf-8"))
+0390 | 
+0391 |     digest.update(
+0392 |         tensor.detach().cpu()
+0393 |         .contiguous().numpy().tobytes()
+0394 |     )
+0395 | 
+0396 | initial_hash = digest.hexdigest()
+0397 | 
+0398 | assert initial_hash == (
+0399 |     config["initialization"][
+0400 |         "expected_initial_weight_sha256"
+0401 |     ]
+0402 | )
+0403 | 
+0404 | print("Identical initial weights: VERIFIED")
+0405 | 
+0406 | 
+0407 | # --------------------------------------------------
+0408 | # 6. Monitor training and batch parity
+0409 | # --------------------------------------------------
+0410 | 
+0411 | class PilotMonitor(pl.Callback):
+0412 | 
+0413 |     def __init__(self):
+0414 | 
+0415 |         self.records = []
+0416 | 
+0417 |     def on_train_start(self, trainer, pl_module):
+0418 | 
+0419 |         assert (
+0420 |             getattr(dm, "hard_negative_mode", "none")
+0421 |             == arm_config["mode"]
+0422 |         )
+0423 | 
+0424 |         print("Training DataModule mode: VERIFIED")
+0425 | 
+0426 |         queries = dm.train_dataset.queries
+0427 | 
+0428 |         assert len(queries) == 6162
+0429 | 
+0430 |         assert pl_module.encoder.is_gradient_checkpointing
+0431 | 
+0432 |         assert "hard_negative_ids" not in (
+0433 |             dm.validation_dataset.queries.column_names
+0434 |         )
+0435 | 
+0436 |         if arm in {"B", "C"}:
+0437 | 
+0438 |             selected = json.loads(
+0439 |                 selection_path.read_text()
+0440 |             )
+0441 | 
+0442 |             expected = {
+0443 |                 row["query_id"]: row["hard_negative_ids"]
+0444 |                 for row in selected["rows"]
+0445 |             }
+0446 | 
+0447 |             seen = set()
+0448 |             total = 0
+0449 | 
+0450 |             for row in queries.select_columns(
+0451 |                 ["query_id", "hard_negative_ids"]
+0452 |             ):
+0453 | 
+0454 |                 qid = row["query_id"]
+0455 |                 ids = row["hard_negative_ids"]
+0456 | 
+0457 |                 assert qid not in seen
+0458 |                 assert ids == expected[qid]
+0459 | 
+0460 |                 seen.add(qid)
+0461 |                 total += len(ids)
+0462 | 
+0463 |             assert len(seen) == 6162
+0464 |             assert total == 7770
+0465 | 
+0466 |         print("Training data attachment: VERIFIED")
+0467 | 
+0468 |         torch.cuda.synchronize()
+0469 |         torch.cuda.reset_peak_memory_stats()
+0470 | 
+0471 |     def on_train_batch_start(
+0472 |         self, trainer, pl_module, batch, batch_idx
+0473 |     ):
+0474 | 
+0475 |         digest = hashlib.sha256()
+0476 | 
+0477 |         fields = [
+0478 |             "input_ids",
+0479 |             "attention_mask",
+0480 |             "query_indices",
+0481 |             "document_indices",
+0482 |             "pos_mask",
+0483 |             "unallowed_neg_mask",
+0484 |             "subset_relation",
+0485 |             "exclusion_relation"
+0486 |         ]
+0487 | 
+0488 |         for field in fields:
+0489 | 
+0490 |             tensor = getattr(batch, field)
+0491 | 
+0492 |             digest.update(field.encode("utf-8"))
+0493 | 
+0494 |             digest.update(
+0495 |                 str(tuple(tensor.shape)).encode("utf-8")
+0496 |             )
+0497 | 
+0498 |             digest.update(
+0499 |                 tensor.detach().cpu()
+0500 |                 .contiguous().numpy().tobytes()
+0501 |             )
+0502 | 
+0503 |         self.batch_hash = digest.hexdigest()
+0504 | 
+0505 |         hard_ids = getattr(batch, "hard_input_ids", None)
+0506 | 
+0507 |         self.n_hard = (
+0508 |             hard_ids.shape[0]
+0509 |             if hard_ids is not None else 0
+0510 |         )
+0511 | 
+0512 |         if arm == "A":
+0513 |             assert self.n_hard == 0
+0514 | 
+0515 |         else:
+0516 | 
+0517 |             keep = batch.hard_keep
+0518 | 
+0519 |             assert keep.shape == (
+0520 |                 len(batch.query_indices),
+0521 |                 self.n_hard
+0522 |             )
+0523 | 
+0524 |             if self.n_hard:
+0525 |                 assert (keep.sum(dim=0) == 1).all().item()
+0526 | 
+0527 |         self.scale_before = (
+0528 |             trainer.precision_plugin.scaler.get_scale()
+0529 |         )
+0530 | 
+0531 |         self.lr_before = (
+0532 |             trainer.optimizers[0].param_groups[0]["lr"]
+0533 |         )
+0534 | 
+0535 |         torch.cuda.synchronize()
+0536 | 
+0537 |         self.started = time.perf_counter()
+0538 | 
+0539 |     def on_train_batch_end(
+0540 |         self, trainer, pl_module, outputs, batch, batch_idx
+0541 |     ):
+0542 | 
+0543 |         torch.cuda.synchronize()
+0544 | 
+0545 |         elapsed = time.perf_counter() - self.started
+0546 | 
+0547 |         loss = (
+0548 |             outputs["loss"]
+0549 |             if isinstance(outputs, dict)
+0550 |             else outputs
+0551 |         )
+0552 | 
+0553 |         value = float(loss.detach().item())
+0554 | 
+0555 |         assert math.isfinite(value)
+0556 | 
+0557 |         scale_after = (
+0558 |             trainer.precision_plugin.scaler.get_scale()
+0559 |         )
+0560 | 
+0561 |         assert scale_after >= self.scale_before, (
+0562 |             "FP16 overflow: pilot run stopped."
+0563 |         )
+0564 | 
+0565 |         step = int(trainer.global_step)
+0566 | 
+0567 |         assert step == len(self.records) + 1
+0568 | 
+0569 |         record = {
+0570 |             "step": step,
+0571 |             "loss": value,
+0572 |             "learning_rate": self.lr_before,
+0573 |             "base_batch_sha256": self.batch_hash,
+0574 |             "queries": len(batch.query_indices),
+0575 |             "base_sequences": batch.input_ids.shape[0],
+0576 |             "hard_sequences": self.n_hard,
+0577 |             "step_seconds": elapsed,
+0578 |             "gradient_scale": scale_after,
+0579 |             "peak_allocated_gib":
+0580 |                 torch.cuda.max_memory_allocated() / 1024**3
+0581 |         }
+0582 | 
+0583 |         self.records.append(record)
+0584 | 
+0585 |         with (run_dir / "training_steps.jsonl").open("a") as f:
+0586 | 
+0587 |             f.write(
+0588 |                 json.dumps(record, allow_nan=False) + "\n"
+0589 |             )
+0590 | 
+0591 |         if step == 1 or step % 10 == 0:
+0592 | 
+0593 |             print(
+0594 |                 f"{arm} | Step {step:03d} "
+0595 |                 f"| Loss={value:.6f} "
+0596 |                 f"| LR={self.lr_before:.8f} "
+0597 |                 f"| Hard={self.n_hard} "
+0598 |                 f"| Time={elapsed:.3f}s",
+0599 |                 flush=True
+0600 |             )
+0601 | 
+0602 | 
+0603 | # --------------------------------------------------
+0604 | # 7. Run the original optimization pipeline
+0605 | # --------------------------------------------------
+0606 | 
+0607 | monitor = PilotMonitor()
+0608 | 
+0609 | logger = CSVLogger(
+0610 |     save_dir=str(run_dir),
+0611 |     name="logs"
+0612 | )
+0613 | 
+0614 | precision_plugin = MixedPrecision(
+0615 |     precision="16-mixed",
+0616 |     device="cuda",
+0617 |     scaler=torch.cuda.amp.GradScaler(
+0618 |         init_scale=128.0
+0619 |     )
+0620 | )
+0621 | 
+0622 | trainer = pl.Trainer(
+0623 |     accelerator="gpu",
+0624 |     devices=1,
+0625 |     strategy="auto",
+0626 |     plugins=[precision_plugin],
+0627 |     max_epochs=settings["max_epochs"],
+0628 |     max_steps=settings["max_steps"],
+0629 |     accumulate_grad_batches=1,
+0630 |     limit_val_batches=0,
+0631 |     num_sanity_val_steps=0,
+0632 |     logger=logger,
+0633 |     log_every_n_steps=10,
+0634 |     enable_checkpointing=False,
+0635 |     enable_model_summary=False,
+0636 |     enable_progress_bar=False,
+0637 |     callbacks=[
+0638 |         ColabTrainingSetup(),
+0639 |         monitor
+0640 |     ]
+0641 | )
+0642 | 
+0643 | training_started = time.perf_counter()
+0644 | 
+0645 | trainer.fit(
+0646 |     model,
+0647 |     datamodule=dm,
+0648 |     ckpt_path=None
+0649 | )
+0650 | 
+0651 | torch.cuda.synchronize()
+0652 | 
+0653 | training_seconds = (
+0654 |     time.perf_counter() - training_started
+0655 | )
+0656 | 
+0657 | assert trainer.global_step == settings["max_steps"]
+0658 | assert len(monitor.records) == settings["max_steps"]
+0659 | 
+0660 | # --------------------------------------------------
+0661 | # 8. Save an evaluation-only Lightning checkpoint
+0662 | # --------------------------------------------------
+0663 | 
+0664 | checkpoint_path = run_dir / "pilot_final.ckpt"
+0665 | 
+0666 | checkpoint_started = time.perf_counter()
+0667 | 
+0668 | trainer.save_checkpoint(
+0669 |     str(checkpoint_path),
+0670 |     weights_only=True
+0671 | )
+0672 | 
+0673 | checkpoint_seconds = (
+0674 |     time.perf_counter() - checkpoint_started
+0675 | )
+0676 | 
+0677 | assert checkpoint_path.is_file()
+0678 | 
+0679 | # --------------------------------------------------
+0680 | # 9. Save training metrics and provenance
+0681 | # --------------------------------------------------
+0682 | 
+0683 | report = {
+0684 |     "status": "TRAINING_COMPLETED",
+0685 |     "arm": arm,
+0686 |     "mode": arm_config["mode"],
+0687 |     "seed": args.random_seed,
+0688 |     "gpu": torch.cuda.get_device_name(0),
+0689 |     "initial_weight_sha256": initial_hash,
+0690 |     "config_sha256": sha256_file(config_path),
+0691 |     "selection_sha256": arm_config["selection_sha256"],
+0692 |     "validation_manifest_sha256": sha256_file(
+0693 |         validation_path
+0694 |     ),
+0695 |     "optimizer_steps": trainer.global_step,
+0696 |     "fp16_overflow_count": 0,
+0697 |     "training_seconds": training_seconds,
+0698 |     "checkpoint_seconds": checkpoint_seconds,
+0699 |     "mean_step_seconds": sum(
+0700 |         row["step_seconds"]
+0701 |         for row in monitor.records[2:]
+0702 |     ) / len(monitor.records[2:]),
+0703 |     "peak_allocated_gib":
+0704 |         torch.cuda.max_memory_allocated() / 1024**3,
+0705 |     "peak_reserved_gib":
+0706 |         torch.cuda.max_memory_reserved() / 1024**3,
+0707 |     "checkpoint_file": str(checkpoint_path),
+0708 |     "checkpoint_sha256": sha256_file(checkpoint_path),
+0709 |     "checkpoint_size_mib":
+0710 |         checkpoint_path.stat().st_size / 1024**2,
+0711 |     "checkpoint_weights_only": True,
+0712 |     "training_log": str(
+0713 |         run_dir / "training_steps.jsonl"
+0714 |     ),
+0715 |     "evaluation_performed": False,
+0716 |     "test_evaluation_performed": False
+0717 | }
+0718 | 
+0719 | report_path = run_dir / "pilot_training_report.json"
+0720 | 
+0721 | report_path.write_text(
+0722 |     json.dumps(report, indent=2, allow_nan=False),
+0723 |     encoding="utf-8"
+0724 | )
+0725 | 
+0726 | print("\n" + json.dumps(report, indent=2))
+0727 | 
+0728 | print("\nSaved checkpoint:", checkpoint_path)
+0729 | print("Saved training report:", report_path)
+0730 | print(f"ARM {arm} PILOT TRAINING: COMPLETED")
+0731 | 
+0732 | scratch.cleanup()
+
+
+===========================================================================
+DATA_MODULE
+/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/code/datamodule/complex_query_dataset.py
+===========================================================================
+0001 | """
+0002 | Dataset class for query document pair
+0003 | """
+0004 | import logging
+0005 | import os
+0006 | import random
+0007 | import json
+0008 | 
+0009 | from datasets import Dataset as HFDataset
+0010 | from functools import partial
+0011 | from itertools import chain, combinations
+0012 | from pytorch_lightning import LightningDataModule
+0013 | from pandas import DataFrame
+0014 | import torch
+0015 | from torch.utils.data import DataLoader
+0016 | from torch.utils.data.dataset import Dataset as TorchDataset
+0017 | from transformers import AutoTokenizer
+0018 | from typing import List, Dict
+0019 | from utils.file_utils import read_jsonl, get_file_name, get_hf_base_model_name, get_cache_path, CacheType
+0020 | from utils.data_utils import random_sample_to_features_random, random_sample_to_features_group, load_jsonl_as_hf_dataset, add_tokenization_to_dataset
+0021 | from utils.logic_utils import is_subset, is_strictly_exclusive, is_loosely_exclusive
+0022 | 
+0023 | logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+0024 | logger = logging.getLogger(__name__)
+0025 |     
+0026 | 
+0027 | class LazyDocumentLookup:
+0028 |     def __init__(self, dataset):
+0029 |         self.dataset = dataset
+0030 |         self.id_to_row = {
+0031 |             doc_id: row for row, doc_id in enumerate(dataset["idx"])
+0032 |         }
+0033 | 
+0034 |     def __getitem__(self, doc_id):
+0035 |         return self.dataset[self.id_to_row[doc_id]]
+0036 | 
+0037 | class ComplexQueryRandomDataset(TorchDataset):
+0038 |     """
+0039 |     Dataset class for retrieval dataset. Handles how sampling in training and eval is done.
+0040 |     """
+0041 | 
+0042 |     def __init__(self,
+0043 |                  queries: HFDataset,
+0044 |                  id2doc: dict = None,
+0045 |                  max_seq_length: int = 512,
+0046 |                  train_batch_size: int = 32,
+0047 |                  eval_batch_size: int = 32,
+0048 |                  num_workers: int = 32,
+0049 |                  alpha: float = 0,
+0050 |                  seed: int = 42,
+0051 |                  num_pos: int = 1,
+0052 |                  cache_dir: str = "output/cache/",
+0053 |                  **kwargs) -> None:
+0054 |         """
+0055 |         Args:
+0056 |             queries: A huggingface dataset of queries
+0057 |             id2doc: A map of document id to a row of huggingface dataset
+0058 |             batch_strategy: batch strategy to sample training instances
+0059 |                 - "random" - randomly sample instances
+0060 |             max_seq_length: int, maximum sequence length
+0061 |             train_batch_size: int, batch size for training
+0062 |             eval_batch_size: int, batch size for evaluation
+0063 |             num_workers: int, number of workers to prefetch data
+0064 |         """
+0065 |         super().__init__()
+0066 | 
+0067 |         self.queries = queries
+0068 |         self.id2doc = id2doc
+0069 | 
+0070 |         self.max_seq_length = max_seq_length
+0071 |         self.train_batch_size = train_batch_size
+0072 |         self.eval_batch_size = eval_batch_size
+0073 |         self.num_workers = num_workers
+0074 | 
+0075 |         # seed used for random sampling training instances
+0076 |         self.seed = seed
+0077 | 
+0078 |         # Number of positive docs per query
+0079 |         self.num_pos = num_pos
+0080 | 
+0081 |         # Cache directory
+0082 |         self.cache_dir = cache_dir
+0083 | 
+0084 |     def __len__(self):
+0085 |         return len(self.queries)
+0086 | 
+0087 |     def __getitem__(self, idx):
+0088 |         """
+0089 |         Get a single query and multiple positive documents
+0090 |         """
+0091 |         
+0092 |         query = self.queries[idx]
+0093 |         
+0094 |         cand_docs = query["documents"]
+0095 | 
+0096 |         if len(cand_docs) > 0:
+0097 |             num_docs = min(self.num_pos, len(cand_docs))
+0098 |             pos_doc_indices = random.sample(cand_docs, num_docs)
+0099 |             # pos_doc_indices = cand_docs[:num_docs]
+0100 |             pos_docs = [self.id2doc[doc_idx] for doc_idx in pos_doc_indices]
+0101 |         else:
+0102 |             pos_docs = []
+0103 | 
+0104 |         return {
+0105 |             "query": query, 
+0106 |             "documents": pos_docs
+0107 |         }
+0108 | 
+0109 | class ComplexQueryMixDataset(TorchDataset):
+0110 |     """
+0111 |     Dataset for sampling queries grouped by atomic queries
+0112 |     """
+0113 |     def __init__(self,
+0114 |                  queries: HFDataset,
+0115 |                  id2doc: dict = None,
+0116 |                  max_seq_length: int = 512,
+0117 |                  train_batch_size: int = 32,
+0118 |                  eval_batch_size: int = 32,
+0119 |                  num_workers: int = 32,
+0120 |                  alpha: float = 0.25,
+0121 |                  num_pos: int = 1, 
+0122 |                  seed: int = 42,
+0123 |                  cache_dir: str = "output/cache/",
+0124 |                  loose_exclusion_loss: int = 0,
+0125 |                  **kwargs) -> None:
+0126 | 
+0127 |         self.queries = queries
+0128 |         self.id2doc = id2doc
+0129 | 
+0130 |         self.max_seq_length = max_seq_length
+0131 |         self.train_batch_size = train_batch_size
+0132 |         self.eval_batch_size = eval_batch_size
+0133 |         self.num_workers = num_workers
+0134 | 
+0135 |         # Ratio and the random strategy and the group strategy
+0136 |         self.alpha = alpha
+0137 | 
+0138 |         # iterate over huggingface dataset to group queries by atomic queries
+0139 |         self.queries_dict = self.queries.to_pandas().to_dict(orient='records')
+0140 | 
+0141 |         self.num_pos = num_pos
+0142 |         # Keep a map of query + operators to queries
+0143 | 
+0144 |         self.max_degree = -1
+0145 |         self.atom_to_query_map = {}
+0146 |         self.query_group_keys = []
+0147 | 
+0148 |         self.write_result = True
+0149 | 
+0150 |         self.cache_dir = cache_dir
+0151 | 
+0152 |         for ex in self.queries_dict:
+0153 |             # Before turning it into tuples, rank the queries
+0154 |             atoms = tuple(sorted(ex["queries"]))
+0155 |             operators = tuple(ex["operators"])
+0156 | 
+0157 |             if len(atoms) > self.max_degree:
+0158 |                 self.max_degree = len(atoms)
+0159 | 
+0160 |             if atoms not in self.atom_to_query_map:
+0161 |                 self.atom_to_query_map[atoms] = {
+0162 |                     operators: ex
+0163 |                 }
+0164 |             else:
+0165 |                 self.atom_to_query_map[atoms][operators] = ex
+0166 | 
+0167 |         # Create groups of queries w/ (1) queries of the max # atoms, and (2) queries with subset atoms
+0168 |         # e.g. The group A B C 
+0169 |         self.query_group = {}
+0170 | 
+0171 |         added_queries = set()
+0172 |         # First, add all queries with max # of atoms and create groups [A B C]
+0173 |         for atoms, op_map in self.atom_to_query_map.items():
+0174 |             if len(atoms) == self.max_degree:
+0175 |                 if atoms not in self.query_group:
+0176 |                     self.query_group[atoms] = {
+0177 |                         "queries": []
+0178 |                     }
+0179 |                     
+0180 |                 for op, ex in op_map.items():
+0181 |                     self.query_group[atoms]["queries"].append(ex)
+0182 |                 added_queries.add(atoms)
+0183 |         
+0184 |         # Next, add queries with subsets of atoms to the groups
+0185 |         # Only add single queries to decrease the size of the group [A, B, C] -> [A], [B], [C]
+0186 |         # Also adding queries with two subqueries will harm the performance [A, B, C] -> [A B], [A C], [B C]
+0187 |         for max_atoms in self.query_group:
+0188 |             cur_group = self.query_group[max_atoms]["queries"]
+0189 |             atom_subsets = chain.from_iterable(combinations(max_atoms, r) for r in range(1, len(max_atoms)))
+0190 | 
+0191 |             for cur_atoms in atom_subsets:
+0192 |                 if cur_atoms in self.atom_to_query_map and len(cur_atoms) == 1:
+0193 |                     for op, q in self.atom_to_query_map[cur_atoms].items():
+0194 |                         self.query_group[max_atoms]["queries"].append(q)
+0195 |                     added_queries.add(cur_atoms)
+0196 |         
+0197 |         # Adding complex queries with two subqueries [A, B]
+0198 |         for atoms, op_map in self.atom_to_query_map.items():
+0199 |             if len(atoms) == self.max_degree - 1 and atoms not in added_queries:
+0200 |                 if atoms not in self.query_group:
+0201 |                     self.query_group[atoms] = {
+0202 |                         "queries": []
+0203 |                     }
+0204 |                     
+0205 |                 for op, ex in op_map.items():
+0206 |                     self.query_group[atoms]["queries"].append(ex)
+0207 |                 
+0208 |                 added_queries.add(atoms)  
+0209 | 
+0210 |         # Adding single queries that is their subset [A, B] -> [A], [B]
+0211 |         for max_atoms in self.query_group:
+0212 |             if len(max_atoms) == self.max_degree - 1:
+0213 |                 cur_group = self.query_group[max_atoms]["queries"]
+0214 |                 atom_subsets = chain.from_iterable(combinations(max_atoms, r) for r in range(1, len(max_atoms)))
+0215 | 
+0216 |                 for cur_atoms in atom_subsets:
+0217 |                     if cur_atoms in self.atom_to_query_map and len(cur_atoms) == 1:
+0218 |                         for op, q in self.atom_to_query_map[cur_atoms].items():
+0219 |                             self.query_group[max_atoms]["queries"].append(q)
+0220 |                         added_queries.add(cur_atoms)
+0221 | 
+0222 |         # Also adding other queries that are not in the group [E], [F], [G]
+0223 |         for atoms, op_map in self.atom_to_query_map.items():
+0224 |             if atoms not in added_queries and len(atoms) == 1:   
+0225 |                 if atoms not in self.query_group:
+0226 |                     self.query_group[atoms] = {
+0227 |                         "queries": []
+0228 |                     }     
+0229 |                 for op, ex in op_map.items():
+0230 |                     self.query_group[atoms]["queries"].append(ex)
+0231 | 
+0232 |         # Next, generate constraints for each group
+0233 |         for max_atoms in self.query_group:
+0234 |             
+0235 |             cur_group = self.query_group[max_atoms]["queries"]
+0236 |             grp_size = len(cur_group)
+0237 |             subset_indices = []
+0238 |             exclusion_indices = []
+0239 |             
+0240 |             for i in range(len(cur_group) - 1):
+0241 |                 cur_query = cur_group[i]
+0242 |                 
+0243 |                 for j in range(i + 1, len(cur_group)):
+0244 |                     other_query = cur_group[j]
+0245 | 
+0246 |                     cur_query_atoms = cur_query['queries'].tolist()
+0247 |                     cur_query_ops = cur_query['operators'].tolist()
+0248 |                     other_query_atoms = other_query['queries'].tolist()
+0249 |                     other_query_ops = other_query['operators'].tolist()
+0250 | 
+0251 |                     # Check if i is the subset of j
+0252 |                     ij_subset = is_subset(
+0253 |                         superset_atoms=other_query_atoms,
+0254 |                         superset_ops=other_query_ops,
+0255 |                         subset_atoms=cur_query_atoms,
+0256 |                         subset_ops=cur_query_ops
+0257 |                     )
+0258 | 
+0259 |                     # Check if j is the subset of i
+0260 |                     ji_subset = is_subset(
+0261 |                         superset_atoms=cur_query_atoms,
+0262 |                         superset_ops=cur_query_ops,
+0263 |                         subset_atoms=other_query_atoms,
+0264 |                         subset_ops=other_query_ops
+0265 |                     )
+0266 | 
+0267 |                     if ij_subset:
+0268 |                         subset_indices.append((i, j))
+0269 |                     if ji_subset:
+0270 |                         subset_indices.append((j, i))
+0271 | 
+0272 |                     if loose_exclusion_loss == 1:
+0273 |                         # print("Using loose exclusion loss")
+0274 |                         ij_exclusion = is_loosely_exclusive(
+0275 |                         left_atoms=cur_query_atoms,
+0276 |                         left_ops=cur_query_ops,
+0277 |                         right_atoms=other_query_atoms,
+0278 |                         right_ops=other_query_ops
+0279 |                         )
+0280 |                     else:
+0281 |                         # print("Using strict exclusion loss")
+0282 |                         ij_exclusion = is_strictly_exclusive(
+0283 |                             left_atoms=cur_query_atoms,
+0284 |                             left_ops=cur_query_ops,
+0285 |                             right_atoms=other_query_atoms,
+0286 |                             right_ops=other_query_ops
+0287 |                         )
+0288 |                     
+0289 |                     if ij_exclusion:
+0290 |                         exclusion_indices.append((i, j))
+0291 |                         exclusion_indices.append((j, i))
+0292 | 
+0293 |             self.query_group[max_atoms]["subset_relation"] = subset_indices
+0294 |             self.query_group[max_atoms]["exclusion_relation"] = exclusion_indices
+0295 | 
+0296 |         self.query_group_keys = list(self.query_group.keys())
+0297 | 
+0298 |         # Compute the size of groups to determine the size of the single query groups
+0299 |         group_sizes_total = 0
+0300 |         group_count = 0
+0301 |         for max_atoms in self.query_group:
+0302 |             if len(max_atoms) > 1:
+0303 |                 group_sizes_total += len(self.query_group[max_atoms]["queries"])
+0304 |                 group_count += 1
+0305 | 
+0306 |         # Get all the single queries
+0307 |         random_groups_keys = []
+0308 |         random_groups = []
+0309 |         for max_atoms in self.query_group:
+0310 |             if len(max_atoms) == 1:
+0311 |                 random_groups_keys.append(max_atoms)
+0312 |                 self.query_group_keys.remove(max_atoms)
+0313 | 
+0314 |         random.shuffle(self.query_group_keys)
+0315 | 
+0316 |         # print("Number of complex queries groups: ", len(self.query_group_keys))
+0317 | 
+0318 |         # For self.alpha portion of the groups (exclude single queries), put them together and create random groups
+0319 |         for i in range(int(self.alpha * len(self.query_group_keys))):
+0320 |             max_atoms = self.query_group_keys[i]
+0321 |             random_groups_keys.append(max_atoms)
+0322 | 
+0323 |         # print("Newly added random groups: ", int(self.alpha * len(self.query_group_keys)))
+0324 | 
+0325 |         for max_atoms in random_groups_keys:
+0326 |             for query_idx, query in enumerate(self.query_group[max_atoms]["queries"]):
+0327 |                 random_groups.append(query)
+0328 |                 # Erase max_atoms from self.query_group
+0329 | 
+0330 |             del self.query_group[max_atoms]
+0331 | 
+0332 |             if max_atoms in self.query_group_keys:
+0333 |                 self.query_group_keys.remove(max_atoms)
+0334 |         
+0335 |         #Random shuffle the random groups
+0336 |         random.shuffle(random_groups)
+0337 | 
+0338 |         # From query in random_groups into random groups, also add the max_atoms of the first query into query_group as keys and self.query_group_keys
+0339 | 
+0340 |         average_query_group_size = group_sizes_total // group_count
+0341 | 
+0342 |         print("Average query group size: ", average_query_group_size)
+0343 |         for i in range(0, len(random_groups), average_query_group_size):
+0344 |             max_atoms = random_groups[i]['queries']
+0345 |             self.query_group[tuple(max_atoms)] = {
+0346 |                 "queries": random_groups[i:i + average_query_group_size],
+0347 |                 "subset_relation": [],
+0348 |                 "exclusion_relation": [],
+0349 |             }
+0350 |             self.query_group_keys.append(tuple(max_atoms))
+0351 | 
+0352 |         # Random shuffle the query_group_keys
+0353 |         random.shuffle(self.query_group_keys)
+0354 |         
+0355 |     def __len__(self):
+0356 |         return len(self.query_group_keys)
+0357 |     
+0358 |     def __getitem__(self, idx):
+0359 |         """
+0360 |         Sample a Group of queries instead of a single query
+0361 |         """
+0362 | 
+0363 |         max_atoms = self.query_group_keys[idx]
+0364 |         cur_group = self.query_group[max_atoms]
+0365 | 
+0366 |         queries = [q for q in cur_group["queries"]]
+0367 | 
+0368 |         pos_documents = []
+0369 |         documents = []
+0370 |         for q in cur_group["queries"]:
+0371 |             cand_docs = list(q["documents"])
+0372 | 
+0373 |             num_docs = min(self.num_pos, len(cand_docs))
+0374 |             pos_doc_indices = random.sample(cand_docs, num_docs)
+0375 |             # pos_doc_indices = cand_docs[:num_docs]
+0376 |             pos_docs = [self.id2doc[doc_idx] for doc_idx in pos_doc_indices]
+0377 |                 
+0378 |             pos_documents.append(pos_docs)
+0379 |             documents.append([self.id2doc[doc_idx] for doc_idx in cand_docs])
+0380 | 
+0381 |         subset_relation = cur_group["subset_relation"]
+0382 |         exclusion_relation = cur_group["exclusion_relation"]
+0383 |         
+0384 |         with open(f'{self.cache_dir}/group_queries_train_data_ComplexQueryMixDataset.jsonl', 'a') as fout:
+0385 |             for i in range(len(queries)):
+0386 |                 output_dict = {'nl_query': queries[i]['nl_query'], 'documents': pos_documents[i][0]['title']}
+0387 |                 json.dump(output_dict, fout)
+0388 |                 fout.write('\n')
+0389 |                 
+0390 |         return {
+0391 |             "queries": queries,  # List of lists of strings (queries)
+0392 |             "pos_documents": pos_documents,  # List of lists of positive documents for each query
+0393 |             "documents": documents,  # List of lists of documents for each query
+0394 |             "subset_relation": subset_relation,  # Subset relation matrix
+0395 |             "exclusion_relation": exclusion_relation  # Exclusion relation matrix
+0396 |         }
+0397 | 
+0398 | class ComplexQueryDataModule(LightningDataModule): 
+0399 |     """
+0400 |     The actual datamodule that lightning trainer uses for training and evaluation.
+0401 |     """
+0402 |     def __init__(self,
+0403 |                  train_queries_path: str,
+0404 |                  val_queries_path: str,
+0405 |                  test_queries_path: str,
+0406 |                  doc_path: str,
+0407 |                  model_name_or_path: str,
+0408 |                  cache_dir: str,
+0409 |                  batch_strategy: str = "random",
+0410 |                  max_seq_length: int = 512,
+0411 |                  train_batch_size: int = 32,
+0412 |                  eval_batch_size: int = 32,
+0413 |                  num_workers: int = 32,
+0414 |                  alpha: float = 0,
+0415 |                  seed: int = 42,
+0416 |                  sanity: int = None,
+0417 |                  query_key: str = "nl_query",
+0418 |                  doc_key: str = "text",
+0419 |                  num_pos: int = 1,
+0420 |                  loose_exclusion_loss: int = 0,
+0421 |                  **kwargs
+0422 |                  ):
+0423 |         super().__init__()
+0424 |         
+0425 |         # Load tokenizer
+0426 |         self.model_name_or_path = model_name_or_path
+0427 |         self.tokenizer = AutoTokenizer.from_pretrained(model_name_or_path)
+0428 | 
+0429 |         # Path to dataset
+0430 |         self.train_queries_path = train_queries_path
+0431 |         self.val_queries_path = val_queries_path
+0432 |         self.test_queries_path = test_queries_path
+0433 |         self.doc_path = doc_path
+0434 | 
+0435 |         # Set the keys for the queries and documents
+0436 |         self.query_key = query_key
+0437 |         self.doc_key = doc_key
+0438 |         
+0439 |         # Set sampling strategy for the dataloader
+0440 |         self.batch_strategy = batch_strategy
+0441 | 
+0442 |         # Set up cache directory for storing the tokenized datasets
+0443 |         self.cache_dir = cache_dir
+0444 | 
+0445 |         # If sanity is not None, only use a subset of the dataset
+0446 |         self.sanity = sanity
+0447 | 
+0448 |         # Number of positive docs per query
+0449 |         self.num_pos = num_pos
+0450 | 
+0451 |         # Alpha for the mix strategy
+0452 |         self.alpha = alpha
+0453 | 
+0454 |         self.loose_exclusion_loss = loose_exclusion_loss
+0455 | 
+0456 |         _base_model_name = get_hf_base_model_name(self.model_name_or_path)
+0457 |         
+0458 |         # Set up cache paths for the tokenized datasets
+0459 |         get_tok_cache_path = partial(
+0460 |             get_cache_path,
+0461 |             cache_dir=self.cache_dir,
+0462 |             base_model_name=_base_model_name,
+0463 |             cache_type=CacheType.TOKENIZATION
+0464 |         )
+0465 | 
+0466 |         self.train_cache_file = get_tok_cache_path(file_name=get_file_name(self.train_queries_path))
+0467 |         self.val_cache_file = get_tok_cache_path(file_name=get_file_name(self.val_queries_path))
+0468 |         self.test_cache_file = get_tok_cache_path(file_name=get_file_name(self.test_queries_path))
+0469 |         self.doc_cache_file = get_tok_cache_path(file_name=get_file_name(self.doc_path))
+0470 |         
+0471 |         # Hyperparams
+0472 |         self.max_seq_length = max_seq_length
+0473 |         self.train_batch_size = train_batch_size
+0474 |         self.eval_batch_size = eval_batch_size
+0475 |         self.num_workers = num_workers
+0476 |         self.seed = seed
+0477 | 
+0478 |     def _add_tokenization(
+0479 |         self, 
+0480 |         data: List[Dict], 
+0481 |         key_to_tokenize: str) -> HFDataset:
+0482 |         """
+0483 |         Tokenize the queries and documents
+0484 |         """
+0485 |         _df = DataFrame(data)
+0486 |         _ds = HFDataset.from_pandas(_df)
+0487 | 
+0488 |         _ds = add_tokenization_to_dataset(
+0489 |             dataset=_ds,
+0490 |             tokenizer=self.tokenizer,
+0491 |             key_to_tokenize=key_to_tokenize,
+0492 |             max_seq_length=self.max_seq_length,
+0493 |             num_workers=self.num_workers
+0494 |         )
+0495 |         
+0496 |         return _ds
+0497 | 
+0498 |     def prepare_data(self) -> None:
+0499 |         """
+0500 |         Pre-fetch and tokenize the complex queries and dbpedia text 
+0501 | 
+0502 |         The prepare_data() function is only called on 1 GPU in distributed settings.
+0503 |         """
+0504 |     
+0505 |         # Check if cached datasets exists, if so, skip the data preparation step
+0506 |         if os.path.exists(self.train_cache_file) \
+0507 |         and os.path.exists(self.val_cache_file) \
+0508 |         and os.path.exists(self.test_cache_file) \
+0509 |         and os.path.exists(self.doc_cache_file):
+0510 |             logger.info("Tokenized datasets already exist, skipping data preparation.")
+0511 |             return
+0512 | 
+0513 |         # Load documents
+0514 |         query_key = self.query_key
+0515 |         doc_key = self.doc_key
+0516 | 
+0517 |         logger.info("Reading documents from {}".format(self.doc_path))
+0518 |         doc = read_jsonl(self.doc_path)
+0519 | 
+0520 |         # Load the complex queries by train/val/test split
+0521 |         logger.info("Reading queries from {}".format(self.train_queries_path))
+0522 |         train_queries = read_jsonl(self.train_queries_path)
+0523 |         val_queries = read_jsonl(self.val_queries_path)
+0524 |         test_queries = read_jsonl(self.test_queries_path)
+0525 | 
+0526 |         # Tokenize the queries and documents
+0527 |         logger.info("Adding tokenization...")
+0528 |         train_queries_toks = self._add_tokenization(train_queries, query_key)
+0529 |         val_queries_toks = self._add_tokenization(val_queries, query_key)
+0530 |         test_queries_toks = self._add_tokenization(test_queries, query_key)
+0531 |         doc_toks = self._add_tokenization(doc, doc_key)
+0532 | 
+0533 |         # # Save the tokenized datasets
+0534 |         train_queries_toks.save_to_disk(self.train_cache_file, max_shard_size="1GB")
+0535 |         val_queries_toks.save_to_disk(self.val_cache_file, max_shard_size="1GB")
+0536 |         test_queries_toks.save_to_disk(self.test_cache_file, max_shard_size="1GB")
+0537 |         doc_toks.save_to_disk(self.doc_cache_file, max_shard_size="1GB")
+0538 | 
+0539 |     def setup(self, stage):
+0540 | 
+0541 |         """
+0542 |         Load the tokenized data during training.
+0543 |         
+0544 |         The setup() function is called on every GPU in distributed settings.
+0545 |         """
+0546 |         # Load the tokenized datasets
+0547 |         logger.info("Loading tokenized documents...")
+0548 |         self.doc = HFDataset.load_from_disk(self.doc_cache_file)
+0549 | 
+0550 |         id2doc = LazyDocumentLookup(self.doc)
+0551 | 
+0552 |         # Create the dataset objects
+0553 |         _ds_class = ComplexQueryRandomDataset if self.batch_strategy == "random" else ComplexQueryMixDataset
+0554 |         
+0555 |         if stage == "fit":
+0556 |             logger.info("Loading training queries...")
+0557 |             train_queries = HFDataset.load_from_disk(self.train_cache_file)
+0558 |             # Load the selected negatives before query grouping.
+0559 |             self.hard_negative_mode = os.environ.get("LOGICOL_HARD_NEGATIVE_MODE", "none")
+0560 |             if self.hard_negative_mode != "none":
+0561 |                 if self.hard_negative_mode not in ("semantic", "logic-aware"):
+0562 |                     raise ValueError(f"Unknown hard-negative mode: {self.hard_negative_mode}")
+0563 |                 if self.batch_strategy != "group":
+0564 |                     raise ValueError("Hard negatives require grouped training batches.")
+0565 | 
+0566 |                 with open(os.environ["LOGICOL_HARD_NEGATIVE_ROWS"], encoding="utf-8") as handle:
+0567 |                     selection = json.load(handle)
+0568 |                 if selection["mode"] != self.hard_negative_mode:
+0569 |                     raise ValueError("The selection file does not match the training mode.")
+0570 | 
+0571 |                 rows = selection["rows"]
+0572 |                 if len(rows) != len(train_queries):
+0573 |                     raise ValueError("The selection and training cache have different row counts.")
+0574 | 
+0575 |                 keys = ["nl_query", "queries", "operators"]
+0576 |                 if "query_id" in train_queries.column_names:
+0577 |                     keys.append("query_id")
+0578 |                 for i, (cached, selected) in enumerate(zip(train_queries.select_columns(keys), rows)):
+0579 |                     if any(cached[key] != selected[key] for key in keys):
+0580 |                         raise ValueError(f"Selection does not match training cache at row {i}.")
+0581 | 
+0582 |                 if "query_id" not in train_queries.column_names:
+0583 |                     train_queries = train_queries.add_column("query_id", [r["query_id"] for r in rows])
+0584 |                 train_queries = train_queries.add_column(
+0585 |                     "hard_negative_ids", [r["hard_negative_ids"] for r in rows]
+0586 |                 )
+0587 |             logger.info("Loading validation queries...")
+0588 |             val_queries = HFDataset.load_from_disk(self.val_cache_file)
+0589 |             
+0590 |             if self.sanity is not None:
+0591 |                 train_queries = train_queries.select(range(self.sanity))
+0592 |             
+0593 |             self.train_dataset = _ds_class(
+0594 |                 queries=train_queries,
+0595 |                 id2doc=id2doc,
+0596 |                 max_seq_length=self.max_seq_length,
+0597 |                 train_batch_size=self.train_batch_size,
+0598 |                 eval_batch_size=self.eval_batch_size,
+0599 |                 num_workers=self.num_workers,
+0600 |                 alpha=self.alpha,
+0601 |                 seed=self.seed,
+0602 |                 num_pos = self.num_pos,
+0603 |                 cache_dir=self.cache_dir,
+0604 |                 loose_exclusion_loss=self.loose_exclusion_loss
+0605 |             )
+0606 |             
+0607 |             self.validation_dataset = _ds_class(
+0608 |                 queries=val_queries,
+0609 |                 id2doc=id2doc,
+0610 |                 max_seq_length=self.max_seq_length,
+0611 |                 train_batch_size=self.train_batch_size,
+0612 |                 eval_batch_size=self.eval_batch_size,
+0613 |                 num_workers=self.num_workers,
+0614 |                 alpha=self.alpha,
+0615 |                 seed=self.seed,
+0616 |                 num_pos = self.num_pos,
+0617 |                 cache_dir=self.cache_dir,
+0618 |                 loose_exclusion_loss=self.loose_exclusion_loss
+0619 |             )
+0620 | 
+0621 |         else:
+0622 |             test_queries = HFDataset.load_from_disk(self.test_cache_file)
+0623 | 
+0624 |             self.test_dataset = _ds_class(
+0625 |                 queries=test_queries,
+0626 |                 documents=id2doc,
+0627 |                 max_seq_length=self.max_seq_length,
+0628 |                 train_batch_size=self.train_batch_size,
+0629 |                 eval_batch_size=self.eval_batch_size,
+0630 |                 num_workers=self.num_workers,
+0631 |                 alpha=self.alpha,
+0632 |                 seed=self.seed,
+0633 |                 cache_dir=self.cache_dir,
+0634 |                 loose_exclusion_loss=self.loose_exclusion_loss
+0635 |             )
+0636 | 
+0637 |     def convert_train_to_features(self, batch_examples):
+0638 |         batch = self.convert_to_features(batch_examples)
+0639 |         mode = getattr(self, "hard_negative_mode", "none")
+0640 |         if mode == "none":
+0641 |             return batch
+0642 |         if mode not in ("semantic", "logic-aware") or self.batch_strategy != "group":
+0643 |             raise ValueError(f"Unsupported training configuration: {mode}, {self.batch_strategy}")
+0644 | 
+0645 |         queries = [query for group in batch_examples for query in group["queries"]]
+0646 |         if len(queries) != len(batch.query_indices):
+0647 |             raise ValueError("Grouped queries do not match the collated query count.")
+0648 | 
+0649 |         hard_ids = []
+0650 |         hard_attention = []
+0651 |         owner_rows = []
+0652 |         for row, query in enumerate(queries):
+0653 |             if "hard_negative_ids" not in query:
+0654 |                 raise KeyError("The training query is missing hard_negative_ids.")
+0655 | 
+0656 |             gold_ids = set(query["documents"])
+0657 |             for doc_id in query["hard_negative_ids"]:
+0658 |                 if doc_id in gold_ids:
+0659 |                     continue
+0660 |                 doc = self.train_dataset.id2doc[doc_id]
+0661 |                 hard_ids.append(doc["input_ids"])
+0662 |                 hard_attention.append(doc["attention_mask"])
+0663 |                 owner_rows.append(row)
+0664 | 
+0665 |         length = batch.input_ids.size(1)
+0666 |         batch.hard_input_ids = batch.input_ids.new_tensor(hard_ids).reshape(-1, length)
+0667 |         batch.hard_attention_mask = batch.attention_mask.new_tensor(hard_attention).reshape(-1, length)
+0668 | 
+0669 |         owners = torch.tensor(owner_rows, dtype=torch.long)
+0670 |         batch.hard_keep = torch.arange(len(queries))[:, None] == owners[None, :]
+0671 |         return batch
+0672 | 
+0673 |     def train_dataloader(self):
+0674 |         return DataLoader(self.train_dataset,
+0675 |                           batch_size=self.train_batch_size,
+0676 |                           collate_fn=self.convert_train_to_features,
+0677 |                           shuffle=True,
+0678 |                           num_workers=self.num_workers)
+0679 | 
+0680 |     def val_dataloader(self):
+0681 |         return DataLoader(self.validation_dataset,
+0682 |                           batch_size=self.eval_batch_size,
+0683 |                           collate_fn=self.convert_to_features,
+0684 |                           shuffle=False,
+0685 |                           num_workers=self.num_workers)
+0686 | 
+0687 |     def test_dataloader(self):
+0688 |         return DataLoader(self.test_dataset,
+0689 |                           batch_size=self.eval_batch_size,
+0690 |                           collate_fn=self.convert_to_features,
+0691 |                           shuffle=False,
+0692 |                           num_workers=self.num_workers)
+0693 | 
+0694 |     def convert_to_features(self, batch_examples):
+0695 |         """
+0696 | 
+0697 |         :param batch_examples:
+0698 |         :return:
+0699 |         """
+0700 | 
+0701 |         if self.batch_strategy == 'group':
+0702 |             return random_sample_to_features_group(batch_examples)
+0703 |         else:
+0704 |             return random_sample_to_features_random(batch_examples) 
+0705 | 
+0706 | 
+0707 | if __name__ == "__main__":
+0708 |     mod = ComplexQueryDataModule(
+0709 |         train_queries_path="/shared/yanzhen4/Set-based-Retrieval/data/quest/train_filtered_augment_full/quest_train_filtered_augment_full.jsonl",
+0710 |         val_queries_path="data/quest/quest_val.jsonl",
+0711 |         test_queries_path="data/quest/quest_test.jsonl",
+0712 |         doc_path="/shared/yanzhen4/Set-based-Retrieval/data/quest/train_filtered_augment_full/quest_text_w_id_filtered_augmented_full.jsonl",
+0713 |         model_name_or_path="sentence-transformers/gtr-t5-base",
+0714 |         cache_dir="output/cache/",
+0715 |         batch_strategy="group",
+0716 |         max_seq_length=512,
+0717 |         train_batch_size=32,
+0718 |         eval_batch_size=32,
+0719 |         num_workers=32,
+0720 |         seed=42
+0721 |     )
+0722 | 
+0723 |     mod.prepare_data()
+0724 |     mod.setup("fit")
+
+
+===========================================================================
+DATA_UTILS
+/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/code/utils/data_utils.py
+===========================================================================
+0001 | import json
+0002 | import os
+0003 | from config import paths
+0004 | from datasets import Dataset as HFDataset
+0005 | from typing import Dict, List, Iterable, Callable, Tuple, Dict, Optional
+0006 | import pandas as pd
+0007 | import torch
+0008 | import numpy as np
+0009 | 
+0010 | import multiprocessing
+0011 | from utils.file_utils import read_jsonl, read_all_jsonl, save_jsonl
+0012 | from utils.tensor_utils import make_square_matrix_symmetric, sparse_indices_to_dense_matrix, make_strict_neg_mask, make_neg_mask
+0013 | 
+0014 | def get_entities_from_query(query: str, query_to_ent_map: Dict[str, List[str]]):
+0015 |     """Extract entities from the query."""
+0016 |     query = query.lower()
+0017 |     if query in query_to_ent_map:
+0018 |         return query_to_ent_map[query]
+0019 |     else:
+0020 |         raise ValueError(f"Query {query} not found in the query to entity map.")
+0021 |         
+0022 | class LogicalQuery(object):
+0023 |     def __init__(self,
+0024 |                  sub_queries: List[str],
+0025 |                  operators: List[str] = [],
+0026 |                  nl_query: Optional[str] = None):
+0027 |         
+0028 |         if operators is not None:
+0029 |             assert len(sub_queries) == len(operators) + 1, "Number of sub-queries should be one more than the number of operators"
+0030 |     
+0031 |         self.sub_queries = sub_queries
+0032 |         self.operators = operators
+0033 | 
+0034 |         self.nl_query = nl_query
+0035 | 
+0036 |     def get_ground_truth(self, query_to_ent_map: Dict[str, List[str]]):
+0037 |         """Get the ground truth entities for the logical query.
+0038 |         Note that this assumes that the first query is always a positive query, not negation.
+0039 |         """
+0040 |         ground_truth = set()
+0041 |         for i in range(len(self.sub_queries)):
+0042 |             q = self.sub_queries[i]
+0043 |             cur_set = set(get_entities_from_query(q, query_to_ent_map))
+0044 | 
+0045 |             if i == 0:
+0046 |                 ground_truth = cur_set
+0047 |             else:
+0048 |                 cur_op = self.operators[i - 1]
+0049 |                 if cur_op == 'AND':
+0050 |                     ground_truth = ground_truth.intersection(cur_set)
+0051 |                 elif cur_op == 'OR':
+0052 |                     ground_truth = ground_truth.union(cur_set)
+0053 |                 elif cur_op == 'NOT':
+0054 |                     ground_truth = ground_truth.difference(cur_set)
+0055 |                 else:
+0056 |                     raise ValueError(f"Unknown operator {self.template.ops[i - 1]}")
+0057 | 
+0058 |         return list(ground_truth)     
+0059 |         
+0060 | class BatchQueryDocInput:
+0061 |     """
+0062 |     Contains input to the model + labels for loss computation, including query/document indices
+0063 |     and relations.
+0064 |     """
+0065 |     def __init__(self,
+0066 |                  input_ids,
+0067 |                  attention_mask,
+0068 |                  pos_mask=None,
+0069 |                  unallowed_neg_mask=None,
+0070 |                  query_indices=None,
+0071 |                  document_indices=None,
+0072 |                  subset_relation=None,
+0073 |                  exclusion_relation=None,
+0074 |                  **kwargs):
+0075 |         self.input_ids = input_ids
+0076 |         self.attention_mask = attention_mask
+0077 |         self.pos_mask = pos_mask
+0078 | 
+0079 |         self.query_indices = query_indices if query_indices is not None else torch.tensor([])
+0080 |         self.document_indices = document_indices if document_indices is not None else torch.tensor([])
+0081 | 
+0082 |         self.subset_relation = subset_relation if subset_relation is not None else torch.tensor([])
+0083 |         self.exclusion_relation = exclusion_relation if exclusion_relation is not None else torch.tensor([])
+0084 | 
+0085 |         self.unallowed_neg_mask = unallowed_neg_mask if unallowed_neg_mask is not None else torch.tensor([])
+0086 | 
+0087 |         self.metadata = kwargs
+0088 | 
+0089 |     def to(self, device):
+0090 |         """
+0091 |         Transfer all tensors to the specified device.
+0092 |         """
+0093 |         self.input_ids = self.input_ids.to(device)
+0094 |         self.attention_mask = self.attention_mask.to(device)
+0095 | 
+0096 |         self.pos_mask = self.pos_mask.to(device)
+0097 |         self.unallowed_neg_mask = self.unallowed_neg_mask.to(device)
+0098 | 
+0099 |         self.query_indices = self.query_indices.to(device)
+0100 |         self.document_indices = self.document_indices.to(device)
+0101 | 
+0102 |         self.subset_relation = self.subset_relation.to(device)
+0103 |         self.exclusion_relation = self.exclusion_relation.to(device)
+0104 | 
+0105 |         return self
+0106 | 
+0107 | #TODO: Compute negative mask here
+0108 | def random_sample_to_features_random(
+0109 |     batch_examples: List[dict],
+0110 |     square_matrix_symmetric: bool=False) -> BatchQueryDocInput:
+0111 |     """
+0112 |     Collate a batch of examples into input for the model.
+0113 |     """
+0114 |     all_input_ids = []
+0115 |     all_attention_mask = []
+0116 |     all_pos_indices = []  # List of (row, col) indices for positive pairs
+0117 |     queries_nl_queries = []
+0118 |     queries_documents = []
+0119 |     queries_length = []
+0120 | 
+0121 |     for example in batch_examples:
+0122 |         query_pos_in_batch = len(all_input_ids)
+0123 |         query = example['query']
+0124 |         documents = example['documents']
+0125 |             
+0126 |         # Add query
+0127 |         all_input_ids.append(query["input_ids"])
+0128 |         all_attention_mask.append(query["attention_mask"])
+0129 |         queries_nl_queries.append(query['nl_query'])
+0130 |         queries_length.append(len(query['queries']))
+0131 |         
+0132 |         assert len(documents) == 1 # Since using multiple documents will harm performance, we only consider one document per query
+0133 | 
+0134 |         # Add each document
+0135 |         for doc in documents:
+0136 |             doc_idx = len(all_input_ids)
+0137 |             all_input_ids.append(doc["input_ids"])
+0138 |             all_attention_mask.append(doc["attention_mask"])
+0139 |             queries_documents.append(doc['title'])
+0140 |             
+0141 |             # Add the query as positive example
+0142 |             all_pos_indices.append((query_pos_in_batch, doc_idx))
+0143 | 
+0144 |     # Make positive and negative masks for the batch
+0145 |     pos_mask = sparse_indices_to_dense_matrix(
+0146 |         indices=all_pos_indices, 
+0147 |         shape=(len(all_input_ids), len(all_input_ids))
+0148 |     )
+0149 | 
+0150 |     if square_matrix_symmetric:
+0151 |         pos_mask = make_square_matrix_symmetric(pos_mask)
+0152 | 
+0153 |     neg_mask = make_neg_mask(pos_mask)
+0154 |     
+0155 |     all_input_ids = torch.tensor(all_input_ids, dtype=torch.long)
+0156 |     all_attention_mask = torch.tensor(all_attention_mask, dtype=torch.long)
+0157 | 
+0158 |     return BatchQueryDocInput(
+0159 |         input_ids=all_input_ids, 
+0160 |         attention_mask=all_attention_mask, 
+0161 |         pos_mask=pos_mask
+0162 |     )
+0163 | 
+0164 | def is_not_single_queries_group(queries: List[dict])-> bool:
+0165 |     """
+0166 |     Check if the all the queries in the group are related, not randomly batched single queries
+0167 |     """
+0168 |     for query in queries:
+0169 |         if len(query['queries']) > 1:
+0170 |             return True
+0171 |     return False
+0172 | 
+0173 | def random_sample_to_features_group(
+0174 |     batch_examples: List[dict], 
+0175 |     max_text: int = 8, 
+0176 |     num_pos_docs: int = 1, 
+0177 |     flip_false_negative_full: bool = False,
+0178 |     square_matrix_symmetric: bool = False) -> BatchQueryDocInput:
+0179 | 
+0180 |     """
+0181 |     Collate a batch of examples into input for the model, accommodating query groups and
+0182 |     storing subset and exclusion relations.
+0183 |     max_test: maximum number of text to consider in the batch, to avoid memory issues
+0184 |     """
+0185 | 
+0186 |     all_input_ids = []
+0187 |     all_attention_mask = [] 
+0188 | 
+0189 |     query_indices = [] 
+0190 |     document_indices = []
+0191 | 
+0192 |     subset_relations = []
+0193 |     exclusion_relations = []
+0194 | 
+0195 |     all_pos_indices = []    
+0196 |     all_non_negative_indices = []
+0197 |     subset_indices_list = []
+0198 |     exclusion_indices_list = []
+0199 | 
+0200 |     num_queries_curr = 0
+0201 |    
+0202 |     queries_nl_queries = []
+0203 |     queries_documents_title = []
+0204 |     queries_documents_idx = []
+0205 |     queries_length = []
+0206 |     
+0207 |     query_idx2documents = {} # Mapping from query index to document global index
+0208 |     query_idx2pos_document = {} # Mapping from query index to positive document global index
+0209 |     query_idx2name = {} # Mapping from query index to nl_query name
+0210 | 
+0211 |     for example in batch_examples:
+0212 |         
+0213 |         queries = example["queries"] 
+0214 |         
+0215 |         pos_documents = example["pos_documents"] # A list of positive documents
+0216 |         documents = example["documents"] # A list of list of documents 
+0217 |         subset_relation = example['subset_relation']
+0218 |         exclusion_relation = example['exclusion_relation']
+0219 |         
+0220 |         queries_idx_group = [] # List of group queries' indices in batch in the group
+0221 |         documents_idx_group = [] # List of group documents' indices in batch in the groups
+0222 | 
+0223 |         for i, query in enumerate(queries):
+0224 | 
+0225 |             query_pos_in_batch = len(all_input_ids)
+0226 |             query_indices.append(query_pos_in_batch)
+0227 |             queries_idx_group.append(query_pos_in_batch)
+0228 | 
+0229 |             all_input_ids.append(query["input_ids"])
+0230 |             all_attention_mask.append(query["attention_mask"])
+0231 |     
+0232 |             queries_nl_queries.append(query['nl_query'])
+0233 |             queries_length.append(len(query['queries']))
+0234 | 
+0235 |             query_pos_docs = pos_documents[i]
+0236 | 
+0237 |             query_docs = documents[i]
+0238 |             query_idx2documents[query_pos_in_batch] = [doc['idx'] for doc in query_docs]
+0239 | 
+0240 |             assert len(query_pos_docs) == num_pos_docs # Since using multiple documents will harm performance, we only consider one document per query
+0241 |             query_idx2pos_document[query_pos_in_batch] = query_pos_docs[0]['idx']
+0242 |             query_idx2name[query_pos_in_batch] = query['nl_query']
+0243 | 
+0244 |             for doc in query_pos_docs:
+0245 |                 doc_idx = len(all_input_ids)
+0246 |                 document_indices.append(doc_idx) 
+0247 |                 documents_idx_group.append(doc_idx)
+0248 | 
+0249 |                 all_input_ids.append(doc["input_ids"])
+0250 |                 all_attention_mask.append(doc["attention_mask"])
+0251 |     
+0252 |                 queries_documents_title.append(doc['title'])
+0253 | 
+0254 |                 all_pos_indices.append((query_pos_in_batch, doc_idx))
+0255 |             
+0256 |         if is_not_single_queries_group(queries):
+0257 |             for query_idx in queries_idx_group:
+0258 |                 for doc_idx in documents_idx_group:
+0259 |                     all_non_negative_indices.append((query_idx, doc_idx))
+0260 | 
+0261 |         subset_indices = [(i + num_queries_curr, j + num_queries_curr) for i, j in subset_relation]
+0262 |         exclusion_indices = [(i + num_queries_curr, j + num_queries_curr) for i, j in exclusion_relation]
+0263 | 
+0264 |         subset_indices_list.extend(subset_indices)
+0265 |         exclusion_indices_list.extend(exclusion_indices)
+0266 | 
+0267 |         num_queries_curr += len(queries)
+0268 |         
+0269 |     if num_pos_docs == 1 and flip_false_negative_full:
+0270 |         for idx1, (query_idx, doc_idx) in enumerate(zip(query_indices, document_indices)):
+0271 |             pos_doc = query_idx2pos_document[query_idx]
+0272 |             for query_idx2 in query_idx2documents:
+0273 |                 if pos_doc in query_idx2documents[query_idx2] and (query_idx2, doc_idx) not in all_pos_indices:
+0274 |                     all_pos_indices.append((query_idx2, doc_idx))
+0275 | 
+0276 |     subset_relations = subset_indices_list
+0277 |     exclusion_relations = exclusion_indices_list
+0278 | 
+0279 |     # If a query1 is a subset of another query2 , then the positive document of the query1 should also be a positive document of query2. This is a quick way to flip false negatives. 
+0280 |     for (idx1, idx2) in subset_indices_list:
+0281 |         if (query_indices[idx2], document_indices[idx1]) not in all_pos_indices:
+0282 |             all_pos_indices.append((query_indices[idx2], document_indices[idx1]))
+0283 | 
+0284 |     pos_mask = sparse_indices_to_dense_matrix(
+0285 |         indices=all_pos_indices, 
+0286 |         shape=(len(all_input_ids), len(all_input_ids))
+0287 |     )
+0288 | 
+0289 |     if square_matrix_symmetric:
+0290 |         pos_mask = make_square_matrix_symmetric(pos_mask)
+0291 | 
+0292 |     unallowed_neg_mask = sparse_indices_to_dense_matrix(
+0293 |         indices=all_non_negative_indices,
+0294 |         shape=(len(all_input_ids), len(all_input_ids)),
+0295 |         reverse=True
+0296 |         # indices appeared in the list will be set to 0, otherwise 1
+0297 |     )   
+0298 | 
+0299 |     assert len(all_input_ids) == len(query_indices) + len(document_indices)
+0300 |     assert len(all_input_ids) == len(query_indices) * 2
+0301 |     
+0302 |     subset_relation_mask = sparse_indices_to_dense_matrix(
+0303 |         indices=subset_indices_list,
+0304 |         shape=(len(query_indices), len(query_indices))
+0305 |     )
+0306 | 
+0307 |     exclusion_relation_mask = sparse_indices_to_dense_matrix(
+0308 |         indices=exclusion_indices_list,
+0309 |         shape=(len(query_indices), len(query_indices))
+0310 |     )
+0311 | 
+0312 |     assert len(unallowed_neg_mask) == len(pos_mask)
+0313 | 
+0314 |     all_input_ids = torch.tensor(np.array(all_input_ids), dtype=torch.long)
+0315 |     all_attention_mask = torch.tensor(np.array(all_attention_mask), dtype=torch.long)
+0316 | 
+0317 |     query_indices = torch.tensor(query_indices, dtype=torch.long)
+0318 |     document_indices = torch.tensor(document_indices, dtype=torch.long)
+0319 |    
+0320 |     return BatchQueryDocInput(
+0321 |         input_ids=all_input_ids, 
+0322 |         attention_mask=all_attention_mask, 
+0323 |         pos_mask=pos_mask,
+0324 |         unallowed_neg_mask=unallowed_neg_mask,
+0325 |         query_indices=query_indices,
+0326 |         document_indices=document_indices,
+0327 |         subset_relation=subset_relation_mask, 
+0328 |         exclusion_relation=exclusion_relation_mask,
+0329 |     )
+0330 | 
+0331 | #####################
+0332 | ### Dataset utils ###
+0333 | #####################
+0334 | 
+0335 | def load_jsonl_as_hf_dataset(file: str) -> torch.utils.data.Dataset:
+0336 |     """
+0337 |     Load a jsonl file as a huggingface dataset.
+0338 |     """
+0339 |     data = read_jsonl(file)
+0340 |     doc_df = pd.DataFrame(data)
+0341 |     doc_ds = HFDataset.from_pandas(doc_df)
+0342 |     return doc_ds
+0343 | 
+0344 | def load_jsonl_as_hf_dataset_combine(file: str) -> torch.utils.data.Dataset:
+0345 |     """
+0346 |     Load a the query file subqueries as huggingface dataset. 
+0347 |     Each row has one subqueries and corresponding operators, nl_query, and documents
+0348 |     """
+0349 |     data = read_jsonl(file)
+0350 |     subqueries_data = []
+0351 |     all_queries_reorg = []
+0352 | 
+0353 |     operators = []
+0354 |     documents = []
+0355 |     unique_subqueries = set()
+0356 | 
+0357 |     idx = 0
+0358 |     for query_data in data:
+0359 |         queries = query_data['queries']
+0360 |         nl_query = query_data['nl_query']
+0361 |         query_operators = query_data['operators']
+0362 |         query_documents = query_data['documents']
+0363 | 
+0364 |         for query in queries:
+0365 |             
+0366 |             if query not in unique_subqueries:
+0367 |                 subqueries_data.append({'subquery': query})
+0368 |                 unique_subqueries.add(query)
+0369 | 
+0370 |         idx += 1
+0371 | 
+0372 |         all_queries_reorg.append({'queries': queries, 'operators': query_operators, 'nl_query': nl_query, 'documents': query_documents})
+0373 |         
+0374 |     query_df = pd.DataFrame(subqueries_data)
+0375 |     query_ds = HFDataset.from_pandas(query_df)
+0376 | 
+0377 |     return query_ds, all_queries_reorg
+0378 | 
+0379 | def add_tokenization_to_dataset(
+0380 |     dataset: HFDataset,
+0381 |     tokenizer: Callable,
+0382 |     key_to_tokenize: str,
+0383 |     max_seq_length: int,
+0384 |     num_workers: int = 32) -> HFDataset:
+0385 | 
+0386 |     
+0387 |     dataset = dataset.map(
+0388 |         lambda x: tokenizer(
+0389 |             x[key_to_tokenize], 
+0390 |             return_tensors="pt",
+0391 |             max_length=max_seq_length,
+0392 |             padding='max_length',
+0393 |             truncation=True), 
+0394 |         batched=True,
+0395 |         num_proc=num_workers
+0396 |     )
+0397 | 
+0398 |     return dataset
+0399 | 
+0400 | 
+0401 | #####################
+0402 | ### DBPEDIA utils ###
+0403 | #####################
+0404 | 
+0405 | def load_dbpedia_title2id(file: str = paths.DBPEDIA_TITLE2IDX) -> Dict[int, str]:
+0406 |     
+0407 |     title2id = {}
+0408 |     
+0409 |     _maps = read_jsonl(file)
+0410 | 
+0411 |     for m in _maps:
+0412 |         title2id[m['title']] = m['idx']
+0413 | 
+0414 |     return title2id
+0415 | 
+0416 | def construct_dbpedia_id2text(
+0417 |     title2id: str = paths.DBPEDIA_TITLE2IDX,
+0418 |     title2text: str = paths.DBPEDIA_TITLE2TEXT,
+0419 |     output_file: str = paths.DBPEDIA_TEXT) -> Dict[str, str]:
+0420 |     """
+0421 |     One time script to construct a dbpedia text jsonl file with id, title, text, and topic label all in one place. 
+0422 |     """
+0423 |     
+0424 |     title2id = load_dbpedia_title2id(file = title2id)
+0425 | 
+0426 |     title2text = read_jsonl(title2text)
+0427 |     
+0428 |     with open(output_file, 'w') as fout:
+0429 |         for ex in title2text:
+0430 |             ex['idx'] = title2id[ex['title']]
+0431 |             fout.write(json.dumps(ex))
+0432 |             fout.write("\n")
+0433 | 
+0434 | def merge_dbpedia_splits(    
+0435 |     split_info: dict = paths.DBPEDIA_QUERY_SPLIT,
+0436 |     query_dir: str = paths.DBPEDIA_QUERY_DIR,
+0437 |     query_file_pattern: str = paths.DBPEDIA_QUERY_FILE_PATTERN,
+0438 |     output_dir: str = paths.DBPEDIA_DIR) -> None:
+0439 |     """
+0440 |     One time script to merge all the dbpedia splits into one file. 
+0441 |     """
+0442 |     for split in split_info:
+0443 |         
+0444 |         output_path = os.path.join(output_dir, f"dbpedia_{split}.jsonl")
+0445 |         all_jsonl_path = [
+0446 |             os.path.join(query_dir, query_file_pattern.format(s))
+0447 |             for s in split_info[split]]
+0448 |             
+0449 |         _data = read_all_jsonl(all_jsonl_path)
+0450 |         save_jsonl(_data, output_path)
+0451 |         
+0452 | 
+0453 | def load_dbpedia(file: str = paths.DBPEDIA_TEXT) -> Dict[str, str]:
+0454 |     return read_jsonl(file)
+0455 | 
+0456 | def load_dbpedia_id2text(file: str = paths.DBPEDIA_TEXT) -> Dict[str, str]:
+0457 |     dbpedia = load_dbpedia(file)
+0458 | 
+0459 |     id2text = {}
+0460 |     for ex in dbpedia:
+0461 |         id2text[ex['idx']] = ex['text']
+0462 | 
+0463 |     return id2text
+0464 | 
+0465 | def pmap(func: Callable,
+0466 |          items: Iterable,
+0467 |          num_threads: int):
+0468 |     """
+0469 |     Applies a function on each element in a list in parallel
+0470 |     :param items:
+0471 |     :param func:
+0472 |     :param num_threads:
+0473 |     :return:
+0474 |     """
+0475 |     with multiprocessing.Pool(num_threads) as p:
+0476 |         res = p.map(func, items)
+0477 | 
+0478 |     return res
+0479 | 
+0480 | # if __name__ == "__main__":
+0481 |     # construct_dbpedia_id2text()
+0482 |     # merge_dbpedia_splits()
+
+
+===========================================================================
+ENCODER
+/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/code/model/encoder.py
+===========================================================================
+0001 | from functools import partial
+0002 | 
+0003 | import numpy as np
+0004 | import torch
+0005 | import os
+0006 | import json
+0007 | 
+0008 | from transformers import AutoModel, T5EncoderModel, AutoConfig, get_linear_schedule_with_warmup, get_constant_schedule_with_warmup
+0009 | import pytorch_lightning as pl
+0010 | 
+0011 | from model.layers import Pooling
+0012 | from model.losses import LOSS_CLASSES
+0013 | 
+0014 | from utils.tensor_utils import gather_with_var_len, reduce_embeddings, reduce_pos_neg_masks, make_neg_mask, make_strict_neg_mask, apply_label_offset
+0015 | 
+0016 | class LitEncoder(pl.LightningModule):
+0017 |     def __init__(self, params):
+0018 |         super().__init__()
+0019 |         self.save_hyperparameters()  # This will save all arguments / params passed to __init__()
+0020 | 
+0021 |         self.params = params
+0022 | 
+0023 |         # Backbone encoder (from huggingface)
+0024 |         if "t5" in params.model_name:
+0025 |             self.encoder = T5EncoderModel.from_pretrained(params.model_name)
+0026 |         else:
+0027 |             self.encoder = AutoModel.from_pretrained(params.model_name, trust_remote_code=True)
+0028 | 
+0029 |         self.encoder_config = AutoConfig.from_pretrained(params.model_name, trust_remote_code=True)
+0030 |         self.encoder_hidden_dim = self.encoder_config.hidden_size
+0031 |         
+0032 |         # Pooling
+0033 |         self.pooler = Pooling()
+0034 | 
+0035 |         # Keep track of validation examples
+0036 |         self.validation_step_contrastive_loss_outputs = []
+0037 |         self.validation_step_subset_loss_outputs = []
+0038 |         self.validation_step_exclusion_loss_outputs = []
+0039 | 
+0040 |         if hasattr(params, "train") and params.train:
+0041 |             if params.weights_name:
+0042 |                 self.load_checkpoint(params.weights_name)
+0043 | 
+0044 |             self.batch_strategy = params.batch_strategy
+0045 |             self.loss_type = params.loss_type
+0046 |             self.subset_loss_weight = params.subset_loss_weight
+0047 |             self.subset_loss_scale = params.subset_loss_scale
+0048 |             self.subset_loss_margin = params.subset_loss_margin
+0049 |             self.exclusion_loss_weight = params.exclusion_loss_weight
+0050 |             self.exclusion_loss_scale = params.exclusion_loss_scale
+0051 |             self.exclusion_loss_margin = params.exclusion_loss_margin
+0052 |             self.normalization = params.normalization
+0053 |             self.contrastive_loss_weight = params.contrastive_loss_weight #Defualt is 1.0
+0054 |             self.loss_fn = LOSS_CLASSES[self.loss_type]
+0055 |             self.subset_loss_fn = LOSS_CLASSES["subset_asymmetric"]
+0056 |             self.exclusion_loss_fn = LOSS_CLASSES["exclusion"]
+0057 | 
+0058 |         # Number of GPUs
+0059 |         self.num_gpus = params.gpus
+0060 | 
+0061 |         # self.make_strict_neg_mask = params.make_strict_neg_mask
+0062 |         self.make_strict_neg_mask = 1
+0063 | 
+0064 |         # self.in_group_negative = params.in_group_negative
+0065 |         self.in_group_negative = 1
+0066 | 
+0067 |     def forward(self,
+0068 |                 input_ids,
+0069 |                 attention_mask):
+0070 |         """
+0071 | 
+0072 |         :param encoder_inputs: inputs for encoder
+0073 |         :param num_prop_per_sentence:
+0074 |         :param all_prop_mask:
+0075 |         :param prop_labels:
+0076 |         :return:
+0077 |         """
+0078 | 
+0079 |         outputs = self.encoder(
+0080 |             input_ids=input_ids,
+0081 |             attention_mask=attention_mask
+0082 |         )
+0083 | 
+0084 |         output_pooled = self.pooler(outputs.last_hidden_state, attention_mask)
+0085 | 
+0086 |         return output_pooled
+0087 | 
+0088 |     def configure_optimizers(self):
+0089 | 
+0090 |         # TODO(sihaoc): maybe add learning rate scaling
+0091 |         optimizer = torch.optim.AdamW(self.parameters(), lr=self.params.learning_rate)
+0092 | 
+0093 |         if self.params.lr_scheduler == "constant":
+0094 |             scheduler = get_constant_schedule_with_warmup(
+0095 |                 optimizer,
+0096 |                 num_warmup_steps=self.params.warmup_steps,
+0097 |             )
+0098 |         elif self.params.lr_scheduler == "linear":
+0099 |             scheduler = get_linear_schedule_with_warmup(
+0100 |                 optimizer,
+0101 |                 num_warmup_steps=self.params.warmup_steps,
+0102 |                 num_training_steps=self.trainer.estimated_stepping_batches,
+0103 |             )
+0104 |         else:
+0105 |             raise ValueError(f"Invalid scheduler type: {self.params.scheduler_type}")
+0106 | 
+0107 |         return {
+0108 |             "optimizer": optimizer,
+0109 |             "lr_scheduler": {
+0110 |                 "scheduler": scheduler,
+0111 |                 "interval": "step",
+0112 |                 "frequency": 1
+0113 |             }
+0114 |         }
+0115 | 
+0116 |     #####
+0117 |     # Defines how each forward step
+0118 |     #####
+0119 |     def _step(self, batch):
+0120 | 
+0121 |         encoded = self.forward(
+0122 |             input_ids=batch.input_ids,
+0123 |             attention_mask=batch.attention_mask
+0124 |         )
+0125 | 
+0126 |         return {
+0127 |             "encoded": encoded,
+0128 |             "pos_mask": batch.pos_mask,
+0129 |         }
+0130 | 
+0131 |         #Need to record 
+0132 |     
+0133 |     def _step_group(self, batch):
+0134 |         
+0135 |         encoded = self.forward(
+0136 |             input_ids=batch.input_ids,
+0137 |             attention_mask=batch.attention_mask
+0138 |         )
+0139 | 
+0140 |         return {
+0141 |             "encoded": encoded,
+0142 |             "pos_mask": batch.pos_mask,
+0143 |             'unallowed_neg_mask': batch.unallowed_neg_mask,
+0144 |             "query_indices": batch.query_indices,
+0145 |             "document_indices": batch.document_indices,
+0146 |             "subset_relation": batch.subset_relation,
+0147 |             "exclusion_relation": batch.exclusion_relation
+0148 |         }
+0149 | 
+0150 |     def training_step(self, train_batch, batch_idx):
+0151 |         
+0152 |         if self.batch_strategy == 'group':
+0153 |             shard_output = self._step_group(train_batch)
+0154 |         else:
+0155 |             shard_output = self._step(train_batch)
+0156 | 
+0157 |         # With DDP, each GPU gets its own mini-batch.
+0158 |         # Since the labels are created by enumerating instances within batch, i.e. labels ranges from 0 to batch_size
+0159 |         # within each batch, when merging the batches, we need to differentiate between the labels of each batch
+0160 |         # This is handled by gather_with_var_len
+0161 | 
+0162 |         if self.num_gpus > 1:
+0163 |             gather_fn = partial(self.all_gather, sync_grads=True)
+0164 |             all_output = {
+0165 |                 key: gather_with_var_len(
+0166 |                     val,
+0167 |                     base_gather_fn=gather_fn,
+0168 |                     reduce_fn=(
+0169 |                     reduce_pos_neg_masks if key in ['pos_mask', 'unallowed_neg_mask', 'subset_relation', 'exclusion_relation']
+0170 |                     else apply_label_offset if key in ['query_indices', 'document_indices']
+0171 |                     else reduce_embeddings))
+0172 |                 for key, val in shard_output.items()
+0173 |             }
+0174 |         else:
+0175 |             all_output = shard_output
+0176 | 
+0177 |         if self.make_strict_neg_mask == 1 and self.batch_strategy == 'group':
+0178 |             neg_mask = make_strict_neg_mask(all_output["pos_mask"], all_output["query_indices"])
+0179 |         else:
+0180 |             neg_mask = make_neg_mask(all_output["pos_mask"])
+0181 | 
+0182 |         # For every indices where allowed_neg_mask is 0, turn the corresponding indices in neg_mask to be 0
+0183 |         if self.in_group_negative == 0 and self.batch_strategy == 'group':
+0184 |             allowed_neg_mask = 1 - all_output['unallowed_neg_mask']
+0185 |             assert neg_mask.shape == all_output['unallowed_neg_mask'].shape
+0186 | 
+0187 |             prev_neg_mask = neg_mask
+0188 | 
+0189 |             neg_mask = neg_mask * allowed_neg_mask
+0190 | 
+0191 |         hard_ids = getattr(train_batch, "hard_input_ids", None)
+0192 |         if hard_ids is None or hard_ids.size(0) == 0:
+0193 |             contrastive_loss = self.loss_fn(
+0194 |                 all_output["encoded"], all_output["pos_mask"], neg_mask
+0195 |             )
+0196 |         else:
+0197 |             if self.batch_strategy != "group" or self.loss_type != "supcon" or self.num_gpus > 1:
+0198 |                 raise ValueError("Hard negatives require grouped SuperCon on a single device.")
+0199 | 
+0200 |             hard_encoded = self.forward(
+0201 |                 input_ids=hard_ids.to(self.device),
+0202 |                 attention_mask=train_batch.hard_attention_mask.to(self.device),
+0203 |             )
+0204 |             contrastive_loss = self.loss_fn(
+0205 |                 all_output["encoded"], all_output["pos_mask"], neg_mask,
+0206 |                 hard_embeds=hard_encoded,
+0207 |                 query_indices=all_output["query_indices"],
+0208 |                 hard_keep=train_batch.hard_keep,
+0209 |             )
+0210 | 
+0211 |         subset_loss = torch.tensor(0.0, device=self.device)
+0212 |         exclusion_loss = torch.tensor(0.0, device=self.device)
+0213 | 
+0214 |         if self.batch_strategy == 'group':
+0215 | 
+0216 |             assert len(all_output['encoded']) == len(all_output['query_indices']) + len(all_output['document_indices'])
+0217 | 
+0218 |             assert len(all_output['query_indices']) == len(all_output['subset_relation'])
+0219 |             assert len(all_output['query_indices']) == len(all_output['exclusion_relation'])
+0220 | 
+0221 |             subset_loss = self.subset_loss_fn(
+0222 |                 all_output['encoded'],
+0223 |                 all_output['query_indices'],
+0224 |                 all_output['document_indices'],
+0225 |                 all_output['subset_relation'],
+0226 |                 scale = self.subset_loss_scale,
+0227 |                 normalization = self.normalization,
+0228 |                 margin = self.subset_loss_margin
+0229 |             )
+0230 | 
+0231 |             exclusion_loss = self.exclusion_loss_fn(
+0232 |                 all_output['encoded'],
+0233 |                 all_output['query_indices'],
+0234 |                 all_output['document_indices'],
+0235 |                 all_output['exclusion_relation'],
+0236 |                 scale = self.exclusion_loss_scale,
+0237 |                 normalization = self.normalization,
+0238 |                 margin = self.exclusion_loss_margin
+0239 |             )
+0240 |             
+0241 |             loss = self.contrastive_loss_weight * contrastive_loss + self.subset_loss_weight * subset_loss + self.exclusion_loss_weight * exclusion_loss
+0242 |         else:
+0243 |             loss = contrastive_loss
+0244 | 
+0245 |         self.log("subset_loss", subset_loss,
+0246 |                  on_step=True, on_epoch=True, prog_bar=True,
+0247 |                  batch_size=all_output['encoded'].size(0), sync_dist=True)
+0248 |         
+0249 |         self.log("subset_loss weighted", self.subset_loss_weight * subset_loss,
+0250 |                  on_step=True, on_epoch=True, prog_bar=True,
+0251 |                  batch_size=all_output['encoded'].size(0), sync_dist=True)
+0252 | 
+0253 |         self.log("exclusion_loss", exclusion_loss,
+0254 |                     on_step=True, on_epoch=True, prog_bar=True,
+0255 |                     batch_size=all_output['encoded'].size(0), sync_dist=True)
+0256 |         
+0257 |         self.log("exclusion_loss weighted", self.exclusion_loss_weight * exclusion_loss,
+0258 |                     on_step=True, on_epoch=True, prog_bar=True,
+0259 |                     batch_size=all_output['encoded'].size(0), sync_dist=True)
+0260 | 
+0261 |         self.log("contrastive_loss", contrastive_loss,
+0262 |                  on_step=True, on_epoch=True, prog_bar=True,
+0263 |                  batch_size=all_output['encoded'].size(0), sync_dist=True)
+0264 | 
+0265 |         return loss
+0266 | 
+0267 |     def validation_step(self, val_batch, batch_idx):
+0268 | 
+0269 |         if self.batch_strategy == 'group':
+0270 |            shard_output = self._step_group(val_batch)
+0271 |         else:
+0272 |             shard_output = self._step(val_batch)
+0273 | 
+0274 |         if self.num_gpus > 1:
+0275 |             gather_fn = partial(self.all_gather, sync_grads=True)
+0276 |             all_output = {
+0277 |                 key: gather_with_var_len(
+0278 |                     val,
+0279 |                     base_gather_fn=gather_fn,
+0280 |                     reduce_fn=(
+0281 |                     reduce_pos_neg_masks if key in ['pos_mask', 'unallowed_neg_mask', 'subset_relation', 'exclusion_relation']
+0282 |                     else apply_label_offset if key in ['query_indices', 'document_indices']
+0283 |                     else reduce_embeddings))
+0284 |                 for key, val in shard_output.items()
+0285 |             }
+0286 |         else:
+0287 |             all_output = shard_output
+0288 | 
+0289 |         if self.make_strict_neg_mask == 1 and self.batch_strategy == 'group':
+0290 |             neg_mask = make_strict_neg_mask(all_output["pos_mask"], all_output["query_indices"])
+0291 |         else:
+0292 |             neg_mask = make_neg_mask(all_output["pos_mask"])
+0293 | 
+0294 |         if self.in_group_negative == 0 and self.batch_strategy == 'group':
+0295 |             assert neg_mask.shape == all_output['unallowed_neg_mask'].shape
+0296 |             neg_mask = neg_mask * all_output['unallowed_neg_mask']
+0297 | 
+0298 |         with torch.no_grad():
+0299 |             contrastive_loss = self.loss_fn(
+0300 |                 all_output['encoded'], 
+0301 |                 all_output["pos_mask"], 
+0302 |                 neg_mask
+0303 |             )
+0304 | 
+0305 |             subset_loss = torch.tensor(0.0, device=self.device)
+0306 |             exclusion_loss = torch.tensor(0.0, device=self.device)
+0307 | 
+0308 |             if self.batch_strategy == 'group':
+0309 | 
+0310 |                 assert len(all_output['encoded']) == len(all_output['query_indices']) + len(all_output['document_indices'])
+0311 | 
+0312 |                 assert len(all_output['query_indices']) == len(all_output['subset_relation'])
+0313 |                 assert len(all_output['query_indices']) == len(all_output['exclusion_relation'])
+0314 | 
+0315 |                 subset_loss = self.subset_loss_fn(
+0316 |                     all_output['encoded'],
+0317 |                     all_output['query_indices'],
+0318 |                     all_output['document_indices'],
+0319 |                     all_output['subset_relation'],
+0320 |                     scale = self.subset_loss_scale,
+0321 |                     normalization = self.normalization,
+0322 |                     margin = self.subset_loss_margin
+0323 |                 )
+0324 | 
+0325 |                 exclusion_loss = self.exclusion_loss_fn(
+0326 |                     all_output['encoded'],
+0327 |                     all_output['query_indices'],
+0328 |                     all_output['document_indices'],
+0329 |                     all_output['exclusion_relation'],
+0330 |                     scale = self.exclusion_loss_scale,
+0331 |                     normalization = self.normalization,
+0332 |                     margin = self.exclusion_loss_margin
+0333 |                 )
+0334 |             
+0335 |                 loss = self.contrastive_loss_weight * contrastive_loss + self.subset_loss_weight * subset_loss + self.exclusion_loss_weight * exclusion_loss
+0336 | 
+0337 |             else:
+0338 |                 loss = contrastive_loss
+0339 | 
+0340 |         self.validation_step_contrastive_loss_outputs.append(contrastive_loss.item())
+0341 |         self.validation_step_subset_loss_outputs.append(subset_loss.item())
+0342 |         self.validation_step_exclusion_loss_outputs.append(exclusion_loss.item())
+0343 | 
+0344 |         return loss.item()
+0345 | 
+0346 |     def on_validation_epoch_end(self) -> None:
+0347 |         # take the mean of the loss
+0348 |         val_contrastive_loss = np.mean(self.validation_step_contrastive_loss_outputs)
+0349 |         val_subset_loss = np.mean(self.validation_step_subset_loss_outputs)
+0350 |         val_exclusion_loss = np.mean(self.validation_step_exclusion_loss_outputs)
+0351 |         self.log("val_contrastive_loss_mean", val_contrastive_loss, on_epoch=True, prog_bar=True, sync_dist=True)
+0352 |         self.log("val_subset_loss_mean", val_subset_loss, on_epoch=True, prog_bar=True, sync_dist=True)
+0353 |         self.log("val_subset_loss_mean_weighted", self.subset_loss_weight * val_subset_loss, on_epoch=True, prog_bar=True, sync_dist=True)
+0354 |         self.log("val_exclusion_loss_mean", val_exclusion_loss, on_epoch=True, prog_bar=True, sync_dist=True)
+0355 |         self.log("val_exclusion_loss_mean_weighted", self.exclusion_loss_weight * val_exclusion_loss, on_epoch=True, prog_bar=True, sync_dist=True)
+0356 |         self.validation_step_contrastive_loss_outputs.clear()
+0357 |         self.validation_step_subset_loss_outputs.clear()
+0358 |         self.validation_step_exclusion_loss_outputs.clear()
+0359 | 
+0360 |     def test_step(self, test_batch, batch_idx):
+0361 |         return self._step(test_batch)
+0362 | 
+0363 |     def predict_step(self, batch, batch_idx):
+0364 |                 
+0365 |         if type(batch["input_ids"]) == list:
+0366 |             input_ids = torch.stack(batch["input_ids"], dim=0)
+0367 |             attention_mask = torch.stack(batch["attention_mask"], dim=0)
+0368 |         else:
+0369 |             input_ids = batch["input_ids"]
+0370 |             attention_mask = batch["attention_mask"]
+0371 | 
+0372 |         encoded = self(input_ids, attention_mask)
+0373 |         encoded = encoded / encoded.norm(dim=1, keepdim=True)
+0374 | 
+0375 |         batch["encoded"] = encoded
+0376 |         return batch
+0377 |     
+0378 |     def load_checkpoint(self, checkpoint_path):
+0379 |         """
+0380 |         Load model weights from a checkpoint.
+0381 |         
+0382 |         :param checkpoint_path: path to the checkpoint file
+0383 |         """
+0384 |         if os.path.exists(checkpoint_path):
+0385 |             checkpoint = torch.load(checkpoint_path, map_location=self.device)
+0386 |             self.load_state_dict(checkpoint['state_dict'])
+0387 |             print(f"Loaded model weights from checkpoint: {checkpoint_path}")
+0388 |         else:
+0389 |             print(f"Checkpoint path does not exist: {checkpoint_path}")
+
+
+===========================================================================
+ARGUMENTS
+/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/code/arguments.py
+===========================================================================
+0001 | import argparse
+0002 | from model.losses import LOSS_CLASSES
+0003 | 
+0004 | def create_argparser():
+0005 | 
+0006 |     parser = argparse.ArgumentParser(
+0007 |         formatter_class=argparse.ArgumentDefaultsHelpFormatter
+0008 |     )
+0009 |     parser.add_argument("--project_name", type=str, default="setir",
+0010 |                         help="Name of a wandb project, checkpoints are saved under this directory")
+0011 |     parser.add_argument("--experiment_name", type=str, default="train",
+0012 |                         help="name of the experiment to save the outputs + model checkpoint")
+0013 |     parser.add_argument("--output_dir", type=str, default="output/",
+0014 |                         help="Output directory to save model, arguments, and results")
+0015 |     parser.add_argument("--cache_dir", type=str, default="output/cache/",
+0016 |                         help="Cache directory to save tokenized results")
+0017 |     parser.add_argument("--train", action='store_true', default=False,
+0018 |                         help="Run training")
+0019 |     parser.add_argument("--validate", action='store_true', default=False,
+0020 |                         help="validate during training (after epochs)")
+0021 |     parser.add_argument("--evaluate", action='store_true', default=False,
+0022 |                         help="Evaluate on the test set")
+0023 |     parser.add_argument("--validate_every", type=int, default=1,
+0024 |                         help="Validate every N epochs")
+0025 |     parser.add_argument("--random_seed", type=int, default=42,
+0026 |                         help="Random seed for everything")
+0027 |     parser.add_argument("--sanity", type=int, default=None,
+0028 |                         help="Subsamples N examples from the dataset, used for debugging")
+0029 |     parser.add_argument("--limit_val_batches", type=float, default=1.0,
+0030 |                         help="Percentage of validation set used during training")
+0031 |     parser.add_argument("--gpus", type=int, default=1,
+0032 |                         help="Number of GPUs to use for training")
+0033 |     parser.add_argument("--period", type=int, default=2,
+0034 |                         help="Periodicity to save checkpoints when not validating")
+0035 | 
+0036 |     ### Training arguments
+0037 |     parser.add_argument("--model_name", type=str, default="sentence-transformers/all-MiniLM-L6-v2",
+0038 |                         help="Name of the huggingface transformer model to use")
+0039 |     parser.add_argument("--batch_strategy", type=str, default="random", choices=["random", "group"],
+0040 |                         help="Stategy to sample batches during training")
+0041 |     parser.add_argument("--lr_scheduler", type=str, choices=["constant", "linear"], default="constant",
+0042 |                         help="learning rate scheduler to use")
+0043 |     parser.add_argument("--learning_rate", type=float, default=2e-5,
+0044 |                         help="Specifies learning rate")
+0045 |     parser.add_argument("--train_batch_size", type=int, default=32,
+0046 |                         help="Per GPU batch size")
+0047 |     parser.add_argument("--val_batch_size", type=int, default=32,
+0048 |                         help="Per GPU validation batch size")
+0049 |     parser.add_argument("--loss_type", type=str, default="supcon", choices=list(LOSS_CLASSES.keys()),
+0050 |                         help="Type of loss / training objective for training the model. Affects how dataloader works.")
+0051 |     parser.add_argument("--subset_loss_weight", type=float, default=0,
+0052 |                         help="Weights of the subset regularization loss term")
+0053 |     parser.add_argument("--subset_loss_margin", type=float, default=0,
+0054 |                         help="Margin for the subset regularization term")
+0055 |     parser.add_argument("--subset_loss_scale", default=0.5, type=float)
+0056 |     parser.add_argument("--exclusion_loss_weight", type=float, default=0,
+0057 |                         help="Weights of the exclusion regularization loss term")
+0058 |     parser.add_argument("--exclusion_loss_scale", default=0.5, type=float)
+0059 |     parser.add_argument("--exclusion_loss_margin", default=0, type=float)
+0060 |     parser.add_argument("--loose_exclusion_loss", default=0, type=float)
+0061 |     parser.add_argument("--contrastive_loss_weight", type=float, default=1,
+0062 |                         help="Weights of the contrastive loss term")
+0063 |     parser.add_argument("--load_checkpoint", default=False, action='store_true',
+0064 |                         help="If True, will load the latest checkpoint")
+0065 |     parser.add_argument("--precision", default="16", type=str,
+0066 |                         help="Precision of model weights")
+0067 |     parser.add_argument("--num_workers", type=int, default=1,
+0068 |                         help="Number of workers to prefetch data")
+0069 |     parser.add_argument("--num_epoch", type=int, default=20,
+0070 |                         help="Number of epochs")
+0071 |     parser.add_argument("--warmup_steps", type=int, default=10,
+0072 |                         help="Number of warmup steps")
+0073 |     parser.add_argument("--gradient_checkpointing", default=False, action="store_true",
+0074 |                         help="If True, activates Gradient Checkpointing")
+0075 |     parser.add_argument("--discard_empty_query", default=False, action="store_true",
+0076 |                         help="If True, discard queries with no positives in training set")
+0077 |     parser.add_argument("--temperature", type=float, default=0.01,
+0078 |                         help="Temperature to use for SupCon loss")
+0079 |     parser.add_argument("--save_top_k_ckpts", default=1, type=int,
+0080 |                         help="Number of checkpoints to save")
+0081 |     parser.add_argument("--accumulate_grad_batches", default=1, type=int,
+0082 |                         help="Number of batches to accumulate gradients over")
+0083 |     # parser.add_argument("--make_strict_neg_mask", default=1, type=int, choices=[0, 1],
+0084 |     #                 help="whether to normalize query-document similarity scores when computing subset and exclusion loss")
+0085 |     parser.add_argument("--in_group_negative", default=1, type=int, choices=[0, 1],
+0086 |                         help="Whether queries are negative examples for each other")
+0087 |     parser.add_argument("--normalization", default=0, type=int, choices=[0, 1],
+0088 |                         help="whether to normalize query-document similarity scores when computing subset and exclusion loss")
+0089 |     
+0090 |     
+0091 |     ### Data arguments
+0092 |     parser.add_argument("--train_queries", type=str, default="data/dbpedia/dbpedia_train.jsonl",
+0093 |                         help="path to training queries")
+0094 |     parser.add_argument("--val_queries", type=str, default="data/dbpedia/dbpedia_validation.jsonl",
+0095 |                         help="path to validation queries")
+0096 |     parser.add_argument("--test_queries", type=str, default="data/dbpedia/dbpedia_test.jsonl",
+0097 |                         help="path to test queries")
+0098 |     parser.add_argument("--documents", type=str, default="data/dbpedia/dbpedia_wiki_text_w_id.jsonl",
+0099 |                         help="the documents in the retrieval corpus")
+0100 |     parser.add_argument("--query_key", type=str, default="nl_query",
+0101 |                         help="key to the query in the jsonl file")
+0102 |     parser.add_argument("--doc_key", type=str, default="text",
+0103 |                         help="key to the document in the jsonl file")
+0104 |     parser.add_argument("--num_pos", type=int, default=1,
+0105 |                         help="number of positive docs per query")
+0106 |     parser.add_argument("--alpha", type=float, default=0,
+0107 |                         help="alpha value for the mix strategy")
+0108 |                         
+0109 |     ### Model Hyperparams
+0110 |     parser.add_argument("--max_seq_length", default=None, type=int,
+0111 |                         help="Maximum input sequence length of inputs to the encoder model.")
+0112 |     parser.add_argument("--mlp_hidden_dim", default=None, type=int,
+0113 |                         help="Dimension of mlp layer after pooling. If None, match the encoder output dim.")
+0114 |     parser.add_argument("--final_output_dim", default=None, type=int,
+0115 |                         help="Dimension of mlp layer after pooling. If None, match the encoder output dim.")
+0116 | 
+0117 |     ### Unused arguments
+0118 |     parser.add_argument("--learning_rate_decay_gamma", type=float, default=0.9,
+0119 |                         help="Gamma for exponential decay after each epoch.")
+0120 | 
+0121 |     ### For evaluation pipeline
+0122 |     parser.add_argument("--weights_name", type=str, default=None)
+0123 | 
+0124 |     parser.add_argument("--base_model_name", type=str, default='sentence-transformers/sentence-t5-base', )
+0125 | 
+0126 |     parser.add_argument("--device_id", type=int, default=0, )
+0127 | 
+0128 |     args = parser.parse_args()
+0129 | 
+0130 |     return args
+0131 | 
+0132 | 
+0133 | def make_experiment_id(args):
+0134 |     id_strings = []
+0135 |     total_bs = args.train_batch_size * args.gpus
+0136 |     if args.train:
+0137 |         model_name_compact = args.model_name.split("/")[-1]
+0138 |         id_strings.append(args.experiment_name)
+0139 |         id_strings.append(f"{model_name_compact}")
+0140 |         id_strings.append(f"lr{args.learning_rate}")
+0141 |         id_strings.append(f"bs{total_bs}")
+0142 |         id_strings.append(f"len{args.max_seq_length}")
+0143 |         id_strings.append(f"{args.precision}")
+0144 | 
+0145 |         if args.final_output_dim is not None:
+0146 |             id_strings.append(f"dim{args.final_output_dim}")
+0147 | 
+0148 |     elif args.evaluate:
+0149 |         # TODO(sihaoc)
+0150 |         id_strings.append("eval")
+0151 | 
+0152 |     return "_".join(id_strings)
+
+
+===========================================================================
+ORIGINAL_TRAINING
+/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/code/main.py
+===========================================================================
+0001 | import os
+0002 | 
+0003 | import numpy as np
+0004 | import pytorch_lightning as pl
+0005 | import torch
+0006 | from pytorch_lightning.callbacks import LearningRateMonitor, ModelCheckpoint
+0007 | from pytorch_lightning.loggers import CSVLogger
+0008 | from pytorch_lightning.strategies import DDPStrategy
+0009 | 
+0010 | from arguments import create_argparser, make_experiment_id
+0011 | from datamodule.complex_query_dataset import ComplexQueryDataModule
+0012 | from model.encoder import LitEncoder
+0013 | 
+0014 | 
+0015 | 
+0016 | class ColabTrainingSetup(pl.Callback):
+0017 |     def on_train_start(self, trainer, pl_module):
+0018 |         pl_module.train()
+0019 |         if pl_module.params.gradient_checkpointing:
+0020 |             pl_module.encoder.gradient_checkpointing_enable(
+0021 |                 gradient_checkpointing_kwargs={"use_reentrant": False}
+0022 |             )
+0023 |             assert pl_module.encoder.is_gradient_checkpointing
+0024 |             print("Gradient checkpointing active at training start.")
+0025 | 
+0026 | def main(args):
+0027 |     
+0028 |     os.environ["TOKENIZERS_PARALLELISM"] = "false"
+0029 |     torch.multiprocessing.set_sharing_strategy('file_system')
+0030 | 
+0031 |     pl.seed_everything(args.random_seed, workers=True)
+0032 | 
+0033 |     experiment_id = make_experiment_id(args)
+0034 | 
+0035 |     experiment_dir = os.path.join(args.output_dir, experiment_id)
+0036 |     if not os.path.exists(experiment_dir):
+0037 |         os.makedirs(experiment_dir)
+0038 | 
+0039 |     if not os.path.exists(args.cache_dir):
+0040 |         os.makedirs(args.cache_dir)
+0041 | 
+0042 |     model = LitEncoder(args)
+0043 |     
+0044 |     dm = ComplexQueryDataModule(
+0045 |         train_queries_path=args.train_queries,
+0046 |         val_queries_path=args.val_queries,
+0047 |         test_queries_path=args.test_queries,
+0048 |         doc_path=args.documents,
+0049 |         model_name_or_path=args.model_name,
+0050 |         cache_dir=args.cache_dir,
+0051 |         batch_strategy=args.batch_strategy,
+0052 |         train_batch_size=args.train_batch_size,
+0053 |         eval_batch_size=args.val_batch_size,
+0054 |         max_seq_length=args.max_seq_length,
+0055 |         num_workers=args.num_workers,
+0056 |         alpha=args.alpha,
+0057 |         sanity=args.sanity,
+0058 |         query_key=args.query_key,
+0059 |         doc_key=args.doc_key,
+0060 |         num_pos=args.num_pos,
+0061 |         loose_exclusion_loss=args.loose_exclusion_loss,
+0062 |     )
+0063 | 
+0064 |      # Wandb logger
+0065 |     logger = CSVLogger(
+0066 |         name=args.project_name,
+0067 |         version=f"{experiment_id}",
+0068 |         save_dir=experiment_dir,
+0069 |     )
+0070 | 
+0071 |     # Metrics are recorded through CSVLogger.
+0072 | 
+0073 |     lr_monitor = LearningRateMonitor(logging_interval="step")
+0074 | 
+0075 |     # COLAB_CHECKPOINT_RESUME_V1
+0076 |     checkpoint_callback = ModelCheckpoint(
+0077 |         dirpath=experiment_dir,
+0078 |         monitor=None,
+0079 |         save_top_k=1,
+0080 |         save_last=True,
+0081 |         save_weights_only=False,
+0082 |         every_n_train_steps=100,
+0083 |         every_n_epochs=0,
+0084 |         save_on_train_epoch_end=False,
+0085 |         filename="{epoch}-{step}",
+0086 |     )
+0087 | 
+0088 |     precision = {"fp16": "16-mixed", "bf16": "bf16-mixed"}.get(args.precision, args.precision)
+0089 | 
+0090 |     if 'bert' in args.model_name or 'e5' in args.model_name or 'contriever' in args.model_name or 'gte' in args.model_name:
+0091 |         strategy = DDPStrategy(find_unused_parameters=True)
+0092 |     else:
+0093 |         strategy = DDPStrategy(find_unused_parameters=False) # if args.gpus > 1 else None
+0094 | 
+0095 |     trainer = pl.Trainer(
+0096 |         default_root_dir=experiment_dir,
+0097 |         max_epochs=args.num_epoch,
+0098 |         logger=logger,
+0099 |         enable_checkpointing=True,
+0100 |         strategy=strategy if args.gpus > 1 else "auto",
+0101 |         precision=precision,
+0102 |         check_val_every_n_epoch=args.validate_every if args.validate else 1,
+0103 |         callbacks=[lr_monitor, checkpoint_callback, ColabTrainingSetup()],
+0104 |         accelerator='gpu',
+0105 |         devices=args.gpus,
+0106 |         accumulate_grad_batches=args.accumulate_grad_batches,
+0107 |         limit_val_batches=args.limit_val_batches if args.validate else 0,
+0108 |         num_sanity_val_steps=2 if args.validate else 0,
+0109 |         log_every_n_steps=10,
+0110 |     )
+0111 | 
+0112 |     if args.train:
+0113 |         resume_path = os.environ.get("LOGICOL_RESUME") or None
+0114 |         if resume_path and not os.path.isfile(resume_path):
+0115 |             raise FileNotFoundError(resume_path)
+0116 |         trainer.fit(model, datamodule=dm, ckpt_path=resume_path)
+0117 |         trainer.save_checkpoint(os.path.join(experiment_dir, "final.ckpt"))
+0118 | 
+0119 |     if args.evaluate:
+0120 |         trainer.test(model, datamodule=dm)
+0121 | 
+0122 | 
+0123 | if __name__ == '__main__':
+0124 |     args = create_argparser()
+0125 |     main(args)

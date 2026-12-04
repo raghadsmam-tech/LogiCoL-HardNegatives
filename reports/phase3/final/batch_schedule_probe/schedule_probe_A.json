@@ -1,0 +1,186 @@
+{
+  "status": "SCHEDULE_PROBE_PASSED",
+  "arm": "A",
+  "mode": "none",
+  "seed": 42,
+  "group_count": 1571,
+  "steps_per_epoch": 393,
+  "required_epochs": 6,
+  "group_layout_sha256": "a26c27835d91815149115d048856bdaba26dc1e48c1fda040e05c5e3a1e39267",
+  "epoch_permutations_verified": true,
+  "out_of_order_replay_verified": true,
+  "rebuilt_dataset_replay_verified": true,
+  "records": [
+    {
+      "step": 1,
+      "epoch": 0,
+      "batch_index": 0,
+      "group_indices": [
+        253,
+        227,
+        514,
+        991
+      ],
+      "queries": 16,
+      "base_sequences": 32,
+      "hard_sequences": 0,
+      "base_batch_sha256": "4a8f3830a3130c66382106f9e5784be99f4c427278a4e0774affd51eb912d391",
+      "hard_batch_sha256": null,
+      "hard_ownership_sha256": null
+    },
+    {
+      "step": 2,
+      "epoch": 0,
+      "batch_index": 1,
+      "group_indices": [
+        863,
+        1248,
+        1022,
+        813
+      ],
+      "queries": 18,
+      "base_sequences": 36,
+      "hard_sequences": 0,
+      "base_batch_sha256": "56e03d1b823e47e7df3a6114d7e8feda99d2512f989fd6bd9fe7a236f7e791bf",
+      "hard_batch_sha256": null,
+      "hard_ownership_sha256": null
+    },
+    {
+      "step": 3,
+      "epoch": 0,
+      "batch_index": 2,
+      "group_indices": [
+        701,
+        866,
+        1455,
+        450
+      ],
+      "queries": 18,
+      "base_sequences": 36,
+      "hard_sequences": 0,
+      "base_batch_sha256": "6e9dc597194f412d7cfe83cbd5805aabcdb31f14a317ffc8e6d91d617796bd56",
+      "hard_batch_sha256": null,
+      "hard_ownership_sha256": null
+    },
+    {
+      "step": 250,
+      "epoch": 0,
+      "batch_index": 249,
+      "group_indices": [
+        1360,
+        272,
+        3,
+        1121
+      ],
+      "queries": 16,
+      "base_sequences": 32,
+      "hard_sequences": 0,
+      "base_batch_sha256": "1d668478e9df7df853d75b884a87ac9fe76cdb48e8a0f847eca47c30a7ab38cb",
+      "hard_batch_sha256": null,
+      "hard_ownership_sha256": null
+    },
+    {
+      "step": 251,
+      "epoch": 0,
+      "batch_index": 250,
+      "group_indices": [
+        781,
+        1417,
+        493,
+        472
+      ],
+      "queries": 16,
+      "base_sequences": 32,
+      "hard_sequences": 0,
+      "base_batch_sha256": "dab2b209cfa81814ac0dd68c19707ef3ee4e27f4575967027c78a97f2ce94275",
+      "hard_batch_sha256": null,
+      "hard_ownership_sha256": null
+    },
+    {
+      "step": 393,
+      "epoch": 0,
+      "batch_index": 392,
+      "group_indices": [
+        1319,
+        396,
+        64
+      ],
+      "queries": 12,
+      "base_sequences": 24,
+      "hard_sequences": 0,
+      "base_batch_sha256": "da278ec24fd55164db73bbdda3bf18856655b914b67b335ef4d8a7d17628ca0b",
+      "hard_batch_sha256": null,
+      "hard_ownership_sha256": null
+    },
+    {
+      "step": 394,
+      "epoch": 1,
+      "batch_index": 0,
+      "group_indices": [
+        1211,
+        1273,
+        1280,
+        993
+      ],
+      "queries": 16,
+      "base_sequences": 32,
+      "hard_sequences": 0,
+      "base_batch_sha256": "56738de1516280f01570c453072979b8cc585025c704daf242dfd680990edf0f",
+      "hard_batch_sha256": null,
+      "hard_ownership_sha256": null
+    },
+    {
+      "step": 395,
+      "epoch": 1,
+      "batch_index": 1,
+      "group_indices": [
+        547,
+        1004,
+        763,
+        711
+      ],
+      "queries": 17,
+      "base_sequences": 34,
+      "hard_sequences": 0,
+      "base_batch_sha256": "6f36fe533e7f429e70f79d87dfbae45e23ab729646ed08f7505629be0b194154",
+      "hard_batch_sha256": null,
+      "hard_ownership_sha256": null
+    },
+    {
+      "step": 1000,
+      "epoch": 2,
+      "batch_index": 213,
+      "group_indices": [
+        234,
+        253,
+        490,
+        1067
+      ],
+      "queries": 17,
+      "base_sequences": 34,
+      "hard_sequences": 0,
+      "base_batch_sha256": "79dc6a885eb7a1c049d5639bd9345465443299f53920591e9b2f4b6a9a523520",
+      "hard_batch_sha256": null,
+      "hard_ownership_sha256": null
+    },
+    {
+      "step": 2000,
+      "epoch": 5,
+      "batch_index": 34,
+      "group_indices": [
+        1389,
+        1244,
+        983,
+        1136
+      ],
+      "queries": 16,
+      "base_sequences": 32,
+      "hard_sequences": 0,
+      "base_batch_sha256": "508d11f4b110c6305a1fadc53dd17ea874ce6cb8cf43a852b611cc923892b1c3",
+      "hard_batch_sha256": null,
+      "hard_ownership_sha256": null
+    }
+  ],
+  "training_steps": 0,
+  "test_evaluation_performed": false
+}

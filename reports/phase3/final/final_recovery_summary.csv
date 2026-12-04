@@ -1,0 +1,4 @@
+arm,reference_steps,interruption_step,resumed_steps,step_checks_passed,final_state_checks_passed,fp16_overflows,mean_step_seconds,peak_allocated_gib,hard_sequences,recovery_minutes,recovery_passed
+A,32,16,32,448,5,0,3.123560338593734,3.9167704582214355,0,8.020258333883339,True
+B,32,16,32,448,5,0,3.9438231229687233,4.556309223175049,435,9.532429242583325,True
+C,32,16,32,448,5,0,4.1772440467187835,4.556309223175049,435,9.932314032383328,True

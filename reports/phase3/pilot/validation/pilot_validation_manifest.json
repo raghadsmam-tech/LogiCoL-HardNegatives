@@ -1,0 +1,52 @@
+{
+  "status": "DATASET_PREPARED",
+  "dataset": "QUEST+Variants",
+  "split": "validation",
+  "purpose": "pilot_only",
+  "seed": 42,
+  "sampling": "stratified_by_logical_template",
+  "full_validation_count": 2295,
+  "sample_queries": 140,
+  "queries_per_template": 20,
+  "template_counts": {
+    "AND": 20,
+    "AND_AND": 20,
+    "AND_NOT": 20,
+    "NOT": 20,
+    "OR": 20,
+    "OR_OR": 20,
+    "SINGLE": 20
+  },
+  "previous_sample_overlap": 0,
+  "full_corpus_documents": 361646,
+  "pilot_corpus_documents": 20000,
+  "gold_documents": 5408,
+  "background_documents": 14592,
+  "background_sampling": "uniform reservoir sampling excluding sampled gold IDs",
+  "corpus_order": "original_source_order",
+  "gold_coverage": 1.0,
+  "source_validation_sha256": "54e3f14ed5dba2e156159566f90fe828f72c54b2f5bce4e0502f8e1a6a4c94e2",
+  "source_corpus_sha256": "f8afaaaa8ebdcdd120137de1c499e7c8197e23819de8ebbc661576ae4046d4e0",
+  "previous_sample_sha256": "7d03e791c6e1d2c08844fc6c65b78f8bde966c7bb56db3f086c5ffccb8c7be29",
+  "queries_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/validation/pilot_validation_queries.jsonl",
+  "queries_sha256": "835253906099d92a4793592f343866e8d3dd9eea990f53555939d9b6b0d5218a",
+  "corpus_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/validation/pilot_validation_corpus.jsonl",
+  "corpus_sha256": "74a0e690f75e7abf3930ad02a59ac79425f9fab73ac6090046f0f87b356de09e",
+  "pilot_config_sha256": "39260bac6f8674c0f544c005e1197e354966381f824bffe18606495e049cf0d7",
+  "metrics_planned": [
+    "precision@1",
+    "recall@20",
+    "recall@100",
+    "mrecall@100"
+  ],
+  "test_evaluation_performed": false,
+  "limitations": [
+    "Reduced corpus evaluation is diagnostic only.",
+    "All sampled gold documents are deliberately retained.",
+    "Random background documents may include unlabeled relevant documents.",
+    "Balanced template sampling does not represent natural query frequencies.",
+    "Disjoint validation row IDs do not guarantee semantic independence.",
+    "Final retrieval results require full corpus evaluation."
+  ],
+  "runtime_seconds": 21.8
+}

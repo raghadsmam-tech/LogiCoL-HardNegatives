@@ -1,0 +1,56 @@
+{
+  "status": "ALL_ARM_EVALUATOR_COMPATIBILITY_PASSED",
+  "scope": "diagnostic_validation_only",
+  "arms": [
+    "A",
+    "B",
+    "C"
+  ],
+  "queries": 7,
+  "corpus_documents": 1000,
+  "gold_coverage": 1.0,
+  "all_checkpoints_loadable": true,
+  "all_retrieval_tests_passed": true,
+  "verified_overall_metrics": 72,
+  "recovery_verification_sha256": "f3bacd199a957bf795b9db99172613d07a08e4a49e428aaacf8b65ef82b7dbcd",
+  "evaluator_sha256": "38650be0319df2b3ad8c27ef0d0649b1ad447e20c2273271f26310ac8c362171",
+  "queries_sha256": "17bf4ea957843889470b3bda27f996c2192e19004f3885284672899c6979602b",
+  "corpus_sha256": "6b72a130c860ea8f570d31ca43680b869c0be962c534f45cca989dc21637f6a2",
+  "summary_sha256": "ec02fecc59e540d30c317a53006c955bc9699e4d913c017c88d712b9f83f57f7",
+  "results": {
+    "A": {
+      "checkpoint_sha256": "bed4a82592ec25da6a24fe15ea15bdeb548137cb54b8464e4e6b7f5086884cdb",
+      "result_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/evaluator_compatibility/20261128_214826_982298_UTC/A/compatibility_queries_resumed_20261128_211335_872777_UTC.json",
+      "result_sha256": "869c2c828e431762a65bda29453313da532c7cfa148395111d44cfeffc542907",
+      "checkpoint_loading_passed": true,
+      "retrieval_passed": true,
+      "metrics_verified": 24,
+      "query_count": 7,
+      "runtime_seconds": 64.7514581180003
+    },
+    "B": {
+      "checkpoint_sha256": "d09493189c83e871b3da8e760b5dfa0ea25c83ea69b0b88c7ee8c10894308d08",
+      "result_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/evaluator_compatibility/20261128_214826_982298_UTC/B/compatibility_queries_resumed_20261128_212412_865691_UTC.json",
+      "result_sha256": "6d0152f1a4b75e395b4ae290c4b5fa5d9a3fd85bbae01b3726b16f4bb35a6461",
+      "checkpoint_loading_passed": true,
+      "retrieval_passed": true,
+      "metrics_verified": 24,
+      "query_count": 7,
+      "runtime_seconds": 61.626683417000095
+    },
+    "C": {
+      "checkpoint_sha256": "7e92e227049e177c9a4f7c11d999479856f4fc7dd905d424f36b66831b6d8c29",
+      "result_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/evaluator_compatibility/20261128_214826_982298_UTC/C/compatibility_queries_resumed_20261128_212412_865691_UTC.json",
+      "result_sha256": "6d0152f1a4b75e395b4ae290c4b5fa5d9a3fd85bbae01b3726b16f4bb35a6461",
+      "checkpoint_loading_passed": true,
+      "retrieval_passed": true,
+      "metrics_verified": 24,
+      "query_count": 7,
+      "runtime_seconds": 65.31265305600027
+    }
+  },
+  "performance_comparison_performed": false,
+  "full_corpus_evaluation_verified": false,
+  "test_evaluation_performed": false,
+  "runtime_seconds": 200.12768068199966
+}

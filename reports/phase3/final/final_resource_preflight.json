@@ -1,0 +1,26 @@
+{
+  "task_id": "P3-11",
+  "status": "RESOURCE_INSPECTION_COMPLETED",
+  "pilot_verified": true,
+  "source_verified": true,
+  "gpu_available": true,
+  "gpu_information": "Tesla T4, 15360, 14913",
+  "environment_exists": false,
+  "environment_information": null,
+  "storage": {
+    "local_disk": {
+      "total_gib": 235.67584228515625,
+      "used_gib": 0.08921051025390625,
+      "free_gib": 235.57100677490234
+    },
+    "google_drive": {
+      "total_gib": 235.67584228515625,
+      "used_gib": 11.88338851928711,
+      "free_gib": 223.79245376586914
+    }
+  },
+  "compute_units": "PENDING_MANUAL_CHECK",
+  "final_configuration_frozen": false,
+  "training_started": false,
+  "test_evaluation_performed": false
+}

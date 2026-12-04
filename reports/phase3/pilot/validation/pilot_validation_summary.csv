@@ -1,0 +1,8 @@
+query_type,queries,mean_gold_count,min_gold_count,max_gold_count
+AND,20,44.5,2,100
+AND_AND,20,26.7,2,53
+AND_NOT,20,21.65,2,100
+NOT,20,60.1,2,100
+OR,20,73.65,6,100
+OR_OR,20,67.9,2,100
+SINGLE,20,39.2,3,100

@@ -1,0 +1,11 @@
+step,epoch,batch_index,queries,base_sequences,A_hard_sequences,B_hard_sequences,C_hard_sequences,base_batch_match,hard_ownership_match,B_C_hard_content_differs
+1,0,0,16,32,0,15,15,True,True,True
+2,0,1,18,36,0,25,25,True,True,True
+3,0,2,18,36,0,30,30,True,True,True
+250,0,249,16,32,0,5,5,True,True,False
+251,0,250,16,32,0,10,10,True,True,True
+393,0,392,12,24,0,10,10,True,True,True
+394,1,0,16,32,0,15,15,True,True,True
+395,1,1,17,34,0,15,15,True,True,True
+1000,2,213,17,34,0,35,35,True,True,True
+2000,5,34,16,32,0,15,15,True,True,True

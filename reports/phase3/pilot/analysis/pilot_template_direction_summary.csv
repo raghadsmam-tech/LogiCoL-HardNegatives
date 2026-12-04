@@ -1,0 +1,5 @@
+metric,improved_templates,unchanged_templates,declined_templates
+P@1,1,2,4
+Recall@20,5,0,2
+Recall@100,3,0,4
+MRecall@100,0,7,0

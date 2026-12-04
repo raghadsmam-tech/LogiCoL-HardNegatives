@@ -1,0 +1,22 @@
+{
+  "status": "PASSED",
+  "python": "3.11.17",
+  "torch": "2.3.0+cu121",
+  "cuda": "12.1",
+  "transformers": "4.40.1",
+  "lightning": "2.4.0",
+  "gpu": "Tesla T4",
+  "gpu_total_memory_gib": 14.563,
+  "model": "intfloat/e5-base-v2",
+  "initialization": "pretrained_e5",
+  "seed": 42,
+  "total_parameters": 109482240,
+  "trainable_parameters": 109482240,
+  "model_allocated_gpu_memory_gib": 0.416,
+  "cuda_computation_verified": true,
+  "gpu_batch_transfer_verified": true,
+  "phase3_encoder_verified": true,
+  "model_initialization_verified": true,
+  "training_steps": 0,
+  "runtime_seconds": 33.7
+}

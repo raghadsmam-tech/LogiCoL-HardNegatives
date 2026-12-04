@@ -1,0 +1,196 @@
+{
+  "task_id": "P3-09",
+  "task": "Smoke Testing",
+  "status": "PASSED",
+  "decision": "APPROVED_FOR_PILOT",
+  "created_at": "2026-11-28T05:30:06.156099+00:00",
+  "model": "intfloat/e5-base-v2",
+  "initialization": "pretrained_e5",
+  "initial_weight_sha256": "f80e7854646ffa8d65c718c3f4e19b888475042c836eba9ec515fa258f2e5a4c",
+  "dataset": "QUEST+Variants",
+  "training_queries": 6162,
+  "targeted_queries": 1554,
+  "negatives_per_targeted_query": 5,
+  "experimental_arms": {
+    "A": "Original LogiCoL",
+    "B": "Semantic hard negatives",
+    "C": "Logic-aware hard negatives"
+  },
+  "gpu_environment": {
+    "status": "PASSED",
+    "python": "3.11.17",
+    "torch": "2.3.0+cu121",
+    "cuda": "12.1",
+    "transformers": "4.40.1",
+    "lightning": "2.4.0",
+    "gpu": "Tesla T4",
+    "gpu_total_memory_gib": 14.563,
+    "model": "intfloat/e5-base-v2",
+    "initialization": "pretrained_e5",
+    "seed": 42,
+    "total_parameters": 109482240,
+    "trainable_parameters": 109482240,
+    "model_allocated_gpu_memory_gib": 0.416,
+    "cuda_computation_verified": true,
+    "gpu_batch_transfer_verified": true,
+    "phase3_encoder_verified": true,
+    "model_initialization_verified": true,
+    "training_steps": 0,
+    "runtime_seconds": 33.7
+  },
+  "checks": {
+    "approved_negative_files": true,
+    "exact_negative_attachment": true,
+    "validation_isolation": true,
+    "baseline_batch_parity": true,
+    "identical_initial_weights": true,
+    "reference_A_loss_parity": true,
+    "hard_negative_masking": true,
+    "active_subset_loss_parity": true,
+    "active_exclusion_loss_parity": true,
+    "real_zero_negative_batch": true,
+    "finite_gradients": true,
+    "successful_optimizer_updates": true,
+    "fp16_stability": true,
+    "runtime_measurement": true,
+    "gpu_memory_measurement": true
+  },
+  "training_updates": {
+    "diagnostic_updates": 3,
+    "benchmark_updates": 36,
+    "total_smoke_updates": 39
+  },
+  "benchmark_summary": [
+    {
+      "arm": "A",
+      "status": "PASSED",
+      "initial_weight_sha256": "f80e7854646ffa8d65c718c3f4e19b888475042c836eba9ec515fa258f2e5a4c",
+      "warmup_steps": 2,
+      "measured_steps": 10,
+      "successful_optimizer_steps": 12,
+      "mean_step_seconds": 1.4525281890000088,
+      "median_step_seconds": 1.4372627725000484,
+      "std_step_seconds": 0.06690984298916997,
+      "min_step_seconds": 1.389496033000114,
+      "max_step_seconds": 1.550722566000104,
+      "mean_peak_allocated_gib": 3.6803181648254393,
+      "max_peak_allocated_gib": 3.8695640563964844,
+      "max_peak_reserved_gib": 6.04296875,
+      "first_loss": 2.262101650238037,
+      "last_loss": 1.6123085021972656,
+      "fp16_overflow_count": 0,
+      "time_overhead_pct": 0.0,
+      "memory_overhead_pct": 0.0,
+      "steps_per_hour_compute_only": 2478.4372704521593,
+      "estimated_1000_steps_hours": 0.4034800525000024,
+      "estimated_800_steps_hours": 0.32278404200000194,
+      "approved_for_pilot": true
+    },
+    {
+      "arm": "B",
+      "status": "PASSED",
+      "initial_weight_sha256": "f80e7854646ffa8d65c718c3f4e19b888475042c836eba9ec515fa258f2e5a4c",
+      "warmup_steps": 2,
+      "measured_steps": 10,
+      "successful_optimizer_steps": 12,
+      "mean_step_seconds": 2.0122138506000056,
+      "median_step_seconds": 2.0392493864999324,
+      "std_step_seconds": 0.335886028969677,
+      "min_step_seconds": 1.4289146349999555,
+      "max_step_seconds": 2.6117002020000655,
+      "mean_peak_allocated_gib": 3.9239285945892335,
+      "max_peak_allocated_gib": 4.145256519317627,
+      "max_peak_reserved_gib": 6.2265625,
+      "first_loss": 2.334986925125122,
+      "last_loss": 1.6087274551391602,
+      "fp16_overflow_count": 0,
+      "time_overhead_pct": 38.53182787353076,
+      "memory_overhead_pct": 7.1246388198540345,
+      "steps_per_hour_compute_only": 1789.074257155394,
+      "estimated_1000_steps_hours": 0.5589482918333348,
+      "estimated_800_steps_hours": 0.4471586334666679,
+      "approved_for_pilot": true
+    },
+    {
+      "arm": "C",
+      "status": "PASSED",
+      "initial_weight_sha256": "f80e7854646ffa8d65c718c3f4e19b888475042c836eba9ec515fa258f2e5a4c",
+      "warmup_steps": 2,
+      "measured_steps": 10,
+      "successful_optimizer_steps": 12,
+      "mean_step_seconds": 2.068205034399989,
+      "median_step_seconds": 2.0721684224998853,
+      "std_step_seconds": 0.3468797201007875,
+      "min_step_seconds": 1.4778737849999288,
+      "max_step_seconds": 2.7051904950001244,
+      "mean_peak_allocated_gib": 3.9239285945892335,
+      "max_peak_allocated_gib": 4.145256519317627,
+      "max_peak_reserved_gib": 6.2265625,
+      "first_loss": 2.3341715335845947,
+      "last_loss": 1.6102235317230225,
+      "fp16_overflow_count": 0,
+      "time_overhead_pct": 42.38656778315897,
+      "memory_overhead_pct": 7.1246388198540345,
+      "steps_per_hour_compute_only": 1740.6398012392438,
+      "estimated_1000_steps_hours": 0.5745013984444414,
+      "estimated_800_steps_hours": 0.4596011187555531,
+      "approved_for_pilot": true
+    }
+  ],
+  "artifact_registry": {
+    "fixed_batches": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/smoke_tests/smoke_fixed_batch_manifest.json",
+      "sha256": "44b9958f7691078382a9be2c23ec4fcc20fcc5edc7a0dc2a3f5d8dc31794ae73",
+      "status": "PASSED"
+    },
+    "gpu_environment": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/smoke_tests/smoke_gpu_environment.json",
+      "sha256": "53cb4e33ab3fc854a56376efac436f3fcaacf4555c459586172028ee72e6f220",
+      "status": "PASSED"
+    },
+    "forward": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/smoke_tests/smoke_forward_verification.json",
+      "sha256": "06bf15de048d1c9ffc5af3d9e5987aa30495916f2356902ff6a8e64ec9c29341",
+      "status": "PASSED"
+    },
+    "backward": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/smoke_tests/smoke_backward_verification.json",
+      "sha256": "9e6cdb84ce3e90b8d4bafe9281d308cd6e2b529d4ab557a5410e558b8bb193d8",
+      "status": "PASSED"
+    },
+    "representative_batches": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/smoke_tests/smoke_representative_batch_manifest.json",
+      "sha256": "2631f116fb3f57049a79f14e695435c497b402ae7b6dc96889ac41e87689956b",
+      "status": "PASSED"
+    },
+    "auxiliary_losses": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/smoke_tests/smoke_auxiliary_loss_verification.json",
+      "sha256": "803bc1d1a2af1294c77bd41bb8aa216fcdc263f1b57fd35797a7c5b61b111a58",
+      "status": "PASSED"
+    },
+    "benchmark": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/smoke_tests/smoke_benchmark_report.json",
+      "sha256": "f5885e3f835235d123ce4ced00471ccc1f48da8add35d40a8853dff98a4ef998",
+      "status": "PASSED"
+    }
+  },
+  "approved_selection_manifest": {
+    "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/selections/audited_training_selection_manifest.json",
+    "sha256": "9c7c1bf81b4e298045ef60844b1036193444b87ff7ff193f505dceed703d1c54"
+  },
+  "negative_integrity_report": {
+    "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/negative_integrity_verification.json",
+    "sha256": "858ba390b60fd436f5363b792aaa4559334a635dc01415099bd656a39d6433bf"
+  },
+  "limitations": [
+    "Smoke testing does not establish retrieval effectiveness.",
+    "Runtime measurements use a small fixed sample of batches.",
+    "Compute timing excludes data loading, transfer, validation, corpus encoding and checkpoint saving.",
+    "The optimizer configuration is diagnostic.",
+    "Final training initialization and budget remain subject to the pilot and frozen run matrix.",
+    "The audited negatives may still contain unknown false negatives.",
+    "Smoke-test weights are not retained for final training."
+  ],
+  "next_task": "P3-10 Pilot Experiments",
+  "runtime_seconds": 0.64
+}

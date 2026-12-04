@@ -1,0 +1,85 @@
+{
+  "status": "PASSED",
+  "precision": "fp32",
+  "model_mode": "eval",
+  "optimizer_steps": 0,
+  "identical_initial_weights": true,
+  "reference_A_parity": true,
+  "auxiliary_loss_parity": true,
+  "active_auxiliary_batches": {
+    "subset_loss": 0,
+    "exclusion_loss": 0
+  },
+  "missing_active_losses": [],
+  "real_zero_negative_batch": 11,
+  "real_zero_negative_parity": true,
+  "reference_results": {
+    "REFERENCE": {
+      "0": {
+        "contrastive_loss": 2.143397331237793,
+        "subset_loss": 0.10202758014202118,
+        "exclusion_loss": 0.04995005577802658,
+        "total": 2.1687979698181152,
+        "forward_seconds": 1.2883743580000555
+      },
+      "11": {
+        "contrastive_loss": 2.0626814365386963,
+        "subset_loss": 0.0,
+        "exclusion_loss": 0.0,
+        "total": 2.0626814365386963,
+        "forward_seconds": 0.9064820649998637
+      }
+    }
+  },
+  "phase3_results": {
+    "A": {
+      "0": {
+        "contrastive_loss": 2.143397331237793,
+        "subset_loss": 0.10202758014202118,
+        "exclusion_loss": 0.04995005577802658,
+        "total": 2.1687979698181152,
+        "forward_seconds": 1.2550213919998896
+      },
+      "11": {
+        "contrastive_loss": 2.0626814365386963,
+        "subset_loss": 0.0,
+        "exclusion_loss": 0.0,
+        "total": 2.0626814365386963,
+        "forward_seconds": 0.9093540819999362
+      }
+    },
+    "B": {
+      "0": {
+        "contrastive_loss": 2.2224984169006348,
+        "subset_loss": 0.10202758014202118,
+        "exclusion_loss": 0.04995005577802658,
+        "total": 2.247899055480957,
+        "forward_seconds": 1.4074470220000421
+      },
+      "11": {
+        "contrastive_loss": 2.0626814365386963,
+        "subset_loss": 0.0,
+        "exclusion_loss": 0.0,
+        "total": 2.0626814365386963,
+        "forward_seconds": 0.9211927569999716
+      }
+    },
+    "C": {
+      "0": {
+        "contrastive_loss": 2.221845865249634,
+        "subset_loss": 0.10202758014202118,
+        "exclusion_loss": 0.04995005577802658,
+        "total": 2.247246503829956,
+        "forward_seconds": 1.4138719229999879
+      },
+      "11": {
+        "contrastive_loss": 2.0626814365386963,
+        "subset_loss": 0.0,
+        "exclusion_loss": 0.0,
+        "total": 2.0626814365386963,
+        "forward_seconds": 0.933331509999789
+      }
+    }
+  },
+  "runtime_seconds": 26.2
+}

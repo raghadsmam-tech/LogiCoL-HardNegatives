@@ -1,0 +1,24 @@
+{
+  "checkpoint": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/runs/logicol_resume800_20261013_212043_098861_UTC/trained_models/quest_LogiCoL_e5-base-v2_lr1e-05_bs4_len512_fp16/final.ckpt",
+  "precision": "fp32",
+  "files": [
+    {
+      "source": "/content/LogiCoL/output/eval_cache_20261014_005428_139597/quest_text_w_id_withVarients_quest_LogiCoL_e5-base-v2_lr1e-05_bs4_len512_fp16/embeddings/0.pt",
+      "backup": "variants_documents/0.pt",
+      "bytes": 1153224352,
+      "sha256": "daa194266688048ee9faf50d1f1ce1e53f4b7c8cd30a6e0019a40f2ab04acc46"
+    },
+    {
+      "source": "/content/LogiCoL/output/eval_cache_20261014_005428_139597/quest_test_withVarients_quest_LogiCoL_e5-base-v2_lr1e-05_bs4_len512_fp16/embeddings/0.pt",
+      "backup": "variants_queries/0.pt",
+      "bytes": 52695730,
+      "sha256": "f312cbba1e8dfc430fb0e0ce134b0f2394a9106364b3eea84429360a1816d90a"
+    },
+    {
+      "source": "/content/LogiCoL/output/quest_original_final_fp32/quest_test_quest_LogiCoL_e5-base-v2_lr1e-05_bs4_len512_fp16/embeddings/0.pt",
+      "backup": "original_queries/0.pt",
+      "bytes": 5918138,
+      "sha256": "ac32aff33bbc51ee06fb9b4904c0c61779b12bfe9e02f736742fbafc6a3eaedc"
+    }
+  ]
+}

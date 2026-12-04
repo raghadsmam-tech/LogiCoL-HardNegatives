@@ -1,0 +1,50 @@
+# Large files kept on Google Drive (not in this repository)
+
+| File | Size (MB) |
+|---|---|
+| `reports/phase3/final/runs/B/final_B_seed42_steps2000_v1/checkpoints/step_02000.pt` | 1,249.5 |
+| `reports/phase3/final/runs/C/final_C_seed42_steps2000_v1/checkpoints/step_02000.pt` | 1,249.5 |
+| `reports/phase3/final/runs/B/final_B_seed42_steps2000_v1/checkpoints/step_01750.pt` | 1,249.4 |
+| `reports/phase3/final/runs/C/final_C_seed42_steps2000_v1/checkpoints/step_01750.pt` | 1,249.4 |
+| `reports/phase3/final/recovery_tests/B/resumed_20261128_212412_865691_UTC/checkpoints/step_00032.pt` | 1,248.7 |
+| `reports/phase3/final/recovery_tests/C/resumed_20261128_212412_865691_UTC/checkpoints/step_00032.pt` | 1,248.7 |
+| `reports/phase3/final/recovery_tests/B/reference_20261128_212412_865691_UTC/checkpoints/step_00032.pt` | 1,248.7 |
+| `reports/phase3/final/recovery_tests/C/reference_20261128_212412_865691_UTC/checkpoints/step_00032.pt` | 1,248.7 |
+| `reports/phase3/final/recovery_tests/A/resumed_20261128_211335_872777_UTC/checkpoints/step_00032.pt` | 1,248.7 |
+| `reports/phase3/final/recovery_tests/A/reference_20261128_211335_872777_UTC/checkpoints/step_00032.pt` | 1,248.7 |
+| `reports/phase3/final/recovery_tests/C/reference_20261128_212412_865691_UTC/checkpoints/step_00016.pt` | 1,248.7 |
+| `reports/phase3/final/recovery_tests/B/reference_20261128_212412_865691_UTC/checkpoints/step_00016.pt` | 1,248.7 |
+| `reports/phase3/final/recovery_tests/B/resumed_20261128_212412_865691_UTC/checkpoints/step_00016.pt` | 1,248.7 |
+| `reports/phase3/final/recovery_tests/C/resumed_20261128_212412_865691_UTC/checkpoints/step_00016.pt` | 1,248.7 |
+| `reports/phase3/final/recovery_tests/A/reference_20261128_211335_872777_UTC/checkpoints/step_00016.pt` | 1,248.7 |
+| `reports/phase3/final/recovery_tests/A/resumed_20261128_211335_872777_UTC/checkpoints/step_00016.pt` | 1,248.7 |
+| `runs/logicol_e5_seed42_20261013_004138_UTC/trained_models/quest_LogiCoL_e5-base-v2_lr1e-05_bs4_len512_fp16/last.ckpt` | 1,248.7 |
+| `runs/logicol_resume800_20261013_212043_098861_UTC/trained_models/quest_LogiCoL_e5-base-v2_lr1e-05_bs4_len512_fp16/last.ckpt` | 1,248.7 |
+| `runs/logicol_resume800_20261013_212043_098861_UTC/trained_models/quest_LogiCoL_e5-base-v2_lr1e-05_bs4_len512_fp16/final.ckpt` | 1,248.7 |
+| `runs/logicol_resume800_20261013_212043_098861_UTC/saved_embeddings/variants_documents/0.pt` | 1,099.8 |
+| `reports/phase3/final/unified_evaluation/298e07b87fbc2337c2ce52e9bf9377c04d85a8e6666a6a527db20ca17e7f4752/C/test/ranks.jsonl` | 857.2 |
+| `reports/phase3/final/unified_evaluation/298e07b87fbc2337c2ce52e9bf9377c04d85a8e6666a6a527db20ca17e7f4752/B/test/ranks.jsonl` | 856.5 |
+| `reports/phase3/final/unified_evaluation/298e07b87fbc2337c2ce52e9bf9377c04d85a8e6666a6a527db20ca17e7f4752/A/test/ranks.jsonl` | 855.2 |
+| `prepared/e5_512/quest_text_w_id_withVarients_e5-base-v2/tokenized/data-00000-of-00003.arrow` | 754.5 |
+| `prepared/e5_512/quest_text_w_id_withVarients_e5-base-v2/tokenized/data-00001-of-00003.arrow` | 682.2 |
+| `prepared/e5_512/quest_text_w_id_withVarients_e5-base-v2/tokenized/data-00002-of-00003.arrow` | 571.1 |
+| `reports/phase3/final/recovery_tests/A/reference_20261128_211335_872777_UTC/final_model.ckpt` | 417.7 |
+| `reports/phase3/final/recovery_tests/A/resumed_20261128_211335_872777_UTC/final_model.ckpt` | 417.7 |
+| `reports/phase3/final/recovery_tests/B/reference_20261128_212412_865691_UTC/final_model.ckpt` | 417.7 |
+| `reports/phase3/final/recovery_tests/B/resumed_20261128_212412_865691_UTC/final_model.ckpt` | 417.7 |
+| `reports/phase3/final/recovery_tests/C/reference_20261128_212412_865691_UTC/final_model.ckpt` | 417.7 |
+| `reports/phase3/final/recovery_tests/C/resumed_20261128_212412_865691_UTC/final_model.ckpt` | 417.7 |
+| `reports/phase3/final/runs/A/final_A_seed42_steps2000_v1/final_model.ckpt` | 417.7 |
+| `reports/phase3/final/runs/B/final_B_seed42_steps2000_v1/final_model.ckpt` | 417.7 |
+| `reports/phase3/final/runs/C/final_C_seed42_steps2000_v1/final_model.ckpt` | 417.7 |
+| `reports/phase3/pilot/runs/A/20261128_060322_900919_UTC/pilot_final.ckpt` | 417.7 |
+| `reports/phase3/pilot/runs/B/20261128_060732_375612_UTC/pilot_final.ckpt` | 417.7 |
+| `reports/phase3/pilot/runs/C/20261128_055240_316903_UTC/pilot_final.ckpt` | 417.7 |
+| `reports/phase3/final/LogiCoL_QUEST_original/cce2d30621821586a240bf04c46e0e91c51efddf1913ee86c2f66f07cf9505c1/C/test/ranks.jsonl` | 116.6 |
+| `reports/phase3/final/LogiCoL_QUEST_original/cce2d30621821586a240bf04c46e0e91c51efddf1913ee86c2f66f07cf9505c1/B/test/ranks.jsonl` | 116.6 |
+| `reports/phase3/final/LogiCoL_QUEST_original/cce2d30621821586a240bf04c46e0e91c51efddf1913ee86c2f66f07cf9505c1/A/test/ranks.jsonl` | 116.5 |
+| `reports/phase3/pilot/validation/pilot_validation_corpus.jsonl` | 62.5 |
+| `runs/logicol_resume800_20261013_212043_098861_UTC/saved_embeddings/variants_queries/0.pt` | 50.3 |
+| `prepared/e5_512/quest_test_withVarients_e5-base-v2/tokenized/data-00000-of-00001.arrow` | 46.6 |
+| `reports/phase3/train_shared_candidate_pool.jsonl` | 43.2 |
+| `prepared/e5_512/quest_train_withVarients_e5-base-v2/tokenized/data-00000-of-00001.arrow` | 21.6 |

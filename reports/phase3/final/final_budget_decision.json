@@ -1,0 +1,69 @@
+{
+  "task_id": "P3-11",
+  "status": "TRAINING_BUDGET_SELECTED",
+  "created_at_utc": "2026-11-28T20:54:57.658499+00:00",
+  "submission_deadline": "2026-12-04",
+  "internal_completion_target": "2026-12-03",
+  "experimental_arms": [
+    "A",
+    "B",
+    "C"
+  ],
+  "model": "intfloat/e5-base-v2",
+  "initialization": "fresh_pretrained_weights",
+  "seed": 42,
+  "optimizer_steps_per_arm": 2000,
+  "total_optimizer_steps": 6000,
+  "resume_from_pilot": false,
+  "checkpoint_selection": "fixed_final_training_step",
+  "compute_resources": {
+    "subscription": "Colab Pro",
+    "available_compute_units": 312.48,
+    "current_compute_units_per_hour": 1.24,
+    "planned_gpu_hours": 24,
+    "estimated_compute_units": 29.759999999999998,
+    "estimated_remaining_compute_units": 282.72,
+    "source": "User-provided Colab resource screenshot",
+    "usage_rate_may_change": true
+  },
+  "estimated_workload": {
+    "training_wall_hours": 4.539337227272219,
+    "document_encoding_hours": 11.655968058357427,
+    "combined_hours": 16.195305285629647,
+    "additional_allowance_hours": 7.804694714370353
+  },
+  "evaluation_priority": {
+    "primary": "Full QUEST+Variants",
+    "secondary": "Original QUEST",
+    "secondary_conditional_on_resources": true
+  },
+  "decision_rationale": [
+    "Pilot training completed successfully for all arms.",
+    "Exact base-batch and learning-rate parity verified.",
+    "Available compute allocation supports the selected budget.",
+    "Extended submission deadline permits a larger training budget.",
+    "All arms receive an identical optimizer-step budget.",
+    "Budget selected using resource feasibility, not test performance."
+  ],
+  "requirements_before_final_training": [
+    "Implement full-state periodic checkpoints.",
+    "Verify training recovery and batch-order continuity.",
+    "Verify that resumed training preserves the intended schedule.",
+    "Freeze final run matrix."
+  ],
+  "requirements_before_final_evaluation": [
+    "Implement resumable corpus encoding.",
+    "Verify evaluation parity on validation.",
+    "Verify logical consistency rank exports."
+  ],
+  "source_artifacts": {
+    "pilot_final_report_sha256": "e3d3313ee86e764ab3d325b672044701e87e1b90d4ca18dfdaa4184768c29d6f",
+    "resource_preflight_sha256": "f77aa52383844ce69b170db15bcbcd921e00ff4265a1a585ffa61a056216c4bf",
+    "environment_restoration_sha256": "4f30623807d1d09935e0774750244076bc0bfcecbf76033e43d07b444378300c",
+    "compute_allocation_sha256": "a6e4aaaf0e263397eb446b81bb7d3cbafa8330ec18b43f4d15fb3a48ceece1ff"
+  },
+  "final_configuration_frozen": false,
+  "training_started": false,
+  "test_evaluation_performed": false,
+  "runtime_seconds": 0.12
+}

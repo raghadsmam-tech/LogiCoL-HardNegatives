@@ -1,0 +1,45 @@
+{
+  "run_dir": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/runs/logicol_resume800_20261013_212043_098861_UTC",
+  "training_config": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/runs/logicol_resume800_20261013_212043_098861_UTC/run_config.json",
+  "training_precision": "fp16",
+  "resume_from_step": 800,
+  "checkpoint": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/runs/logicol_resume800_20261013_212043_098861_UTC/trained_models/quest_LogiCoL_e5-base-v2_lr1e-05_bs4_len512_fp16/final.ckpt",
+  "checkpoint_sha256_current_file": "e4d04fbf3f4ef243dc0e0282cf8ab39e57ae4861ab27052e807ba1eec035de84",
+  "evaluations": {
+    "QUEST+Variants": {
+      "result_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/runs/logicol_resume800_20261013_212043_098861_UTC/evaluation/quest_variants_fp32_20261014_005428_139597/quest_test_withVarients_quest_LogiCoL_e5-base-v2_lr1e-05_bs4_len512_fp16.json",
+      "result_sha256": "7ce7513ef627fd1b7da35b4e7e2883d5da5488e3d692af5e769d7b066172ec7a",
+      "eval_config": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/runs/logicol_resume800_20261013_212043_098861_UTC/evaluation/quest_variants_fp32_20261014_005428_139597/eval_config.json",
+      "eval_config_sha256": "a51b614af67589f7bfad20bf9a8722bcf860fa1a6904cd07b1dea29cef3bfb08",
+      "console_log": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/runs/logicol_resume800_20261013_212043_098861_UTC/evaluation/quest_variants_fp32_20261014_005428_139597/console.log",
+      "query_file_as_run": "data/quest_test_withVarients.jsonl",
+      "corpus_file_as_run": "data/quest_text_w_id_withVarients.jsonl",
+      "query_count": 11854,
+      "recall_at_100": 0.2147,
+      "evaluation_precision_requested": "32",
+      "load_cached_embeddings_requested": false,
+      "document_embeddings_note": null,
+      "has_result_by_type": true
+    },
+    "QUEST": {
+      "result_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/runs/logicol_resume800_20261013_212043_098861_UTC/evaluation/quest_original_fp32_20261014_062254_300416/quest_test_quest_LogiCoL_e5-base-v2_lr1e-05_bs4_len512_fp16.json",
+      "result_sha256": "61b74fbf63b5287e141e6883790534cd37d76a4739a63f90a642fd90b1a7093b",
+      "eval_config": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/runs/logicol_resume800_20261013_212043_098861_UTC/evaluation/quest_original_fp32_20261014_062254_300416/eval_config.json",
+      "eval_config_sha256": "2a36308b87d30475157007d989c062f41c142d4152a25b61138b0aa96447be9c",
+      "console_log": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/runs/logicol_resume800_20261013_212043_098861_UTC/evaluation/quest_original_fp32_20261014_062254_300416/console.log",
+      "query_file_as_run": "data/quest_test.jsonl",
+      "corpus_file_as_run": "data/quest_text_w_id.jsonl",
+      "query_count": 1727,
+      "recall_at_100": 0.4008,
+      "evaluation_precision_requested": "32",
+      "load_cached_embeddings_requested": true,
+      "document_embeddings_note": "Reused by matching document ID and exact text",
+      "has_result_by_type": true
+    }
+  },
+  "submitted_report_recall_at_100": {
+    "QUEST+Variants": 0.2223,
+    "QUEST": 0.4243
+  },
+  "provenance_note": "Submitted report scores are recorded separately. The evaluation commands request precision 32. The precision used to create reused embeddings was not independently verified. The checkpoint hash fingerprints the file currently present on Drive."
+}

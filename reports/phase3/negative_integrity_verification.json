@@ -1,0 +1,44 @@
+{
+  "status": "PASSED",
+  "verified_at": "2026-11-28T04:48:06.334256+00:00",
+  "shared_candidate_pool_size": 271978,
+  "identical_query_coverage": true,
+  "outside_pool": 0,
+  "replacement_log_consistent": true,
+  "replacement_log_events": 98,
+  "shared_pairs_before": 1945,
+  "shared_pairs_after": 1948,
+  "different_pairs_after": 5822,
+  "arms": {
+    "B": {
+      "total_negatives": 7770,
+      "target_queries": 1554,
+      "negatives_per_query": 5,
+      "duplicate_pairs": 0,
+      "known_gold_overlap": 0,
+      "excluded_pair_overlap": 0,
+      "removed": 37,
+      "added": 37,
+      "affected_queries": 34,
+      "selection_types": {
+        "semantic": 7770
+      }
+    },
+    "C": {
+      "total_negatives": 7770,
+      "target_queries": 1554,
+      "negatives_per_query": 5,
+      "duplicate_pairs": 0,
+      "known_gold_overlap": 0,
+      "excluded_pair_overlap": 0,
+      "removed": 12,
+      "added": 12,
+      "affected_queries": 12,
+      "selection_types": {
+        "logic_aware": 6322,
+        "semantic_fallback": 1448
+      }
+    }
+  },
+  "runtime_seconds": 2.87
+}

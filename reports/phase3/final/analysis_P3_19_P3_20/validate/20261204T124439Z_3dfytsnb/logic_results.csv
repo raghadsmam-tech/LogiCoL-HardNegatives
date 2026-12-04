@@ -1,0 +1,4 @@
+split,template,metric,n,n_eligible,eligible_fraction,A,B,C,A_violations,B_violations,C_violations,C_minus_A_pp,C_minus_B_pp,B_minus_A_pp
+validate,NOT,full_corpus_VR,1,0,0.0,,,,0,0,0,,,
+validate,AND_NOT,full_corpus_VR,1,0,0.0,,,,0,0,0,,,
+validate,NEGATION_POOLED,full_corpus_VR,2,0,0.0,,,,0,0,0,,,

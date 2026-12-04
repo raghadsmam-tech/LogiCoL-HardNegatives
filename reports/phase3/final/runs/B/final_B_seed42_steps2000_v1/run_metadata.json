@@ -1,0 +1,22 @@
+{
+  "arm": "B",
+  "mode": "semantic",
+  "kind": "final",
+  "run_id": "final_B_seed42_steps2000_v1",
+  "target_steps": 2000,
+  "checkpoint_interval": 250,
+  "seed": 42,
+  "initial_weight_sha256": "f80e7854646ffa8d65c718c3f4e19b888475042c836eba9ec515fa258f2e5a4c",
+  "runner_sha256": "f60f481803e67d0d47721031317d8f2d3a0c1d3d9b190c2a1f4c11ed46439609",
+  "config_sha256": "39260bac6f8674c0f544c005e1197e354966381f824bffe18606495e049cf0d7",
+  "budget_decision_sha256": "05b69ddfcef4899a105a041296258ffb86de8b647da91dfeb45f24d1a6f1c9c1",
+  "schedule_report_sha256": "6774a712c60e6eef7de1776f23428376a51bafb6dc54a2c50caaefb09a2bdc66",
+  "selection_sha256": "7c563c0242db24dc4c61474c33f787a4f0fa0b60d7d3b7e3efaa373daa4ef780",
+  "group_layout_sha256": "a26c27835d91815149115d048856bdaba26dc1e48c1fda040e05c5e3a1e39267",
+  "steps_per_epoch": 393,
+  "gpu": "Tesla T4",
+  "torch": "2.3.0+cu121",
+  "lightning": "2.4.0",
+  "deterministic_algorithms": true,
+  "test_evaluation_performed": false
+}

@@ -1,0 +1,4 @@
+arm,checkpoint_loading,retrieval,verified_metrics,queries,documents,runtime_seconds
+A,PASSED,PASSED,24,7,1000,64.7514581180003
+B,PASSED,PASSED,24,7,1000,61.626683417000095
+C,PASSED,PASSED,24,7,1000,65.31265305600027

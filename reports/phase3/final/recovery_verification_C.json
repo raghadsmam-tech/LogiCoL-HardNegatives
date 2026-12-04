@@ -1,0 +1,17 @@
+{
+  "status": "ARM_C_RECOVERY_PASSED",
+  "arm": "C",
+  "reference_run": "reference_20261128_212412_865691_UTC",
+  "resumed_run": "resumed_20261128_212412_865691_UTC",
+  "reference_steps": 32,
+  "interruption_step": 16,
+  "resumed_steps": 32,
+  "exact_step_parity": true,
+  "exact_final_state_parity": true,
+  "base_parity_with_A": true,
+  "runner_sha256": "f60f481803e67d0d47721031317d8f2d3a0c1d3d9b190c2a1f4c11ed46439609",
+  "reference_report_sha256": "6953bab8e19a11c88c018fbf013df6835325f1683a92d3bd2c76e572caf76bea",
+  "resumed_report_sha256": "67d24f6255ecbe3c2bef34150278c0bdb3e895107e4d7067224538661bb17152",
+  "test_evaluation_performed": false,
+  "runtime_seconds": 595.9388419429997
+}

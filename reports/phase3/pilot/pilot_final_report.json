@@ -1,0 +1,119 @@
+{
+  "task_id": "P3-10",
+  "status": "PILOT_COMPLETED",
+  "dataset": "QUEST+Variants",
+  "arms": [
+    "A",
+    "B",
+    "C"
+  ],
+  "seed": 42,
+  "training_steps_per_arm": 100,
+  "validation_queries": 140,
+  "queries_per_template": 20,
+  "pilot_corpus_documents": 20000,
+  "training_parity_verified": true,
+  "evaluation_completed": true,
+  "template_analysis_completed": true,
+  "test_evaluation_performed": false,
+  "overall_results": [
+    {
+      "arm": "A",
+      "P@1": 0.3571,
+      "Recall@20": 0.2509,
+      "Recall@100": 0.4902,
+      "MRecall@100": 0.1071,
+      "evaluation_minutes": 14.02131688156666
+    },
+    {
+      "arm": "B",
+      "P@1": 0.3857,
+      "Recall@20": 0.2418,
+      "Recall@100": 0.4907,
+      "MRecall@100": 0.1,
+      "evaluation_minutes": 14.053059971200009
+    },
+    {
+      "arm": "C",
+      "P@1": 0.3571,
+      "Recall@20": 0.2435,
+      "Recall@100": 0.4911,
+      "MRecall@100": 0.1,
+      "evaluation_minutes": 14.02827646796668
+    }
+  ],
+  "budget_options": [
+    {
+      "steps_per_arm": 800,
+      "total_training_compute_hours": 1.362936938981834,
+      "scaled_fit_wall_hours": 1.8157348909088877,
+      "estimated_document_encoding_hours": 11.655968058357427,
+      "compute_plus_document_encoding_hours": 13.018904997339261,
+      "scaled_fit_plus_document_encoding_hours": 13.471702949266314
+    },
+    {
+      "steps_per_arm": 1000,
+      "total_training_compute_hours": 1.7036711737272923,
+      "scaled_fit_wall_hours": 2.2696686136361097,
+      "estimated_document_encoding_hours": 11.655968058357427,
+      "compute_plus_document_encoding_hours": 13.359639232084719,
+      "scaled_fit_plus_document_encoding_hours": 13.925636671993537
+    },
+    {
+      "steps_per_arm": 2000,
+      "total_training_compute_hours": 3.4073423474545845,
+      "scaled_fit_wall_hours": 4.539337227272219,
+      "estimated_document_encoding_hours": 11.655968058357427,
+      "compute_plus_document_encoding_hours": 15.063310405812011,
+      "scaled_fit_plus_document_encoding_hours": 16.195305285629647
+    },
+    {
+      "steps_per_arm": 3000,
+      "total_training_compute_hours": 5.111013521181877,
+      "scaled_fit_wall_hours": 6.809005840908329,
+      "estimated_document_encoding_hours": 11.655968058357427,
+      "compute_plus_document_encoding_hours": 16.766981579539305,
+      "scaled_fit_plus_document_encoding_hours": 18.464973899265757
+    }
+  ],
+  "provisional_recommended_final_steps": 1000,
+  "final_configuration_frozen": false,
+  "estimated_full_corpus_fp32_embedding_gib_per_arm": 1.034677505493164,
+  "estimated_full_corpus_fp32_embedding_gib_all_arms": 3.104032516479492,
+  "findings": {
+    "C_vs_B_overall_pp": {
+      "P@1": -2.86,
+      "Recall@20": 0.17,
+      "Recall@100": 0.04,
+      "MRecall@100": 0.0
+    },
+    "recall20_improved_templates": 5,
+    "recall20_declined_templates": 2,
+    "conclusion": "Mixed pilot findings; no overall superiority established.",
+    "logical_consistency_evaluation": "Pending direct violation-rate evaluation."
+  },
+  "requirements_before_final_experiments": [
+    "Freeze a matched final training budget.",
+    "Verify available GPU compute and storage.",
+    "Implement resumable training checkpoints.",
+    "Implement resumable corpus encoding.",
+    "Validate rank exports and metric parity.",
+    "Do not tune models using test results."
+  ],
+  "limitations": [
+    "Single-seed pilot.",
+    "Only 100 training steps.",
+    "Reduced validation corpus.",
+    "Resource estimates are extrapolations.",
+    "Full evaluation includes additional query encoding, ranking, storage and restart overhead."
+  ],
+  "artifacts": {
+    "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/pilot_run_registry.json": "9249dc5ce03edb86634647f13098269a2e6e3f3ab6ecc1dba37e24f851d6e3b3",
+    "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/pilot_evaluation_registry.json": "a3f3ba98eb487df7972b557dac1ee0e0124ebd93fbbfcfd38f36d2ee2f0a0e84",
+    "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/analysis/pilot_analysis_manifest.json": "8bcd56565b39408165d92d1a7b3b258d0a82e8ee06871b82998a5f334771dad2",
+    "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/pilot_metrics.csv": "160122d402eceb5c9b52642d60fe142d6f7abb33301bf0df66cdd22ef8596716",
+    "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/analysis/final_budget_options.csv": "94e969dc48f33b78c04772f522cdedb970cfa0960a6f1cb9f6b170119d4dbbb8",
+    "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/analysis/full_corpus_encoding_estimates.csv": "2cb04cd3f9ca812b08cfaf87f7200504ccd5a4b3e376e882ba78e4d9dfcc7b2f"
+  },
+  "runtime_seconds": 1.28
+}

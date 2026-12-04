@@ -1,0 +1,6 @@
+query_type,queries,with_1_plus,with_3_plus,with_5_plus,median_candidates,removed_gold_pairs,removed_conflicting_pairs,coverage_pct
+AND,430,416,415,413,169.0,31,36,96.74
+AND_AND,114,113,113,113,299.0,13,1,99.12
+AND_NOT,96,74,51,35,3.0,12,1,77.08
+NOT,914,846,662,549,9.0,34,72,92.56
+ALL,1554,1449,1241,1110,30.0,90,110,93.24

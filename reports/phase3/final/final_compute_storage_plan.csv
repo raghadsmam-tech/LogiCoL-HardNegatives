@@ -1,0 +1,4 @@
+operation,estimated_hours,estimated_compute_units
+Final training step loops,6.2470152823784675,7.7462989501493
+Full document encoding,11.655968058357427,14.453400392363209
+"Checkpoint, query encoding, ranking and contingency",6.097016659264106,7.560300657487492

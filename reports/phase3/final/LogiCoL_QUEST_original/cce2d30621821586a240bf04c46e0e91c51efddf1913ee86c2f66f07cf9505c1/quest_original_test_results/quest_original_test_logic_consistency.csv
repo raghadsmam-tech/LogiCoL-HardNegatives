@@ -1,0 +1,25 @@
+dataset,arm,group,queries,eligible,violations,violation_rate,top10_insufficient,top10_ruled_out
+QUEST (original),A,ALL,1727,0,0,,2590,120
+QUEST (original),B,ALL,1727,0,0,,2613,97
+QUEST (original),C,ALL,1727,0,0,,2599,111
+QUEST (original),A,AND,271,0,0,,2590,120
+QUEST (original),B,AND,271,0,0,,2613,97
+QUEST (original),C,AND,271,0,0,,2599,111
+QUEST (original),A,AND_AND,236,0,0,,0,0
+QUEST (original),B,AND_AND,236,0,0,,0,0
+QUEST (original),C,AND_AND,236,0,0,,0,0
+QUEST (original),A,AND_NOT,236,0,0,,0,0
+QUEST (original),B,AND_NOT,236,0,0,,0,0
+QUEST (original),C,AND_NOT,236,0,0,,0,0
+QUEST (original),A,NOT,212,0,0,,0,0
+QUEST (original),B,NOT,212,0,0,,0,0
+QUEST (original),C,NOT,212,0,0,,0,0
+QUEST (original),A,OR,260,0,0,,0,0
+QUEST (original),B,OR,260,0,0,,0,0
+QUEST (original),C,OR,260,0,0,,0,0
+QUEST (original),A,OR_OR,252,0,0,,0,0
+QUEST (original),B,OR_OR,252,0,0,,0,0
+QUEST (original),C,OR_OR,252,0,0,,0,0
+QUEST (original),A,SINGLE,260,0,0,,0,0
+QUEST (original),B,SINGLE,260,0,0,,0,0
+QUEST (original),C,SINGLE,260,0,0,,0,0

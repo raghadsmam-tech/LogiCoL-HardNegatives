@@ -1,0 +1,50 @@
+{
+  "status": "APPROVED_FOR_PILOT_EVALUATION",
+  "dataset": "QUEST+Variants",
+  "seed": 42,
+  "optimizer_steps_per_arm": 100,
+  "total_optimizer_steps": 300,
+  "identical_initial_weights": true,
+  "exact_base_batch_parity": true,
+  "learning_rate_schedule_parity": true,
+  "hard_negative_count_parity": true,
+  "distinct_checkpoint_files": true,
+  "fp16_overflows": 0,
+  "config_sha256": "39260bac6f8674c0f544c005e1197e354966381f824bffe18606495e049cf0d7",
+  "validation_manifest_sha256": "53d54234af4d3f55e6746fc7a0365ec47eb13e448d16404ea667f2d8ccd9eb56",
+  "runs": {
+    "A": {
+      "run_id": "20261128_060322_900919_UTC",
+      "run_dir": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/runs/A/20261128_060322_900919_UTC",
+      "training_report": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/runs/A/20261128_060322_900919_UTC/pilot_training_report.json",
+      "training_report_sha256": "04253d0b5695822d8de304281f5721801ad2801c25347f1ddbc2688b0b7a1e3a",
+      "checkpoint_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/runs/A/20261128_060322_900919_UTC/pilot_final.ckpt",
+      "checkpoint_sha256": "6b8808d882c69d8af3a49533a4fe37d9a69023378f6e25d08115062e8396edae",
+      "training_log": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/runs/A/20261128_060322_900919_UTC/training_steps.jsonl",
+      "training_log_sha256": "2c901722f8085ba3a64489a459e3766b236895ba9032a2f276ade4396bafc43e"
+    },
+    "B": {
+      "run_id": "20261128_060732_375612_UTC",
+      "run_dir": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/runs/B/20261128_060732_375612_UTC",
+      "training_report": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/runs/B/20261128_060732_375612_UTC/pilot_training_report.json",
+      "training_report_sha256": "76336337338ca1e09ff9dd9123efe16ce4aee9254e3bce14e31c01ce56b27d00",
+      "checkpoint_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/runs/B/20261128_060732_375612_UTC/pilot_final.ckpt",
+      "checkpoint_sha256": "ebbd98ffca63c9b49a19b8dafb9ca63b32cb6aa532d23125aee2bead6a979a46",
+      "training_log": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/runs/B/20261128_060732_375612_UTC/training_steps.jsonl",
+      "training_log_sha256": "57b06beb36d7220040d261a37b63c0ce0f1961367c6a5cfc9b727c902d07fade"
+    },
+    "C": {
+      "run_id": "20261128_055240_316903_UTC",
+      "run_dir": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/runs/C/20261128_055240_316903_UTC",
+      "training_report": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/runs/C/20261128_055240_316903_UTC/pilot_training_report.json",
+      "training_report_sha256": "a4cb4d17960b12c832857497a24c4fabdaf9bf0a2986eac2bc178bd9af2f7aef",
+      "checkpoint_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/runs/C/20261128_055240_316903_UTC/pilot_final.ckpt",
+      "checkpoint_sha256": "9fcb1c425041a4c800672ff95a377842ba114bbe15e7aecb54517784f26dd264",
+      "training_log": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/runs/C/20261128_055240_316903_UTC/training_steps.jsonl",
+      "training_log_sha256": "22a53b024d3105d1dded7754e25bcf8e63df6f1c9a5084834aaf6150971bc41e"
+    }
+  },
+  "parity_csv_sha256": "3462bd4851eb26129e84e03d1f60e153c389b0ed449c19fa2bcae7b9cdfbbbca",
+  "training_summary_sha256": "8f47274a8599354e701339aec00a3cc55f8adbed03182b5bdae0f0885c39b9ae",
+  "test_evaluation_performed": false
+}

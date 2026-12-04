@@ -1,0 +1,30 @@
+{
+  "status": "TEMPLATE_ANALYSIS_COMPLETED",
+  "split": "validation",
+  "scope": "reduced_corpus_pilot_only",
+  "queries": 140,
+  "queries_per_template": 20,
+  "corpus_documents": 20000,
+  "training_steps_per_arm": 100,
+  "seed": 42,
+  "difference_unit": "percentage_points",
+  "primary_comparison": "C_minus_B",
+  "evaluation_registry_sha256": "a3f3ba98eb487df7972b557dac1ee0e0124ebd93fbbfcfd38f36d2ee2f0a0e84",
+  "artifacts": {
+    "pilot_overall_comparison_pp.csv": "f21ba82837ce9daed7274313ce2c4887ca91b2f0b4fff5195764acefd4e68283",
+    "pilot_template_comparison_pp.csv": "a08d17404e07993ffcacfc8369a4c08c1b060f37e37e5ef577da4964bc949fac",
+    "pilot_all_template_metrics_pp.csv": "28f8148afd2e77129003006c91933e858a87ab74d9a4e6c8d9159442e55eb2b4",
+    "pilot_template_direction_summary.csv": "2817c8939098c2750f87194e2ca2697a9dac5cb237f14dc0f27cf05f5134d89f"
+  },
+  "delta_matrix_sha256": "abc9ef50242ab8262bc2f93917e0e9e6e279397728253559b9f6f98361bb7e31",
+  "statistical_significance_tested": false,
+  "test_evaluation_performed": false,
+  "limitations": [
+    "Single seed and short training budget.",
+    "Only 20 queries per logical template.",
+    "Reduced corpus with all sampled gold documents retained.",
+    "Metrics are rounded by the original evaluator.",
+    "Differences are descriptive, not statistical evidence."
+  ],
+  "runtime_seconds": 0.74
+}

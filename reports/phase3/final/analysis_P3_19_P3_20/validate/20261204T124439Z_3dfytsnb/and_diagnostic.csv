@@ -1,0 +1,13 @@
+split,arm,template,n_queries,n_top10_slots,status,count,fraction_of_slots
+validate,A,AND,1,10,confirmed_exactly_one,0,0.0
+validate,A,AND,1,10,conflict,0,0.0
+validate,A,AND,1,10,insufficient,0,0.0
+validate,A,AND,1,10,ruled_out,10,1.0
+validate,B,AND,1,10,confirmed_exactly_one,0,0.0
+validate,B,AND,1,10,conflict,0,0.0
+validate,B,AND,1,10,insufficient,0,0.0
+validate,B,AND,1,10,ruled_out,10,1.0
+validate,C,AND,1,10,confirmed_exactly_one,0,0.0
+validate,C,AND,1,10,conflict,0,0.0
+validate,C,AND,1,10,insufficient,1,0.1
+validate,C,AND,1,10,ruled_out,9,0.9

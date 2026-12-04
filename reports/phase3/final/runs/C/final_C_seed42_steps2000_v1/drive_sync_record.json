@@ -1,0 +1,18 @@
+{
+  "run_id": "final_C_seed42_steps2000_v1",
+  "execution": "runner unchanged; run written to Colab local disk, copied to Drive and verified",
+  "local_run_dir": "/content/logicol_local/reports/phase3/final/runs/C/final_C_seed42_steps2000_v1",
+  "drive_run_dir": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/runs/C/final_C_seed42_steps2000_v1",
+  "runner_sha256": "f60f481803e67d0d47721031317d8f2d3a0c1d3d9b190c2a1f4c11ed46439609",
+  "files_sha256": {
+    "checkpoints/step_01750.json": "96fd1771df4762456231ff0ac5d177df95d064d9c84929cdf4f004df2e421d2b",
+    "checkpoints/step_01750.pt": "0477b4a6273ee74942bad27eee9872c656e771a057aeda0d33bf2dec39854b90",
+    "checkpoints/step_02000.json": "fcfa5332513b632418427b818e1ceccf5eb4c319c1dd5aeb7e0f5e3c9cbbf7d1",
+    "checkpoints/step_02000.pt": "ec4fcc0e8276215192b1d994678a25a6c9cd492bc31b90dd7657069e458ad5f1",
+    "final_model.ckpt": "a75abe2661d7d72366ccbd65bf97117fc9c7b27971856c69841a07911edf7f1c",
+    "final_training_report.json": "58065befd7461191373ccd12ff0c19d782263f868d36caaae07e3a3a8162b665",
+    "run_metadata.json": "73dec9b23f68caa324ab6abbeecf96a8f3029d63f76bcba4efb8fb09d8202a7b",
+    "training_steps.jsonl": "39edd2a3cb7e17126bf0443f185331ec21466108e01bb653a9f0430738c279e5"
+  },
+  "synced_at_utc": "2026-12-02T09:28:20.210968+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "RQ1": {
+    "file": "analysis/retrieval_results.csv",
+    "filter": "ALL; five metrics",
+    "conclusion": "C below A and above B for all five overall retrieval metrics."
+  },
+  "RQ2": {
+    "file": "analysis/logic_results.csv",
+    "filter": "NOT, AND_NOT, NEGATION_POOLED; shared eligible queries",
+    "conclusion": "C reduces full-corpus VR relative to B but remains worse than A."
+  },
+  "RQ3": {
+    "file": "analysis/operator_results.csv",
+    "filter": "seven templates, five metrics each",
+    "conclusion": "C exceeds B for all 20 comparisons on four targeted templates; non-targeted results are mixed."
+  },
+  "AND diagnostic": {
+    "file": "analysis/and_diagnostic.csv",
+    "conclusion": "Unequal insufficient-evidence coverage prevents interpreting confirmed partial matches as a comprehensive violation rate."
+  },
+  "Case analysis": {
+    "file": "analysis/diagnostic_examples.json",
+    "conclusion": "24 post-hoc strata, 20 distinct query IDs; descriptive illustrations, not a representative sample or causal evidence."
+  }
+}

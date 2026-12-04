@@ -1,0 +1,207 @@
+{
+  "task_id": "P3-11",
+  "status": "FINAL_CONFIGURATION_FROZEN",
+  "frozen_at_utc": "2026-11-28T21:55:34.062124+00:00",
+  "submission_deadline": "2026-12-04",
+  "experimental_arms": [
+    "A",
+    "B",
+    "C"
+  ],
+  "optimizer_steps_per_arm": 2000,
+  "total_optimizer_steps": 6000,
+  "seed": 42,
+  "initial_weight_sha256": "f80e7854646ffa8d65c718c3f4e19b888475042c836eba9ec515fa258f2e5a4c",
+  "shared_training_settings": {
+    "max_steps": 2000,
+    "max_epochs": 10,
+    "group_batch_size": 4,
+    "precision": "16-mixed",
+    "gradient_checkpointing": true,
+    "gradient_checkpointing_use_reentrant": false,
+    "accumulate_grad_batches": 1,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "learning_rate": 1e-05,
+    "scheduler": "constant",
+    "warmup_steps": 25,
+    "use_original_configure_optimizers": true,
+    "training_loop": "explicit_pytorch_amp",
+    "deterministic_algorithms": true,
+    "gradient_scaler_initial_scale": 128.0,
+    "checkpoint_interval": 250,
+    "retained_full_checkpoints": 2
+  },
+  "common_cli": [
+    "--train",
+    "--gradient_checkpointing",
+    "--model_name",
+    "intfloat/e5-base-v2",
+    "--train_queries",
+    "data/quest_train_withVarients.jsonl",
+    "--val_queries",
+    "data/quest_val_withVarients.jsonl",
+    "--test_queries",
+    "data/quest_test_withVarients.jsonl",
+    "--documents",
+    "data/quest_text_w_id_withVarients.jsonl",
+    "--batch_strategy",
+    "group",
+    "--train_batch_size",
+    "4",
+    "--val_batch_size",
+    "4",
+    "--gpus",
+    "1",
+    "--num_workers",
+    "0",
+    "--precision",
+    "fp16",
+    "--learning_rate",
+    "1e-05",
+    "--max_seq_length",
+    "512",
+    "--warmup_steps",
+    "25",
+    "--num_epoch",
+    "10",
+    "--lr_scheduler",
+    "constant",
+    "--alpha",
+    "0.5",
+    "--loss_type",
+    "supcon",
+    "--temperature",
+    "0.01",
+    "--contrastive_loss_weight",
+    "1.0",
+    "--subset_loss_weight",
+    "0.2",
+    "--subset_loss_margin",
+    "0.2",
+    "--exclusion_loss_weight",
+    "0.1",
+    "--exclusion_loss_margin",
+    "0.1",
+    "--accumulate_grad_batches",
+    "1",
+    "--random_seed",
+    "42",
+    "--cache_dir",
+    "/content/drive/MyDrive/Advanced_NLP_LogiCoL/prepared/e5_512"
+  ],
+  "arms": {
+    "A": {
+      "description": "Original LogiCoL",
+      "mode": "none",
+      "owner": "Raghad Al-Mufarji",
+      "selection_file": null,
+      "selection_sha256": null
+    },
+    "B": {
+      "description": "Semantic hard negatives",
+      "mode": "semantic",
+      "owner": "Raghad Al-Shabhi",
+      "selection_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/selections/semantic_train_rows_AUDITED.json",
+      "selection_sha256": "7c563c0242db24dc4c61474c33f787a4f0fa0b60d7d3b7e3efaa373daa4ef780"
+    },
+    "C": {
+      "description": "Logic-aware hard negatives",
+      "mode": "logic-aware",
+      "owner": "Arwa",
+      "selection_file": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/selections/logic_aware_train_rows_AUDITED.json",
+      "selection_sha256": "f751dbbb19df91e513ac0bd27f741ced49f98fdc76460ee32337efb215b172af"
+    }
+  },
+  "batch_scheduling": {
+    "type": "deterministic_step_addressable",
+    "steps_per_epoch": 393,
+    "completed_epochs": 5,
+    "additional_steps": 35,
+    "group_layout_sha256": "a26c27835d91815149115d048856bdaba26dc1e48c1fda040e05c5e3a1e39267",
+    "schedule_sha256": "cd3fd6bca6b1bcd3613606e02ed297949f288ae23f38b714b5e193e7e3d7ae6b",
+    "differs_from_pilot_schedule": true
+  },
+  "checkpoint_policy": {
+    "selection": "fixed_final_step",
+    "selected_step": 2000,
+    "resume_from_pilot": false,
+    "full_state_recovery_verified": true,
+    "checkpoint_loading_verified": true
+  },
+  "evaluation_protocol": {
+    "primary_dataset": "QUEST+Variants",
+    "primary_corpus_documents": 361646,
+    "primary_test_queries": 11854,
+    "secondary_dataset": "Original QUEST",
+    "secondary_conditional": true,
+    "precision": "FP32",
+    "batch_size": 16,
+    "max_seq_length": 512,
+    "cutoffs": [
+      1,
+      5,
+      20,
+      50,
+      100,
+      1000
+    ],
+    "metrics": [
+      "precision",
+      "recall",
+      "f1",
+      "mrecall"
+    ],
+    "report_overall_results": true,
+    "report_per_template_results": true,
+    "primary_comparison": "C_vs_B",
+    "secondary_comparisons": [
+      "B_vs_A",
+      "C_vs_A"
+    ],
+    "logical_consistency": {
+      "violation_rate": [
+        "NOT",
+        "AND_NOT"
+      ],
+      "partial_match_diagnostic": [
+        "AND"
+      ],
+      "exact_scoring_protocol_pending": true
+    },
+    "full_corpus_resumable_evaluator_verified": false,
+    "rank_export_verified": false,
+    "test_evaluation_authorized": false
+  },
+  "compute_estimates": {
+    "training_step_loop_hours": 6.2470152823784675,
+    "document_encoding_hours": 11.655968058357427,
+    "combined_hours": 17.902983340735894,
+    "planned_gpu_hours": 24,
+    "remaining_allowance_hours": 6.097016659264106,
+    "fp32_document_embedding_storage_gib": 3.104032516479492,
+    "estimates_not_guarantees": true
+  },
+  "methodological_disclosures": [
+    "Single-seed matched experimental comparison.",
+    "Final training uses a deterministic schedule different from the pilot.",
+    "Explicit PyTorch AMP loop replaces Trainer.fit while preserving the original training objective and optimizer configuration.",
+    "The earlier Phase 2 baseline was evaluated on test.",
+    "No final model selection or hyperparameter tuning will use test performance.",
+    "Recovery was verified at steps 16 to 32 on the same GPU type and environment.",
+    "Full-corpus evaluator recovery and rank export remain pending before final test evaluation."
+  ],
+  "artifact_hashes": {
+    "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/pilot_config.json": "39260bac6f8674c0f544c005e1197e354966381f824bffe18606495e049cf0d7",
+    "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/pilot/pilot_final_report.json": "e3d3313ee86e764ab3d325b672044701e87e1b90d4ca18dfdaa4184768c29d6f",
+    "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/final_budget_decision.json": "05b69ddfcef4899a105a041296258ffb86de8b647da91dfeb45f24d1a6f1c9c1",
+    "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/final_batch_schedule_report.json": "6774a712c60e6eef7de1776f23428376a51bafb6dc54a2c50caaefb09a2bdc66",
+    "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/train_final_resumable.py": "f60f481803e67d0d47721031317d8f2d3a0c1d3d9b190c2a1f4c11ed46439609",
+    "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/final_recovery_verification.json": "f3bacd199a957bf795b9db99172613d07a08e4a49e428aaacf8b65ef82b7dbcd",
+    "/content/drive/MyDrive/Advanced_NLP_LogiCoL/reports/phase3/final/final_evaluator_compatibility.json": "0509784103e2a507d2b5955d204cc4b5484d2f9ce6c44f25de09b68e80bc70b4"
+  },
+  "run_matrix_sha256": "23097cc1dc1d7cc4af545e49fb30f874ee78f9def65bb6dc1c4ce730aeddc564",
+  "compute_plan_sha256": "a8ed8185e8439b090a6878d3359bf0b01562caea84376c83ff802d0c19585ec7",
+  "final_training_started": false,
+  "test_evaluation_performed": false
+}

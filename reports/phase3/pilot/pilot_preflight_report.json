@@ -1,0 +1,110 @@
+{
+  "status": "PASSED",
+  "smoke_test_approval": "VERIFIED",
+  "baseline_run": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/runs/logicol_resume800_20261013_212043_098861_UTC",
+  "baseline_settings": {
+    "code_snapshot": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/snapshots/20261013_003728_003116_UTC"
+  },
+  "source_entrypoints": [
+    "arguments.py",
+    "evaluation/evaluate.py",
+    "evaluation/evaluate_bm25.py",
+    "main.py",
+    "model/bm25_retriever.py",
+    "model/encoder.py",
+    "utils/eval_utils.py"
+  ],
+  "cli_options": [
+    "--accumulate_grad_batches",
+    "--alpha",
+    "--base_model_name",
+    "--batch_strategy",
+    "--cache_dir",
+    "--contrastive_loss_weight",
+    "--device_id",
+    "--discard_empty_query",
+    "--doc_key",
+    "--documents",
+    "--evaluate",
+    "--exclusion_loss_margin",
+    "--exclusion_loss_scale",
+    "--exclusion_loss_weight",
+    "--experiment_name",
+    "--final_output_dim",
+    "--gpus",
+    "--gradient_checkpointing",
+    "--in_group_negative",
+    "--learning_rate",
+    "--learning_rate_decay_gamma",
+    "--limit_val_batches",
+    "--load_checkpoint",
+    "--loose_exclusion_loss",
+    "--loss_type",
+    "--lr_scheduler",
+    "--make_strict_neg_mask",
+    "--max_seq_length",
+    "--mlp_hidden_dim",
+    "--model_name",
+    "--normalization",
+    "--num_epoch",
+    "--num_pos",
+    "--num_workers",
+    "--output_dir",
+    "--period",
+    "--precision",
+    "--project_name",
+    "--query_key",
+    "--random_seed",
+    "--sanity",
+    "--save_top_k_ckpts",
+    "--subset_loss_margin",
+    "--subset_loss_scale",
+    "--subset_loss_weight",
+    "--temperature",
+    "--test_queries",
+    "--train",
+    "--train_batch_size",
+    "--train_queries",
+    "--val_batch_size",
+    "--val_queries",
+    "--validate",
+    "--validate_every",
+    "--warmup_steps",
+    "--weights_name"
+  ],
+  "datasets": {
+    "train": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/data/quest_train_withVarients.jsonl",
+      "size_mib": 3.684
+    },
+    "validation": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/data/quest_val_withVarients.jsonl",
+      "size_mib": 2.384
+    },
+    "corpus": {
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/data/quest_text_w_id_withVarients.jsonl",
+      "size_mib": 972.179
+    }
+  },
+  "approved_selections": {
+    "B": {
+      "mode": "semantic",
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/selections/semantic_train_rows_AUDITED.json",
+      "sha256": "7c563c0242db24dc4c61474c33f787a4f0fa0b60d7d3b7e3efaa373daa4ef780"
+    },
+    "C": {
+      "mode": "logic-aware",
+      "path": "/content/drive/MyDrive/Advanced_NLP_LogiCoL/phase3_training/selections/logic_aware_train_rows_AUDITED.json",
+      "sha256": "f751dbbb19df91e513ac0bd27f741ced49f98fdc76460ee32337efb215b172af"
+    }
+  },
+  "previous_checkpoints": [
+    "/content/drive/MyDrive/Advanced_NLP_LogiCoL/runs/logicol_resume800_20261013_212043_098861_UTC/trained_models/quest_LogiCoL_e5-base-v2_lr1e-05_bs4_len512_fp16/final.ckpt",
+    "/content/drive/MyDrive/Advanced_NLP_LogiCoL/runs/logicol_resume800_20261013_212043_098861_UTC/trained_models/quest_LogiCoL_e5-base-v2_lr1e-05_bs4_len512_fp16/last.ckpt"
+  ],
+  "proposed_pilot_steps_per_arm": 100,
+  "configuration_frozen": false,
+  "pilot_training_started": false,
+  "test_evaluation_performed": false,
+  "runtime_seconds": 3.08
+}
